@@ -1,0 +1,933 @@
+[
+  {
+    "id": "jiangnandonglu",
+    "song": "江南东路",
+    "aliases": [
+      "江东路"
+    ],
+    "modern": "江苏南京（转运使治江宁府）",
+    "lon": 118.78,
+    "lat": 32.06,
+    "admin": "路",
+    "coord_source": [
+      "GeoNames CN 地名库：Nanjing（PPLA）"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四·江南东路（治江宁府）"
+    ]
+  },
+  {
+    "id": "jinghunanlu",
+    "song": "荆湖南路",
+    "aliases": [
+      "湖南路"
+    ],
+    "modern": "湖南长沙（治潭州）",
+    "lon": 112.97,
+    "lat": 28.2,
+    "admin": "路",
+    "coord_source": [
+      "GeoNames CN 地名库：Changsha（PPLA）"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四·荆湖南路（治潭州）"
+    ]
+  },
+  {
+    "id": "fujianlu",
+    "song": "福建路",
+    "modern": "福建福州（治福州）",
+    "lon": 119.31,
+    "lat": 26.06,
+    "admin": "路",
+    "coord_source": [
+      "GeoNames CN 地名库：Fuzhou（PPLA）"
+    ],
+    "source": [
+      "《宋史》卷89 地理志五·福建路（治福州）"
+    ]
+  },
+  {
+    "id": "guangnandonglu",
+    "song": "广南东路",
+    "aliases": [
+      "广东路"
+    ],
+    "modern": "广东广州（治广州）",
+    "lon": 113.25,
+    "lat": 23.12,
+    "admin": "路",
+    "coord_source": [
+      "GeoNames CN 地名库：Guangzhou（PPLA）"
+    ],
+    "source": [
+      "《宋史》卷90 地理志六·广南东路（治广州）"
+    ]
+  },
+  {
+    "id": "kaifengfu",
+    "song": "开封府",
+    "aliases": [
+      "东京",
+      "汴京",
+      "汴梁"
+    ],
+    "modern": "河南开封",
+    "lon": 114.31,
+    "lat": 34.8,
+    "admin": "州",
+    "road": "京畿路",
+    "coord_source": [
+      "GeoNames CN 地名库：Kaifeng（PPL）"
+    ],
+    "source": [
+      "《宋史》卷85 地理志一 京畿路·开封府"
+    ]
+  },
+  {
+    "id": "henanfu",
+    "song": "河南府",
+    "aliases": [
+      "西京",
+      "洛阳"
+    ],
+    "modern": "河南洛阳",
+    "lon": 112.44,
+    "lat": 34.67,
+    "admin": "州",
+    "road": "京西北路",
+    "coord_source": [
+      "GeoNames CN 地名库：Luoyang（PPLA2）"
+    ],
+    "source": [
+      "《宋史》卷85 地理志一 京西北路·河南府"
+    ]
+  },
+  {
+    "id": "yingtianfu",
+    "song": "应天府",
+    "aliases": [
+      "宋州",
+      "南京",
+      "睢阳"
+    ],
+    "modern": "河南商丘",
+    "lon": 115.66,
+    "lat": 34.41,
+    "admin": "州",
+    "road": "京东西路",
+    "coord_source": [
+      "GeoNames CN 地名库：Shangqiu（PPLA2）"
+    ],
+    "source": [
+      "《宋史》卷85 地理志一 京东西路·应天府"
+    ]
+  },
+  {
+    "id": "damingfu",
+    "song": "大名府",
+    "aliases": [
+      "北京",
+      "魏郡"
+    ],
+    "modern": "河北邯郸大名",
+    "lon": 115.14,
+    "lat": 36.29,
+    "admin": "州",
+    "road": "河北东路",
+    "coord_source": [
+      "GeoNames CN 地名库：Daming（PPLA3）"
+    ],
+    "source": [
+      "《宋史》卷86 地理志二 河北东路·大名府"
+    ]
+  },
+  {
+    "id": "xiangyangfu",
+    "song": "襄阳府",
+    "aliases": [
+      "襄州",
+      "襄阳"
+    ],
+    "modern": "湖北襄阳",
+    "lon": 112.14,
+    "lat": 32.04,
+    "admin": "州",
+    "road": "京西南路",
+    "coord_source": [
+      "GeoNames CN 地名库：Xiangyang（PPLA2）"
+    ],
+    "source": [
+      "《宋史》卷85 地理志一 京西南路·襄阳府"
+    ]
+  },
+  {
+    "id": "jianglingfu",
+    "song": "江陵府",
+    "aliases": [
+      "荆州",
+      "荆南"
+    ],
+    "modern": "湖北荆州",
+    "lon": 112.19,
+    "lat": 30.35,
+    "admin": "州",
+    "road": "荆湖北路",
+    "coord_source": [
+      "GeoNames CN 地名库：Jingzhou（PPLA2）"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四 荆湖北路·江陵府"
+    ]
+  },
+  {
+    "id": "ezhou",
+    "song": "鄂州",
+    "aliases": [
+      "江夏",
+      "武昌"
+    ],
+    "modern": "湖北武汉（治江夏，今武昌）",
+    "lon": 114.27,
+    "lat": 30.58,
+    "admin": "州",
+    "road": "荆湖北路",
+    "coord_source": [
+      "GeoNames CN 地名库：Wuhan（PPLA）"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四 荆湖北路·鄂州"
+    ]
+  },
+  {
+    "id": "yuezhou",
+    "song": "岳州",
+    "aliases": [
+      "巴陵",
+      "岳阳"
+    ],
+    "modern": "湖南岳阳",
+    "lon": 113.12,
+    "lat": 29.37,
+    "admin": "州",
+    "road": "荆湖北路",
+    "coord_source": [
+      "GeoNames CN 地名库：Yueyang（PPLA2）"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四 荆湖北路·岳州"
+    ]
+  },
+  {
+    "id": "huangzhou",
+    "song": "黄州",
+    "aliases": [
+      "齐安",
+      "黄冈"
+    ],
+    "modern": "湖北黄冈",
+    "lon": 114.87,
+    "lat": 30.45,
+    "admin": "州",
+    "road": "淮南西路",
+    "coord_source": [
+      "GeoNames CN 地名库：Huanggang（PPLA2）"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四 淮南西路·黄州"
+    ]
+  },
+  {
+    "id": "luzhou",
+    "song": "庐州",
+    "aliases": [
+      "庐江",
+      "合肥"
+    ],
+    "modern": "安徽合肥",
+    "lon": 117.28,
+    "lat": 31.86,
+    "admin": "州",
+    "road": "淮南西路",
+    "coord_source": [
+      "GeoNames CN 地名库：Hefei（PPLA）"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四 淮南西路·庐州"
+    ]
+  },
+  {
+    "id": "yangzhou",
+    "song": "扬州",
+    "aliases": [
+      "广陵",
+      "江都",
+      "维扬"
+    ],
+    "modern": "江苏扬州",
+    "lon": 119.44,
+    "lat": 32.4,
+    "admin": "州",
+    "road": "淮南东路",
+    "coord_source": [
+      "GeoNames CN 地名库：Yangzhou（PPL）"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四 淮南东路·扬州"
+    ]
+  },
+  {
+    "id": "chuzhou",
+    "song": "滁州",
+    "aliases": [
+      "永阳"
+    ],
+    "modern": "安徽滁州",
+    "lon": 118.3,
+    "lat": 32.32,
+    "admin": "州",
+    "road": "淮南东路",
+    "coord_source": [
+      "GeoNames CN 地名库：Chuzhou（PPLA2）"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四 淮南东路·滁州"
+    ]
+  },
+  {
+    "id": "chuzhou_huai",
+    "song": "楚州",
+    "aliases": [
+      "山阳",
+      "淮阴"
+    ],
+    "modern": "江苏淮安",
+    "lon": 119.02,
+    "lat": 33.59,
+    "admin": "州",
+    "road": "淮南东路",
+    "coord_source": [
+      "GeoNames CN 地名库：Huai'an（PPL）"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四 淮南东路·楚州"
+    ]
+  },
+  {
+    "id": "xuzhou",
+    "song": "徐州",
+    "aliases": [
+      "彭城"
+    ],
+    "modern": "江苏徐州",
+    "lon": 117.28,
+    "lat": 34.2,
+    "admin": "州",
+    "road": "京东西路",
+    "coord_source": [
+      "GeoNames CN 地名库：Xuzhou（PPLA2）"
+    ],
+    "source": [
+      "《宋史》卷85 地理志一 京东西路·徐州"
+    ]
+  },
+  {
+    "id": "yingzhou",
+    "song": "颍州",
+    "aliases": [
+      "汝阴",
+      "顺昌"
+    ],
+    "modern": "安徽阜阳",
+    "lon": 115.71,
+    "lat": 32.94,
+    "admin": "州",
+    "road": "京西北路",
+    "coord_source": [
+      "GeoNames CN 地名库：Fuyang Shi（ADM2）"
+    ],
+    "source": [
+      "《宋史》卷85 地理志一 京西北路·顺昌府"
+    ]
+  },
+  {
+    "id": "mizhou",
+    "song": "密州",
+    "aliases": [
+      "高密",
+      "东武"
+    ],
+    "modern": "山东诸城",
+    "lon": 119.4,
+    "lat": 36.01,
+    "admin": "州",
+    "road": "京东东路",
+    "coord_source": [
+      "GeoNames CN 地名库：Zhucheng Shi（ADM3）"
+    ],
+    "source": [
+      "《宋史》卷85 地理志一 京东东路·密州"
+    ]
+  },
+  {
+    "id": "jiangningfu",
+    "song": "江宁府",
+    "aliases": [
+      "建康府",
+      "金陵",
+      "升州",
+      "建邺"
+    ],
+    "modern": "江苏南京",
+    "lon": 118.78,
+    "lat": 32.06,
+    "admin": "州",
+    "road": "江南东路",
+    "coord_source": [
+      "GeoNames CN 地名库：Nanjing（PPLA）"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四 江南东路·江宁府"
+    ]
+  },
+  {
+    "id": "taipingzhou",
+    "song": "太平州",
+    "aliases": [
+      "当涂",
+      "姑孰"
+    ],
+    "modern": "安徽当涂",
+    "lon": 118.64,
+    "lat": 31.46,
+    "admin": "州",
+    "road": "江南东路",
+    "coord_source": [
+      "GeoNames CN 地名库：Dangtu Xian（ADM3）"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四 江南东路·太平州"
+    ]
+  },
+  {
+    "id": "hongzhou",
+    "song": "洪州",
+    "aliases": [
+      "隆兴府",
+      "豫章",
+      "南昌"
+    ],
+    "modern": "江西南昌",
+    "lon": 115.85,
+    "lat": 28.68,
+    "admin": "州",
+    "road": "江南西路",
+    "coord_source": [
+      "GeoNames CN 地名库：Nanchang（PPLA）"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四 江南西路·隆兴府"
+    ]
+  },
+  {
+    "id": "jiangzhou",
+    "song": "江州",
+    "aliases": [
+      "浔阳",
+      "九江"
+    ],
+    "modern": "江西九江",
+    "lon": 116,
+    "lat": 29.7,
+    "admin": "州",
+    "road": "江南西路",
+    "coord_source": [
+      "GeoNames CN 地名库：Jiujiang（PPLA2）"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四 江南西路·江州"
+    ]
+  },
+  {
+    "id": "qianzhou",
+    "song": "虔州",
+    "aliases": [
+      "赣州",
+      "南康",
+      "章贡"
+    ],
+    "modern": "江西赣州",
+    "lon": 114.93,
+    "lat": 25.85,
+    "admin": "州",
+    "road": "江南西路",
+    "coord_source": [
+      "GeoNames CN 地名库：Ganzhou（PPLA2）"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四 江南西路·赣州"
+    ]
+  },
+  {
+    "id": "tanzhou",
+    "song": "潭州",
+    "aliases": [
+      "长沙",
+      "武安"
+    ],
+    "modern": "湖南长沙",
+    "lon": 112.97,
+    "lat": 28.2,
+    "admin": "州",
+    "road": "荆湖南路",
+    "coord_source": [
+      "GeoNames CN 地名库：Changsha（PPLA）"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四 荆湖南路·潭州"
+    ]
+  },
+  {
+    "id": "guiyangjun",
+    "song": "桂阳军",
+    "aliases": [
+      "桂阳监"
+    ],
+    "modern": "湖南郴州桂阳",
+    "lon": 112.66,
+    "lat": 25.85,
+    "admin": "州",
+    "road": "荆湖南路",
+    "coord_source": [
+      "GeoNames CN 地名库：Guiyang Xian（ADM3）"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四 荆湖南路·桂阳军"
+    ]
+  },
+  {
+    "id": "fuzhou",
+    "song": "福州",
+    "aliases": [
+      "长乐",
+      "三山"
+    ],
+    "modern": "福建福州",
+    "lon": 119.31,
+    "lat": 26.06,
+    "admin": "州",
+    "road": "福建路",
+    "coord_source": [
+      "GeoNames CN 地名库：Fuzhou（PPLA）"
+    ],
+    "source": [
+      "《宋史》卷89 地理志五 福建路·福州"
+    ]
+  },
+  {
+    "id": "jianzhou",
+    "song": "建州",
+    "aliases": [
+      "建宁府",
+      "建安"
+    ],
+    "modern": "福建建瓯",
+    "lon": 118.32,
+    "lat": 27.04,
+    "admin": "州",
+    "road": "福建路",
+    "coord_source": [
+      "GeoNames CN 地名库：Jian’ou（PPLA3）"
+    ],
+    "source": [
+      "《宋史》卷89 地理志五 福建路·建宁府"
+    ]
+  },
+  {
+    "id": "quanzhou",
+    "song": "泉州",
+    "aliases": [
+      "清源",
+      "温陵"
+    ],
+    "modern": "福建泉州",
+    "lon": 118.59,
+    "lat": 24.91,
+    "admin": "州",
+    "road": "福建路",
+    "coord_source": [
+      "GeoNames CN 地名库：Quanzhou（PPLA2）"
+    ],
+    "source": [
+      "《宋史》卷89 地理志五 福建路·泉州"
+    ]
+  },
+  {
+    "id": "guangzhou",
+    "song": "广州",
+    "aliases": [
+      "南海",
+      "番禺",
+      "羊城"
+    ],
+    "modern": "广东广州",
+    "lon": 113.25,
+    "lat": 23.12,
+    "admin": "州",
+    "road": "广南东路",
+    "coord_source": [
+      "GeoNames CN 地名库：Guangzhou（PPLA）"
+    ],
+    "source": [
+      "《宋史》卷90 地理志六 广南东路·广州"
+    ]
+  },
+  {
+    "id": "guizhou",
+    "song": "桂州",
+    "aliases": [
+      "静江府",
+      "临桂",
+      "始安"
+    ],
+    "modern": "广西桂林",
+    "lon": 110.3,
+    "lat": 25.28,
+    "admin": "州",
+    "road": "广南西路",
+    "coord_source": [
+      "GeoNames CN 地名库：Guilin（PPLA2）"
+    ],
+    "source": [
+      "《宋史》卷90 地理志六 广南西路·静江府"
+    ]
+  },
+  {
+    "id": "changhuajun",
+    "song": "昌化军",
+    "aliases": [
+      "儋州",
+      "南宁军",
+      "儋耳"
+    ],
+    "modern": "海南儋州（治宜伦，今中和镇）",
+    "lon": 109.34,
+    "lat": 19.74,
+    "admin": "州",
+    "road": "广南西路",
+    "coord_source": [
+      "GeoNames CN 地名库：Zhonghe（PPLA4）"
+    ],
+    "source": [
+      "《宋史》卷90 地理志六 广南西路·南宁军"
+    ]
+  },
+  {
+    "id": "chengdufu",
+    "song": "成都府",
+    "aliases": [
+      "益州",
+      "锦官城"
+    ],
+    "modern": "四川成都",
+    "lon": 104.07,
+    "lat": 30.67,
+    "admin": "州",
+    "road": "成都府路",
+    "coord_source": [
+      "GeoNames CN 地名库：Chengdu（PPLA）"
+    ],
+    "source": [
+      "《宋史》卷89 地理志五 成都府路·成都府"
+    ]
+  },
+  {
+    "id": "meizhou",
+    "song": "眉州",
+    "aliases": [
+      "眉山",
+      "通义"
+    ],
+    "modern": "四川眉山",
+    "lon": 103.84,
+    "lat": 30.04,
+    "admin": "州",
+    "road": "成都府路",
+    "coord_source": [
+      "GeoNames CN 地名库：Meishan（PPLA2）"
+    ],
+    "source": [
+      "《宋史》卷89 地理志五 成都府路·眉州"
+    ]
+  },
+  {
+    "id": "hangzhou",
+    "song": "杭州",
+    "aliases": [
+      "临安府",
+      "余杭",
+      "钱塘",
+      "行在"
+    ],
+    "modern": "浙江杭州",
+    "lon": 120.16,
+    "lat": 30.29,
+    "admin": "州",
+    "road": "两浙西路",
+    "coord_source": [
+      "GeoNames CN 地名库：Hangzhou（PPLA）"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四 两浙西路·临安府"
+    ]
+  },
+  {
+    "id": "suzhou",
+    "song": "苏州",
+    "aliases": [
+      "平江府",
+      "吴郡",
+      "姑苏"
+    ],
+    "modern": "江苏苏州",
+    "lon": 120.6,
+    "lat": 31.3,
+    "admin": "州",
+    "road": "两浙西路",
+    "coord_source": [
+      "GeoNames CN 地名库：Suzhou（PPLA2）"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四 两浙西路·平江府"
+    ]
+  },
+  {
+    "id": "yuezhou_zhe",
+    "song": "越州",
+    "aliases": [
+      "绍兴府",
+      "会稽"
+    ],
+    "modern": "浙江绍兴",
+    "lon": 120.58,
+    "lat": 30,
+    "admin": "州",
+    "road": "两浙东路",
+    "coord_source": [
+      "GeoNames CN 地名库：Shaoxing（PPLA3）"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四 两浙东路·绍兴府"
+    ]
+  },
+  {
+    "id": "huzhou",
+    "song": "湖州",
+    "aliases": [
+      "安吉州",
+      "吴兴",
+      "苕溪"
+    ],
+    "modern": "浙江湖州",
+    "lon": 120.09,
+    "lat": 30.87,
+    "admin": "州",
+    "road": "两浙西路",
+    "coord_source": [
+      "GeoNames CN 地名库：Huzhou（PPLA2）"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四 两浙西路·湖州"
+    ]
+  },
+  {
+    "id": "mingzhou",
+    "song": "明州",
+    "aliases": [
+      "庆元府",
+      "鄞",
+      "四明"
+    ],
+    "modern": "浙江宁波",
+    "lon": 121.55,
+    "lat": 29.88,
+    "admin": "州",
+    "road": "两浙东路",
+    "coord_source": [
+      "GeoNames CN 地名库：Ningbo（PPLA2）"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四 两浙东路·庆元府"
+    ]
+  },
+  {
+    "id": "taizhou",
+    "song": "台州",
+    "aliases": [
+      "临海",
+      "赤城"
+    ],
+    "modern": "浙江台州临海",
+    "lon": 121.14,
+    "lat": 28.86,
+    "admin": "州",
+    "road": "两浙东路",
+    "coord_source": [
+      "GeoNames CN 地名库：Linhai（PPLA3）"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四 两浙东路·台州"
+    ]
+  },
+  {
+    "id": "wuzhou",
+    "song": "婺州",
+    "aliases": [
+      "金华",
+      "东阳郡"
+    ],
+    "modern": "浙江金华",
+    "lon": 119.64,
+    "lat": 29.11,
+    "admin": "州",
+    "road": "两浙东路",
+    "coord_source": [
+      "GeoNames CN 地名库：Jinhua（PPLA2）"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四 两浙东路·婺州"
+    ]
+  },
+  {
+    "id": "zhenjiangfu",
+    "song": "镇江府",
+    "aliases": [
+      "润州",
+      "京口",
+      "丹徒"
+    ],
+    "modern": "江苏镇江",
+    "lon": 119.46,
+    "lat": 32.21,
+    "admin": "州",
+    "road": "两浙西路",
+    "coord_source": [
+      "GeoNames CN 地名库：Zhenjiang（PPLA2）"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四 两浙西路·镇江府"
+    ]
+  },
+  {
+    "id": "changzhou",
+    "song": "常州",
+    "aliases": [
+      "晋陵",
+      "毗陵"
+    ],
+    "modern": "江苏常州",
+    "lon": 119.95,
+    "lat": 31.77,
+    "admin": "州",
+    "road": "两浙西路",
+    "coord_source": [
+      "GeoNames CN 地名库：Changzhou（PPLA2）"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四 两浙西路·常州"
+    ]
+  },
+  {
+    "id": "jiangyinjun",
+    "song": "江阴军",
+    "aliases": [
+      "江阴"
+    ],
+    "modern": "江苏江阴",
+    "lon": 120.3,
+    "lat": 31.83,
+    "admin": "州",
+    "road": "两浙西路",
+    "coord_source": [
+      "GeoNames CN 地名库：Jiangyin Shi（ADM3）"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四 两浙西路·江阴军"
+    ]
+  },
+  {
+    "id": "jiangningxian",
+    "song": "江宁县",
+    "modern": "江苏南京江宁",
+    "lon": 118.6,
+    "lat": 31.87,
+    "admin": "县",
+    "road": "江南东路",
+    "coord_source": [
+      "GeoNames CN 地名库：Jiangning（PPLA4）"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四 江南东路·江宁府（领江宁县）"
+    ]
+  },
+  {
+    "id": "taipingxian",
+    "song": "太平县",
+    "modern": "安徽黄山市黄山区",
+    "lon": 118.13,
+    "lat": 30.29,
+    "admin": "县",
+    "road": "江南东路",
+    "coord_source": [
+      "GeoNames CN 地名库：Huangshan Qu（ADM3）"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四 江南东路·宁国府（领太平县）"
+    ]
+  },
+  {
+    "id": "changhuaxian",
+    "song": "昌化县",
+    "modern": "浙江杭州临安昌化",
+    "lon": 119.22,
+    "lat": 30.17,
+    "admin": "县",
+    "road": "两浙西路",
+    "coord_source": [
+      "GeoNames CN 地名库：Changhua（PPLA4）"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四 两浙西路·临安府（领昌化县）"
+    ]
+  },
+  {
+    "id": "anjixian",
+    "song": "安吉县",
+    "modern": "浙江湖州安吉",
+    "lon": 119.69,
+    "lat": 30.64,
+    "admin": "县",
+    "road": "两浙西路",
+    "coord_source": [
+      "GeoNames CN 地名库：Anji Xian（ADM3）"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四 两浙西路·湖州（领安吉县）"
+    ]
+  },
+  {
+    "id": "linanxian",
+    "song": "临安县",
+    "modern": "浙江杭州临安",
+    "lon": 119.72,
+    "lat": 30.24,
+    "admin": "县",
+    "road": "两浙西路",
+    "coord_source": [
+      "GeoNames CN 地名库：Lin’an（PPLA3）"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四 两浙西路·临安府（领临安县）"
+    ]
+  }
+]
