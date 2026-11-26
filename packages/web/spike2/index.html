@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>宋境底图 · 成品资产目视验收（spike2）</title>
+<style>
+  /* 色彩取自 docs/ui/DESIGN.md；本页零构建、零三方 JS */
+  :root{
+    --paper:#f2ece0; --paper-deep:#e7dfcf; --ink:#2a2622; --ink-soft:#5b544c;
+    --ink-faint:#8d857a; --cinnabar:#b2371f; --water:#6d8b96; --land:#c8b99c;
+  }
+  html,body{margin:0;background:var(--paper-deep);color:var(--ink);
+    font-family:"Noto Serif SC","Source Han Serif SC","Songti SC",SimSun,serif;}
+  main{padding:20px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;
+    box-sizing:border-box;min-height:100svh;}
+  .stage{position:relative;overflow:hidden;max-width:100%;aspect-ratio:7/6;
+    height:calc(100svh - 96px);background:var(--paper);}
+  .stage > *{position:absolute;inset:0;width:100%;height:100%;}
+  /* 1 纸纹（最底层，露出图廓外的纸底） */
+  .paper{background:url("../public/assets/paper-512.webp") repeat;background-size:512px 512px;}
+  #map{display:block;pointer-events:none;}
+  .fail{position:absolute;left:16px;bottom:12px;margin:0;font-size:13px;line-height:1.7;
+    color:var(--cinnabar);}
+  .note{margin:0;font-size:13px;line-height:1.5;color:var(--ink-soft);letter-spacing:.5px;}
+  @media (max-width:767px){
+    main{padding:0;gap:0;}
+    .stage{height:auto;width:100%;aspect-ratio:3/4;}
+    .note{padding:12px 16px 20px;}
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="stage" id="stage">
+    <div class="paper"></div>
+    <svg id="map" viewBox="0 0 1792 1536" preserveAspectRatio="xMidYMid slice" role="img"
+         aria-label="宋境示意底图：地形晕渲、海岸、水系、单一宋境外轮廓、测试站点与竖排注记">
+      <defs>
+        <pattern id="grain" width="512" height="512" patternUnits="userSpaceOnUse">
+          <image href="../public/assets/paper-512.webp" width="512" height="512"/>
+        </pattern>
+      </defs>
+      <!-- 2 地形晕渲（含海陆分色与海岸描边）；移动端换 896 宽 -->
+      <image id="terrain" x="0" y="0" width="1792" height="1536" preserveAspectRatio="none"/>
+      <!-- 纸纹再压一层：multiply ≤0.35，让地形与矢量统一到同一张纸上 -->
+      <rect width="1792" height="1536" fill="url(#grain)" opacity=".28" style="mix-blend-mode:multiply"/>
+      <!-- 3 水系 -->
+      <g id="lakes" fill="var(--water)" fill-opacity=".5" fill-rule="evenodd"></g>
+      <g id="rivers" fill="none" stroke="var(--water)" stroke-opacity=".78"
+         stroke-linecap="round" stroke-linejoin="round"></g>
+      <!-- 4 疆域：单一闭合面，双层描边（外浅粗、内深细） -->
+      <g id="territory">
+        <path id="wash" fill="var(--land)" fill-opacity=".24" fill-rule="evenodd"
+              stroke="var(--paper)" stroke-opacity=".45" stroke-width="10" stroke-linejoin="round"/>
+        <path id="edge" fill="none" stroke="var(--ink)" stroke-opacity=".86" stroke-width="4"
+              stroke-linejoin="round"/>
+      </g>
+      <!-- 5 站点 6 注记 -->
+      <g id="stations"></g>
+      <g id="labels"></g>
+      <g fill="none">
+        <rect x="24" y="24" width="1744" height="1488" stroke="var(--ink)" stroke-opacity=".24" stroke-width="7"/>
+        <rect x="37" y="37" width="1718" height="1462" stroke="var(--ink)" stroke-opacity=".7" stroke-width="2"/>
+      </g>
+    </svg>
+    <p class="fail" id="fail" hidden></p>
+  </div>
+  <p class="note">宋境示意 · 非测绘成果 · 不绘现代国界与省界 · 不绘辽、西夏、金、大理等并立政权轮廓</p>
+</main>
+<script>
+(function(){
+  "use strict";
+  // 与 scripts/bake/grid.ts 同值：z6 的 7×6 块瓦片（1792×1536），故栅格与矢量天然配准
+  var Z=6, X0=48, Y0=23, WORLD=256*Math.pow(2,Z);
+  var px=function(lon){ return (lon+180)/360*WORLD - X0*256; };
+  var py=function(lat){ return (1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*WORLD - Y0*256; };
+  var ASSETS = "../public/assets/";
+  var NS = "http://www.w3.org/2000/svg";
+  var MOBILE = window.matchMedia("(max-width:767px)").matches;
+
+  var svg = document.getElementById("map");
+  // 移动端：裁掉两侧海面，把宋境放到竖屏里（同一 viewBox，栅格与矢量一起裁）
+  if (MOBILE) svg.setAttribute("viewBox", "400 0 1152 1536");
+  document.getElementById("terrain").setAttribute("href", ASSETS + (MOBILE ? "terrain-896.webp" : "terrain-1792.webp"));
+
+  function d(flat, closed){
+    var s = "M"+px(flat[0]).toFixed(1)+" "+py(flat[1]).toFixed(1);
+    for(var i=2;i<flat.length;i+=2) s += "L"+px(flat[i]).toFixed(1)+" "+py(flat[i+1]).toFixed(1);
+    return closed ? s+"Z" : s;
+  }
+  function el(name, attrs){
+    var e = document.createElementNS(NS, name);
+    for(var k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+  function get(name){ return fetch(ASSETS+name).then(function(r){ if(!r.ok) throw new Error(name+" "+r.status); return r.json(); }); }
+
+  // 20 个测试站点：取自 data/compiled/places.json 的真实坐标（非示意）
+  var STATIONS = [
+    ["开封府",114.31,34.8],["河南府",112.44,34.67],["大名府",115.14,36.29],["徐州",117.28,34.2],
+    ["密州",119.4,36.01],["楚州",119.02,33.59],["扬州",119.44,32.4],["庐州",117.28,31.86],
+    ["江宁府",118.78,32.06],["杭州",120.16,30.29],["明州",121.55,29.88],["台州",121.14,28.86],
+    ["福州",119.31,26.06],["泉州",118.59,24.91],["广州",113.25,23.12],["桂州",110.3,25.28],
+    ["昌化军",109.34,19.74],["襄阳府",112.14,32.04],["江陵府",112.19,30.35],["成都府",104.07,30.67]
+  ];
+  // 3 条竖排注记（州府名，最高一级）
+  var LABELS = [["汴京",114.31,34.8],["临安",120.16,30.29],["成都",104.07,30.67]];
+
+  var stations = document.getElementById("stations"), labels = document.getElementById("labels");
+  STATIONS.forEach(function(s){
+    var x = px(s[1]), y = py(s[2]);
+    stations.appendChild(el("circle", {cx:x, cy:y, r:9, fill:"var(--paper)", "fill-opacity":".72"}));
+    stations.appendChild(el("circle", {cx:x, cy:y, r:5, fill:"var(--ink)", "fill-opacity":".88"}));
+  });
+  LABELS.forEach(function(l){
+    var t = el("text", {x:px(l[1]), y:py(l[2])-18, "font-size":30, fill:"var(--ink)",
+      "writing-mode":"vertical-rl", stroke:"var(--paper)", "stroke-width":6,
+      "stroke-opacity":".85", "paint-order":"stroke", "letter-spacing":"2"});
+    t.textContent = l[0];
+    labels.appendChild(t);
+  });
+
+  Promise.all([get("rivers.json"), get("lakes.json"), get("song-territory.json")]).then(function(res){
+    var rivers = document.getElementById("rivers"), lakes = document.getElementById("lakes");
+    res[0].rivers.forEach(function(r){
+      rivers.appendChild(el("path", {d:d(r.p, false), "stroke-width":r.w}));
+    });
+    res[1].lakes.forEach(function(ring){
+      lakes.appendChild(el("path", {d:d(ring, true)}));
+    });
+    var flat = res[2].geometry.coordinates[0].reduce(function(acc, p){ return acc.concat(p); }, []);
+    var path = d(flat, true);
+    document.getElementById("wash").setAttribute("d", path);
+    document.getElementById("edge").setAttribute("d", path);
+  }).catch(function(err){
+    var box = document.getElementById("fail");
+    box.hidden = false;
+    box.textContent = "矢量资产读取失败（" + err.message + "）：请在 packages/web 下起静态服务器再打开本页。";
+  });
+})();
+</script>
+</body>
+</html>
