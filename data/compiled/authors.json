@@ -1,0 +1,20 @@
+[
+  {
+    "id": "sushi",
+    "name": "苏轼",
+    "aliases": [
+      "蘇軾",
+      "子瞻",
+      "东坡居士",
+      "苏东坡"
+    ],
+    "birth": 1037,
+    "death": 1101,
+    "birth_precision": "year",
+    "dynasty_stage": "北宋中后期",
+    "bio_short": "眉州眉山人。元丰间谪黄州，晚岁远贬惠州、儋州。",
+    "source": [
+      "《宋史》卷338 苏轼传"
+    ]
+  }
+]

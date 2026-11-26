@@ -1,0 +1,132 @@
+[
+  {
+    "id": "sushi-kaifeng-1069",
+    "place": "kaifengfu",
+    "from": 1069,
+    "to": 1071,
+    "kind": "任所",
+    "note": "还朝任职；此段无系年可考之词，仅作行迹站点",
+    "author": "sushi",
+    "precision": "year",
+    "source": [
+      "《宋史》卷338 苏轼传"
+    ]
+  },
+  {
+    "id": "sushi-hangzhou-1071",
+    "place": "hangzhou",
+    "from": 1071,
+    "to": 1074,
+    "kind": "任所",
+    "note": "通判杭州，以到任与离任为界",
+    "author": "sushi",
+    "precision": "year",
+    "source": [
+      "《宋史》卷338 苏轼传"
+    ]
+  },
+  {
+    "id": "sushi-mizhou-1074",
+    "place": "mizhou",
+    "from": 1074,
+    "to": 1076,
+    "kind": "任所",
+    "note": "知密州",
+    "author": "sushi",
+    "precision": "year",
+    "source": [
+      "《宋史》卷338 苏轼传"
+    ]
+  },
+  {
+    "id": "sushi-xuzhou-1077",
+    "place": "xuzhou",
+    "from": 1077,
+    "to": 1079,
+    "kind": "任所",
+    "note": "知徐州",
+    "author": "sushi",
+    "precision": "year",
+    "source": [
+      "《宋史》卷338 苏轼传"
+    ]
+  },
+  {
+    "id": "sushi-huzhou-1079",
+    "place": "huzhou",
+    "from": 1079,
+    "to": 1079,
+    "kind": "任所",
+    "note": "知湖州，到任未久即被逮赴乌台",
+    "author": "sushi",
+    "precision": "year",
+    "source": [
+      "《宋史》卷338 苏轼传"
+    ]
+  },
+  {
+    "id": "sushi-huangzhou-1080",
+    "place": "huangzhou",
+    "from": 1080,
+    "to": 1084,
+    "kind": "贬所",
+    "note": "贬黄州团练副使，元丰三年至七年",
+    "author": "sushi",
+    "precision": "year",
+    "source": [
+      "《宋史》卷338 苏轼传"
+    ]
+  },
+  {
+    "id": "sushi-yingzhou-1091",
+    "place": "yingzhou",
+    "from": 1091,
+    "to": 1092,
+    "kind": "任所",
+    "note": "知颍州",
+    "author": "sushi",
+    "precision": "year",
+    "source": [
+      "《宋史》卷338 苏轼传"
+    ]
+  },
+  {
+    "id": "sushi-yangzhou-1092",
+    "place": "yangzhou",
+    "from": 1092,
+    "to": 1092,
+    "kind": "任所",
+    "note": "知扬州，短期内召还",
+    "author": "sushi",
+    "precision": "year",
+    "source": [
+      "《宋史》卷338 苏轼传"
+    ]
+  },
+  {
+    "id": "sushi-changhuajun-1097",
+    "place": "changhuajun",
+    "from": 1097,
+    "to": 1100,
+    "kind": "贬所",
+    "note": "贬儋州（昌化军）",
+    "author": "sushi",
+    "precision": "year",
+    "source": [
+      "《宋史》卷338 苏轼传"
+    ]
+  },
+  {
+    "id": "sushi-changzhou-1101",
+    "place": "changzhou",
+    "from": 1101,
+    "to": 1101,
+    "kind": "居所",
+    "note": "北归卒于常州",
+    "author": "sushi",
+    "precision": "year",
+    "source": [
+      "《宋史》卷338 苏轼传"
+    ]
+  }
+]
