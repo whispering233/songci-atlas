@@ -1,0 +1,28 @@
+// @ts-check
+import js from "@eslint/js";
+import tseslint from "typescript-eslint";
+
+/** 跨功能引用一律拦截，只允许经 shared 通信（architecture.md §4 铁律 1） */
+const crossFeature = {
+  group: ["@/features/*"],
+  message: "features 之间不得互相引用：把共用逻辑放进 shared，或通过 props/事件传递。",
+};
+
+const sharedToFeature = {
+  group: ["@/features/*", "../features/*", "../../features/*", "../../../features/*"],
+  message: "shared 不得依赖 features：依赖方向只能是 features → shared。",
+};
+
+export default tseslint.config(
+  { ignores: ["**/node_modules/**", "**/dist/**", "**/coverage/**"] },
+  js.configs.recommended,
+  ...tseslint.configs.recommended,
+  {
+    files: ["packages/web/src/features/**/*.{ts,tsx}"],
+    rules: { "no-restricted-imports": ["error", { patterns: [crossFeature] }] },
+  },
+  {
+    files: ["packages/web/src/shared/**/*.{ts,tsx}"],
+    rules: { "no-restricted-imports": ["error", { patterns: [sharedToFeature] }] },
+  },
+);

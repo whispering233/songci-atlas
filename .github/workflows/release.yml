@@ -1,0 +1,18 @@
+# 推送版本 tag（v*）时，从根 CHANGELOG.md 按 tag 版本段创建 GitHub Release。
+# 依赖根级 CHANGELOG.md 存在。
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: hermannm/release-from-changelog@v0.2.6

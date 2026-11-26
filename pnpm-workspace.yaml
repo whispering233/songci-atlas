@@ -1,0 +1,6 @@
+packages:
+  - "packages/*"
+
+# pnpm 11+ 需显式批准构建脚本，否则依赖的 postinstall 被静默跳过
+allowBuilds:
+  esbuild: true

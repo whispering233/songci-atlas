@@ -52,7 +52,7 @@ typecheck → lint → unit test → validate-data → build
 | :--- | :--- |
 | 平台 | Cloudflare Pages |
 | 模式 | **Direct Upload**（关闭 Git 集成），由 GitHub Actions 上传产物 |
-| secrets | `CF_API_TOKEN`、`CF_ACCOUNT_ID` |
+| secrets | `CF_API_TOKEN`、`CF_ACCOUNT_ID`；仓库变量 `CF_PAGES_PROJECT`（Pages 项目名） |
 | 发布触发 | 主分支 push |
 | 回滚 | 重新发布上一个 commit 的产物；不使用平台侧回滚 |
 

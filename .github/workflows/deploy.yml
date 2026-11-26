@@ -1,0 +1,41 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  # 手动补发入口：Pages 侧故障或需要重发同一 commit 时用
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v4.4.0
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # 发布前必须过检查链：数据与类型错误不能进线上（docs/design/build.md §3）
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm build
+      # Pages 项目设为 Direct Upload（关闭 Git 集成），由这里上传产物
+      - name: Deploy to Cloudflare Pages
+        run: >-
+          pnpm dlx wrangler@4 pages deploy packages/web/dist
+          --project-name="${{ vars.CF_PAGES_PROJECT }}"
+          --branch="${GITHUB_REF_NAME}"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}

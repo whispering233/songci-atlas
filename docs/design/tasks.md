@@ -5,21 +5,14 @@
 ## 依赖关系
 
 ```text
-T0 ──┬─ T2 ─┬─ T3 ─┐
-     │      └─ T4 ─┴─ T5 ─┐
-     └─ T6 ───────────────┴─ T7 ── T8 ── T9
+T2 → {T3, T4} → T5 ─┐
+T6 ──────────────────┴→ T7 → T8 → T9
 
-T1（独立，可随时并行）── 其结果供 T9 使用
+T1（独立）→ 供 T9
 ```
 
-- **可并行**：T1 与 T0 并行；T3 与 T4 并行；T6 与 T2–T5 并行。
-- **必须串行**：T2 在 T0 之后；T5 在 T3、T4 之后；T7 在 T5、T6 之后。
-
-## T0 · 脚手架与工程约定
-
-- **范围**：pnpm workspace（`packages/*`）、`packages/web` 的 Vite + TS + React + Tailwind 4 骨架、vitest、ESLint（含分层强制规则）、三条 GitHub Actions 工作流、Pages Direct Upload 配置。
-- **验收**：`pnpm -F web build` 通过；`ci` 工作流在 PR 上通过；`deploy` 能把一个空白页发布到 Pages；ESLint 对 `features` 互引与 `shared → features` 报错。
-- **依赖**：无
+- **可并行**：T1 随时；T3 与 T4；T6 与 T2–T5。
+- **必须串行**：T3、T4 在 T2 之后；T5 在 T3、T4 之后；T7 在 T5、T6 之后；T8 在 T7 之后；T9 在 T8、T1 之后。
 
 ## T1 · 关于页文案与文档定稿
 

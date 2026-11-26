@@ -1,0 +1,10 @@
+# 统一换行，避免 Windows 下的 CRLF 噪声
+* text=auto eol=lf
+
+# 文档与源码显式锁定 LF
+*.md text eol=lf
+*.{ts,tsx,js,json,css,yml,yaml} text eol=lf
+
+*.png binary
+*.webp binary
+*.woff2 binary
