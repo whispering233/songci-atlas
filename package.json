@@ -13,7 +13,8 @@
     "preview": "pnpm -F web preview",
     "typecheck": "pnpm -r exec tsc --noEmit",
     "lint": "eslint .",
-    "test": "pnpm -F web test"
+    "test": "pnpm -F web test",
+    "validate:data": "pnpm -F web validate:data"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

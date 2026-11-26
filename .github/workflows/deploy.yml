@@ -29,6 +29,7 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm lint
       - run: pnpm test
+      - run: pnpm validate:data
       - run: pnpm build
       # Pages 项目设为 Direct Upload（关闭 Git 集成），由这里上传产物
       - name: Deploy to Cloudflare Pages

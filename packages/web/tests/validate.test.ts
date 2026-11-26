@@ -1,0 +1,126 @@
+import { describe, expect, it } from "vitest";
+import { summarize, validateDataset, type Issue } from "@/shared/lib/validate";
+import type { Dataset } from "@/shared/types/data";
+
+const valid: Dataset = {
+  authors: [{ id: "sushi", name: "苏轼", birth: 1037, death: 1101, source: ["《宋史》卷338"] }],
+  places: [
+    {
+      id: "huangzhou",
+      song: "黄州",
+      modern: "湖北黄冈",
+      lon: 114.88,
+      lat: 30.45,
+      admin: "州",
+      coord_source: ["GeoNames"],
+      source: ["《宋史·地理志》"],
+    },
+  ],
+  stops: [
+    {
+      id: "sushi-huangzhou-1080",
+      author: "sushi",
+      place: "huangzhou",
+      from: 1080,
+      to: 1084,
+      precision: "year",
+      kind: "贬所",
+      source: ["《宋史》卷338"],
+    },
+  ],
+  works: [
+    {
+      id: "sushi-1082-01",
+      author: "sushi",
+      stop: "sushi-huangzhou-1080",
+      rhythmic: "念奴娇",
+      preface: "赤壁怀古",
+      text: "大江东去",
+      year: 1082,
+      precision: "year",
+      source: ["《东坡词》四库本 KR4j0005"],
+    },
+  ],
+};
+
+const clone = (): Dataset => structuredClone(valid);
+const errorsOf = (ds: Dataset): Issue[] => validateDataset(ds).filter((i) => i.level === "error");
+const hasError = (ds: Dataset, needle: string) =>
+  errorsOf(ds).some((i) => `${i.path} ${i.message}`.includes(needle));
+
+describe("validateDataset", () => {
+  it("正样本零问题", () => {
+    const issues = validateDataset(clone());
+    expect(issues).toEqual([]);
+    expect(summarize(issues)).toEqual({ errors: 0, warnings: 0 });
+  });
+
+  it("id 重复", () => {
+    const ds = clone();
+    ds.authors.push({ ...ds.authors[0]! });
+    expect(hasError(ds, "id 重复")).toBe(true);
+  });
+
+  it("source 不得填数据库名", () => {
+    const ds = clone();
+    ds.stops[0]!.source = ["CBDB"];
+    expect(hasError(ds, "不得填数据库名")).toBe(true);
+  });
+
+  it("站点引用不存在的地点", () => {
+    const ds = clone();
+    ds.stops[0]!.place = "nowhere";
+    expect(hasError(ds, "不存在的地点")).toBe(true);
+  });
+
+  it("站点 precision 不收 month", () => {
+    const ds = clone();
+    (ds.stops[0] as unknown as { precision: string }).precision = "month";
+    expect(hasError(ds, "站点 precision 只能取")).toBe(true);
+  });
+
+  it("站点 to 早于 from", () => {
+    const ds = clone();
+    ds.stops[0]!.to = 1070;
+    expect(hasError(ds, "早于 from")).toBe(true);
+  });
+
+  it("作品年份落在站点区间外", () => {
+    const ds = clone();
+    ds.works[0]!.year = 1090;
+    expect(hasError(ds, "不在所属站点区间")).toBe(true);
+  });
+
+  it("uncertain 时 year 必须留空", () => {
+    const ds = clone();
+    ds.works[0]!.precision = "uncertain";
+    expect(hasError(ds, "必须留空")).toBe(true);
+  });
+
+  it("year 精度时 year 必填", () => {
+    const ds = clone();
+    delete ds.works[0]!.year;
+    expect(hasError(ds, "year 必填")).toBe(true);
+  });
+
+  it("作品年份超出作者生卒年 → 警告而非错误", () => {
+    const ds = clone();
+    ds.authors[0]!.death = 1081;
+    const issues = validateDataset(ds);
+    expect(issues.filter((i) => i.level === "error")).toHaveLength(0);
+    expect(issues.some((i) => i.level === "warning" && i.message.includes("生卒年"))).toBe(true);
+  });
+
+  it("地名经纬度越界", () => {
+    const ds = clone();
+    ds.places[0]!.lon = 300;
+    expect(hasError(ds, "lon 应在")).toBe(true);
+  });
+
+  it("birth 晚于 death", () => {
+    const ds = clone();
+    ds.authors[0]!.birth = 1100;
+    ds.authors[0]!.death = 1090;
+    expect(hasError(ds, "晚于 death")).toBe(true);
+  });
+});

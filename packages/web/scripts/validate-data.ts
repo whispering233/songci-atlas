@@ -1,0 +1,72 @@
+/**
+ * 数据校验入口（Node 直接执行 TS，无需构建）。
+ * 用法：node scripts/validate-data.ts [数据目录]，默认 data/compiled
+ */
+import { existsSync } from "node:fs";
+import { readFile } from "node:fs/promises";
+import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { summarize, validateDataset } from "@/shared/lib/validate";
+import type { Dataset } from "@/shared/types/data";
+
+const FILES = {
+  authors: "authors.json",
+  places: "places.json",
+  stops: "stops.json",
+  works: "works.json",
+} as const satisfies Record<keyof Dataset, string>;
+
+// 脚本在 packages/web 下执行（pnpm -F web），路径基准必须是仓库根目录
+const repoRoot = fileURLToPath(new URL("../../..", import.meta.url));
+const dataDir = resolve(repoRoot, process.argv[2] ?? "data/compiled");
+
+async function load(): Promise<Partial<Dataset>> {
+  const loaded: Partial<Dataset> = {};
+  for (const [key, file] of Object.entries(FILES) as [keyof Dataset, string][]) {
+    const full = join(dataDir, file);
+    if (!existsSync(full)) continue;
+    const raw = await readFile(full, "utf8");
+    try {
+      loaded[key] = JSON.parse(raw) as never;
+    } catch (cause) {
+      throw new Error(`${full} 不是合法 JSON：${(cause as Error).message}`, { cause });
+    }
+  }
+  return loaded;
+}
+
+async function main() {
+  const present = Object.keys(FILES).filter((key) => existsSync(join(dataDir, FILES[key as keyof Dataset])));
+  if (present.length === 0) {
+    console.log(`[validate-data] ${dataDir} 下暂无数据文件（T3/T4 产出后启用），跳过。`);
+    return 0;
+  }
+  if (present.length !== 4) {
+    const missing = Object.keys(FILES).filter((k) => !present.includes(k));
+    console.error(`[validate-data] 数据文件不齐，缺：${missing.join("、")}`);
+    return 1;
+  }
+
+  const ds = (await load()) as Dataset;
+  const issues = validateDataset(ds);
+  const { errors, warnings } = summarize(issues);
+
+  for (const issue of issues) {
+    const line = `${issue.level === "error" ? "✗" : "!"} ${issue.path}：${issue.message}`;
+    if (issue.level === "error") console.error(line);
+    else console.warn(line);
+  }
+
+  console.log(
+    `[validate-data] ${ds.authors.length} 作者 / ${ds.places.length} 地名 / ${ds.stops.length} 站点 / ${ds.works.length} 作品 → ${errors} 错误，${warnings} 警告`,
+  );
+  return errors > 0 ? 1 : 0;
+}
+
+main().then(
+  (code) => process.exit(code),
+  (cause: unknown) => {
+    console.error(`[validate-data] ${cause instanceof Error ? cause.message : String(cause)}`);
+    process.exit(1);
+  },
+);
