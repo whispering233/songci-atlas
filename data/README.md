@@ -5,6 +5,7 @@
 ```text
 data/
 ├── compiled/     自建汇编：authors / places / stops / works（CC BY 4.0）
+├── textbase/     词集底本文本，逐条带卷次与出处；运行期不入站点（来源 CC BY-SA 4.0）
 ├── cbdb/         CBDB 导出的中间产物（CC BY-NC-SA 4.0）——只在本机存在，不进产物
 └── geometry/     自绘疆域与水系（CC BY 4.0）
 ```
@@ -15,7 +16,10 @@ data/
    - `authors.json` / `places.json` / `stops.json` / `works.json`
    - 字段口径见 `docs/db/schema.md`，类型见 `packages/web/src/shared/types/data.ts`
 2. `cbdb/` 只放构建期的中间文件，**不得引用其在产物中作出处**；这层可整个删除而不影响站点。
-3. 任何一次提交前都要跑校验：
+3. `textbase/` 是四库词集的机器切分结果（词牌 / 小序 / 正文），由 `packages/web/scripts/import-kanripo.ts`
+   从 Kanripo 克隆目录生成，**未经人工校对**，不得直接进产物；`normalize-map.json` 是检索用异体字归一表，
+   词句本身不改写。
+4. 任何一次提交前都要跑校验：
 
 ```bash
 pnpm validate:data        # 校验 data/compiled/
