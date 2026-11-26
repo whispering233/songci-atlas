@@ -8,7 +8,7 @@
 - 获取方式：**无官方 API**。两条路径，内容等价：
   - `git clone --depth 1 https://github.com/kanripo/KR4jXXXX`（分支 `WYG` = 文渊阁本，另有 `SBCK`）
   - `https://codeload.github.com/kanripo/KR4jXXXX/tar.gz/refs/heads/WYG`（tar.gz）
-  **实测**：`raw.githubusercontent.com`、`api.github.com`、`www.kanripo.org` 均不可达；`git clone` 会**间歇性超时**（曾连续 5 次失败），而 codeload 稳定 200。→ **复现时优先 codeload**，不要用 curl 抓 raw。
+  **实测**：`raw.githubusercontent.com`、`api.github.com`、`www.kanripo.org` 均不可达；`git clone` 与 codeload **都会受网络抖动影响**——曾出现 clone 连续 5 次超时（当时 codeload 正常），随后 clone 又 9/9 成功（单次 2–4 秒，偶发瞬时失败重试即过）。→ **取源策略：优先 `git clone`，单库失败重试 1 次后回落 codeload；两者内容等价，报告须按库记录实际取源。不要用 curl 抓 raw。**
 - 文本格式：mandoku。`¶` 为行分隔，`<pb:KR4jXXXX_WYG_00Y-Za>` 为页标记（含卷次），`#+TITLE` / `#+PROPERTY` 为头信息。
 - 词牌行以全角空格缩进，形如 `陽關曲(中秋作夲名小秦/王入腔卽陽關曲)`：**小序在括号内，内部的 `/` 是换行标记**；`又(…)` 表示同调再作。
 - 用字：保留日式异体字形（収 / 逹 / 懐 / 夲 / 巻）。**正文不改写**（见 `../../design/10-data.md` §3），另建一份检索用归一映射。
