@@ -1,0 +1,61 @@
+# 设计文档地图
+
+> 本文档只做索引，**只登记实际存在的文件**。文档描述设计，不复制实现，不记录历史实现。
+
+## 设计
+
+| 文档 | 职责 |
+| :--- | :--- |
+| [`design/00-master-design.md`](design/00-master-design.md) | 定位、需求、数据口径、D1–D12 决策记录、风险 |
+| [`design/10-data.md`](design/10-data.md) | 数据分层、实体关系、精度与出处规则、校对流程 |
+| [`design/20-map.md`](design/20-map.md) | 底图分层、视觉资产、时空联动、交互与注记、移动端 |
+| [`design/architecture.md`](design/architecture.md) | 技术栈、分包方案、包依赖链、三条分层铁律 |
+| [`design/backlog.md`](design/backlog.md) | 未排期项（专题二、检索、预渲染等）与明确不做项 |
+| [`design/build.md`](design/build.md) | 环境、命令、检查链（含测试流程）、构建产物、部署与发布检查单 |
+| [`design/tasks.md`](design/tasks.md) | 任务卡（临时，完成后删除） |
+
+## 数据模型
+
+| 文档 | 职责 |
+| :--- | :--- |
+| [`db/schema.md`](db/schema.md) | `authors` / `places` / `stops` / `works` 字段表、约束、索引、示例 |
+
+## 接口
+
+| 文档 | 职责 |
+| :--- | :--- |
+| [`api/url-protocol.md`](api/url-protocol.md) | 深链参数、组合规则、默认值、非法参数降级（本项目无后端接口） |
+
+## 参考资料
+
+| 文档 | 职责 |
+| :--- | :--- |
+| [`reference/data/00-index.md`](reference/data/00-index.md) | 许可矩阵总表 + 署名要求 |
+| [`reference/data/songci-text.md`](reference/data/songci-text.md) | 22 部四库词集的 KR 编号、抓取方式、小序处理、缺口补本 |
+| [`reference/data/cbdb.md`](reference/data/cbdb.md) | 表与字段、索引式用法、隔离规则、局限 |
+| [`reference/data/gazetteer.md`](reference/data/gazetteer.md) | 地名与坐标策略、同名异地规则、校验与发布 |
+| [`reference/data/forbidden.md`](reference/data/forbidden.md) | 禁止使用项、判断原则、许可后果 |
+
+## 调研
+
+| 文档 | 职责 |
+| :--- | :--- |
+| [`research/00-research-index.md`](research/00-research-index.md) | 调研索引与三条贯穿性结论 |
+| [`research/10-songci-chronology.md`](research/10-songci-chronology.md) | 编年系地数据的可得性（含量化证据） |
+| [`research/20-license-audit.md`](research/20-license-audit.md) | CBDB / DGSD / CHGIS / 搜韵 / 点校本 许可核查 |
+| [`research/30-text-base-coverage.md`](research/30-text-base-coverage.md) | 34 位词人的四库底本覆盖与缺口 |
+| [`research/40-reference-projects.md`](research/40-reference-projects.md) | 对标产品与参考项目的实测结果 |
+
+## 界面
+
+| 文档 | 职责 |
+| :--- | :--- |
+| [`ui/DESIGN.md`](ui/DESIGN.md) | 色彩、字体、质感、间距、交互态、断点（色值待 T6 定稿） |
+
+## 不建的文档及原因
+
+| 未建 | 原因 |
+| :--- | :--- |
+| `design/config.md` | 本项目只有两个部署 secrets，已并入 `build.md` |
+| `design/test.md` | 测试流程就是检查链的四步，已并入 `build.md` |
+| `api/00-api-index.md`、`error-code.md`、`tool-calling.md` | 本项目无后端接口，对外接口只有深链协议 |
