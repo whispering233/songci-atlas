@@ -279,24 +279,60 @@ export interface ParseStats {
   modeFromHeading: number;
 }
 
+/** 《淮海詞》的《調笑令》是轉踏：詩＋詞共十組，底本以「右某」標記每組結束。
+ *  詩 8 句 × 7 字 = 56；詞定格 38 字。長度不吻合就整條不動，宁可不拆。 */
+const ZHUANTA = { rhythmic: "調笑令", poem: 56, ci: 38, units: 10 };
+
+/** 轉踏裡「詞」的起點：调笑令必然以詩末二字頂針開頭。
+ *  只在「詩應有的長度」附近找，不全文掃——詩本身就常有疊字（崔鶯鶯、𣺌𣺌），全文掃會誤命中。 */
+function junctionOf(body: string): number {
+  const from = ZHUANTA.poem - 6;
+  const to = Math.min(body.length - 6, ZHUANTA.poem + 10);
+  for (let i = from; i <= to; i++) {
+    if (body.slice(i, i + 2) === body.slice(i - 2, i)) return i;
+  }
+  return -1;
+}
+
+/** 把轉踏拆成單首；任一組定位失敗或長度誇張就整條回退，不冒險切。 */
+function splitZhuanTa(work: TextbaseWork): TextbaseWork[] {
+  if (!work.rhythmic.includes(ZHUANTA.rhythmic) || !work.text.includes("右")) return [work];
+  const parts = work.text.split(/右([^\u3000]{1,10})/);
+  if (parts.length < 3) return [work];
+
+  const out: TextbaseWork[] = [];
+  for (let i = 0; i + 1 < parts.length; i += 2) {
+    const body = (parts[i] ?? "").replace(/\u3000/g, "");
+    const name = (parts[i + 1] ?? "").trim();
+    if (!name || body.length === 0) return [work];
+    const cut = junctionOf(body);
+    if (cut < 0) return [work];
+    const poem = [...body.slice(0, cut)].length;
+    const ci = [...body.slice(cut)].length;
+    if (poem < 50 || poem > 62 || ci < 32 || ci > 46) return [work];
+    out.push({ ...work, preface: name, text: body.slice(cut) });
+  }
+  return out.length === ZHUANTA.units ? out : [work];
+}
+
 export function toWorks(drafts: Draft[], book: Book, juan: string): { works: TextbaseWork[]; stats: ParseStats } {
   const source = `《${book.title}》四庫本 ${book.repo} 卷${book.volumes?.[juan] ?? Number(juan)}`;
   const stats: ParseStats = { gloss: 0, notes: 0, modeFromParen: 0, modeFromHeading: 0 };
-  const works = drafts.map((draft) => {
+  const works = drafts.flatMap((draft) => {
     const preface = cleanPreface(draft.preface);
     if (preface.cut) stats.gloss += 1;
     if (draft.modeFrom === "paren") stats.modeFromParen += 1;
     if (draft.modeFrom === "heading") stats.modeFromHeading += 1;
     const text = stripNotes(draft.text.join(""));
     stats.notes += text.removed;
-    return {
+    return splitZhuanTa({
       rhythmic: draft.rhythmic,
       ...(preface.text ? { preface: preface.text } : {}),
       ...(draft.mode ? { mode: draft.mode } : {}),
       text: text.text.replace(/\u3000{2,}/g, "\u3000").replace(/^\u3000+|\u3000+$/g, ""),
       juan,
       source,
-    };
+    });
   });
   return { works, stats };
 }

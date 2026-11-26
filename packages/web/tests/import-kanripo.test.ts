@@ -167,3 +167,38 @@ describe("parseJuan", () => {
     ]);
   });
 });
+
+describe("转踏拆分（《淮海詞》調笑令十首）", () => {
+  // 用真实底本的《王昭君》一組作样板：詩 56 字、詞 38 字、顶针处「回顧回顧」
+  const POEM =
+    "漢宫選女適單于明妃歛袂登氊車玉容寂寞花無主顧影徘徊泣路隅行行漸入隂山路目斷征鴻入雲去獨抱琵琶恨更深漢宫不見空回顧";
+  const CI = "回顧漢宫路捍撥檀槽鸞對舞玉容寂寞花無主顧影偷彈玉筯未央宫殿知何處目送征鴻南去";
+  const names = ["王昭君", "樂昌公主", "崔徽", "無雙", "灼灼", "眄眄", "崔鶯鶯", "採蓮", "煙中怨", "離魂記"];
+
+  const block = () =>
+    [
+      "\u3000\u3000調笑令¶",
+      ...names.flatMap((name) => [
+        ...[0, 1, 2, 3].map((i) => `\u3000${POEM.slice(i * 14, i * 14 + 14)}¶`),
+        `${CI}¶`,
+        `\u3000\u3000\u3000右${name}¶`,
+      ]),
+    ].join("\n");
+
+  const qinguan: Book = { author: "qinguan", repo: "KR4j0008", title: "淮海詞", juan: ["001"], headerIndent: 2 };
+
+  it("拆成 10 首，每首只留词、题作小序", () => {
+    const { works } = toWorks(parseJuan(block(), qinguan).drafts, qinguan, "001");
+    expect(works.map((w) => w.rhythmic)).toEqual(names.map(() => "調笑令"));
+    expect(works.map((w) => w.preface)).toEqual(names);
+    expect(works.map((w) => w.text)).toEqual(names.map(() => CI));
+  });
+
+  it("分组数不是 10 时整条不动（宁可不拆）", () => {
+    const raw = ["\u3000\u3000調笑令¶", ...[0, 1, 2, 3].map((i) => `\u3000${POEM.slice(i * 14, i * 14 + 14)}¶`), `${CI}¶`, "\u3000\u3000\u3000右王昭君¶"].join("\n");
+    const { works } = toWorks(parseJuan(raw, qinguan).drafts, qinguan, "001");
+    expect(works).toHaveLength(1);
+    expect(works[0]?.preface).toBeUndefined();
+    expect(works[0]?.text).toContain("回顧漢宫路");
+  });
+});
