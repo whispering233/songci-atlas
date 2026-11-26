@@ -75,6 +75,7 @@
 | D10 | pnpm + TypeScript + Vite + React + Tailwind 4，`packages/web` 单包 | 成熟方案，为将来的 `client`/`server`/`shared`/`db`/`tools` 预留同级位置 | 引入构建链路故障面；纯 SPA 对 SEO 不利 |
 | D11 | 构建、数据校验、发布全在 GitHub Actions；Pages 用 Direct Upload | 数据错误是本项目最大故障源，校验必须挡在发布前 | 需维护两个 secret 与 wrangler 版本 |
 | D12 | URL 是可分享状态的唯一事实来源 | 后退、刷新、分享、深链天然正确；查询参数路由不需要 SPA 回退规则 | 每次交互写 URL，需节流 |
+| D13 | 首版只画宋境**一个外轮廓**，不分路 | T6 原型证实：互不相邻的多块闭合面无论描边多粗都读作"卵形泡泡"；单面天然无接缝 | 无法表达南宋境内密度差异，需后补拓扑正确的路层 |
 
 ## 8. 已知风险
 

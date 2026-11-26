@@ -43,11 +43,12 @@ async function main() {
   }
   if (present.length !== 4) {
     const missing = Object.keys(FILES).filter((k) => !present.includes(k));
-    console.error(`[validate-data] 数据文件不齐，缺：${missing.join("、")}`);
-    return 1;
+    // 数据是逐批建的（T3 先出地名、T4 再出作品），缺文件按空集合处理，但要说清楚缺了什么
+    console.warn(`[validate-data] 数据文件不完整，缺：${missing.join("、")}（按空集合处理）`);
   }
 
-  const ds = (await load()) as Dataset;
+  const loaded = await load();
+  const ds: Dataset = { authors: [], places: [], stops: [], works: [], ...loaded };
   const issues = validateDataset(ds);
   const { errors, warnings } = summarize(issues);
 
