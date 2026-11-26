@@ -9,3 +9,4 @@ coverage/
 .DS_Store
 Thumbs.db
 packages/web/scripts/bake/.cache/
+packages/web/public/data/

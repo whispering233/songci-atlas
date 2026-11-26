@@ -1,0 +1,52 @@
+.map {
+  width: 100%;
+  height: 100%;
+  background: var(--color-paper);
+  /* 地名是竖排，拖动地图时不要被浏览器当成文本选择 */
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* 地形定格：放大时不让浏览器做平滑模糊，纸感靠 assets 里的 paper 衬 */
+.terrain {
+  filter: saturate(0.92) contrast(1.02);
+}
+
+.labelAnchor {
+  width: 0;
+  height: 0;
+}
+
+.label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  transform: translate(-50%, -50%);
+  writing-mode: vertical-rl;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: var(--color-ink);
+  text-shadow:
+    0 0 2px var(--color-paper),
+    0 0 3px var(--color-paper);
+  white-space: nowrap;
+}
+
+.labelYear {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  transform: translate(-50%, 2.3em);
+  font-family: var(--font-serif);
+  font-size: 10px;
+  line-height: 1;
+  color: var(--color-ink-soft);
+  text-shadow:
+    0 0 2px var(--color-paper),
+    0 0 3px var(--color-paper);
+  white-space: nowrap;
+}

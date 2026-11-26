@@ -1,0 +1,52 @@
+import { describe, expect, it } from "vitest";
+import { DEFAULT_YEAR, isStopVisible, parseState, serializeState } from "@/shared/lib/url";
+import type { Stop } from "@/shared/types/data";
+
+const stop = (patch: Partial<Stop> = {}): Stop => ({
+  id: "s1",
+  author: "sushi",
+  place: "huangzhou",
+  from: 1080,
+  to: 1084,
+  precision: "year",
+  kind: "贬所",
+  source: ["《宋史》卷三三八"],
+  ...patch,
+});
+
+describe("URL 协议（docs/api/url-protocol.md）", () => {
+  it("空查询串给出默认状态", () => {
+    expect(parseState("")).toEqual({ year: DEFAULT_YEAR, granularity: "all" });
+  });
+
+  it("年份越界被夹到 960–1279", () => {
+    expect(parseState("?year=400").year).toBe(960);
+    expect(parseState("?year=2000").year).toBe(1279);
+    expect(parseState("?year=abc").year).toBe(DEFAULT_YEAR);
+  });
+
+  it("非法粒度回落 year，无 author 时忽略 stop", () => {
+    expect(parseState("?granularity=century").granularity).toBe("all");
+    expect(parseState("?stop=3").stop).toBeUndefined();
+    expect(parseState("?author=sushi&stop=3").stop).toBe(3);
+    expect(parseState("?author=sushi&stop=0").stop).toBeUndefined();
+  });
+
+  it("序列化只写非默认值，且可回环", () => {
+    expect(serializeState({ year: DEFAULT_YEAR, granularity: "all" })).toBe("");
+    const state = { year: 1082, granularity: "decade" as const, author: "sushi", stop: 2 };
+    expect(serializeState(state)).toBe("?granularity=decade&author=sushi&stop=2");
+    expect(parseState(serializeState(state))).toEqual(state);
+  });
+
+  it("年粒度不含 uncertain 站点，十年粒度按区间相交判定", () => {
+    const uncertain = stop({ precision: "uncertain" });
+    expect(isStopVisible(uncertain, { year: 1082, granularity: "year" })).toBe(false);
+    expect(isStopVisible(uncertain, { year: 1082, granularity: "decade" })).toBe(true);
+    expect(isStopVisible(uncertain, { year: 1082, granularity: "all" })).toBe(true);
+    expect(isStopVisible(stop(), { year: 1085, granularity: "year" })).toBe(false);
+    expect(isStopVisible(stop(), { year: 1085, granularity: "decade" })).toBe(true);
+    expect(isStopVisible(stop(), { year: 1089, granularity: "decade" })).toBe(true);
+    expect(isStopVisible(stop(), { year: 1090, granularity: "decade" })).toBe(false);
+  });
+});

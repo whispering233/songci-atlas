@@ -7,10 +7,10 @@
 | 参数 | 是否必选 | 数据类型 | 取值范围 | 备注 |
 | :--- | :--- | :--- | :--- | :--- |
 | `year` | 否 | int | 960–1279 | 十进制年份；也可为四位数字符串 |
-| `granularity` | 否 | string | `year` / `decade` / `all` | 默认 `year` |
+| `granularity` | 否 | string | `year` / `decade` / `all` | 默认 `all`（站点稀疏时按年只剩一个点，看不到轨迹） |
 | `author` | 否 | string | `authors.id` | 进入作者模式 |
 | `place` | 否 | string | `places.id` | 地名反查 |
-| `stop` | 否 | int | ≥ 1 | 作者模式下的站点序号（从 1 起） |
+| `stop` | 否 | int | ≥ 1 | 作者模式下站点序号（从 1 起，按该作者**全部**站点的起始年排序，与当前粒度无关） |
 | `span` | 否 | string | `from-to` | 时间轴缩放到区间，如 `1080-1101` |
 
 ## 2. 组合规则

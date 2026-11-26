@@ -1,0 +1,63 @@
+import styles from "./Timeline.module.css";
+import { YEAR_MAX, YEAR_MIN, type AtlasState, type Granularity } from "@/shared/lib/url";
+
+const GRAIN_LABELS: { value: Granularity; label: string; hint: string }[] = [
+  { value: "year", label: "年", hint: "只看这一年所在的站点" },
+  { value: "decade", label: "十年", hint: "按十年为单位聚合" },
+  { value: "all", label: "全宋", hint: "摊开该作者所有站点" },
+];
+
+interface Props {
+  state: AtlasState;
+  stopCount: number;
+  workCount: number;
+  onChange: (patch: Partial<AtlasState>) => void;
+}
+
+export default function Timeline({ state, stopCount, workCount, onChange }: Props) {
+  return (
+    <section className={styles.bar} aria-label="时间轴">
+      <div className={styles.grain} role="group" aria-label="时间粒度">
+        {GRAIN_LABELS.map((item) => (
+          <button
+            key={item.value}
+            type="button"
+            title={item.hint}
+            aria-pressed={state.granularity === item.value}
+            className={styles.grainButton}
+            onClick={() => onChange({ granularity: item.value })}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+
+      <div className={styles.slider}>
+        <input
+          className={styles.range}
+          type="range"
+          min={YEAR_MIN}
+          max={YEAR_MAX}
+          step={1}
+          value={state.year}
+          aria-label="年代"
+          onChange={(event) => onChange({ year: Number(event.target.value) })}
+        />
+        <div className={styles.ticks} aria-hidden="true">
+          <span>960</span>
+          <span>1060</span>
+          <span>1127</span>
+          <span>1180</span>
+          <span>1279</span>
+        </div>
+      </div>
+
+      <div className={styles.readout}>
+        <span className={styles.year}>{state.granularity === "all" ? "全宋" : `${state.year} 年`}</span>
+        <span className={styles.count}>
+          {stopCount} 站 · {workCount} 首
+        </span>
+      </div>
+    </section>
+  );
+}
