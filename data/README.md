@@ -5,6 +5,7 @@
 ```text
 data/
 ├── compiled/     自建汇编：authors / places / stops / works（CC BY 4.0）
+├── textbase/     词作文本中间层：按词人分文件，未经编年系地（不入站点）
 ├── cbdb/         CBDB 导出的中间产物（CC BY-NC-SA 4.0）——只在本机存在，不进产物
 └── geometry/     自绘疆域与水系（CC BY 4.0）
 ```
@@ -14,8 +15,9 @@ data/
 1. `compiled/` 下的四个 JSON 是**唯一进入站点的数据**：
    - `authors.json` / `places.json` / `stops.json` / `works.json`
    - 字段口径见 `docs/db/schema.md`，类型见 `packages/web/src/shared/types/data.ts`
-2. `cbdb/` 只放构建期的中间文件，**不得引用其在产物中作出处**；这层可整个删除而不影响站点。
-3. 任何一次提交前都要跑校验：
+2. `textbase/` 是 T4 的中间层：只放词牌 / 小序 / 正文 / 底本出处，**没有编年与系地**；只有被 T5 组装进 `compiled/works.json` 后才发布。
+3. `cbdb/` 只放构建期的中间文件，**不得引用其在产物中作出处**；这层可整个删除而不影响站点。
+4. 任何一次提交前都要跑校验：
 
 ```bash
 pnpm validate:data        # 校验 data/compiled/
