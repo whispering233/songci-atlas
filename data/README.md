@@ -5,7 +5,7 @@
 ```text
 data/
 ├── compiled/     自建汇编：authors / places / stops / works（CC BY 4.0）
-├── textbase/     词作文本中间层：按词人分文件，未经编年系地（不入站点）
+├── textbase/     四库词集的机器切分结果（词牌 / 小序 / 正文），带卷次与出处；未校对，不入站点
 ├── cbdb/         CBDB 导出的中间产物（CC BY-NC-SA 4.0）——只在本机存在，不进产物
 └── geometry/     自绘疆域与水系（CC BY 4.0）
 ```
@@ -15,7 +15,7 @@ data/
 1. `compiled/` 下的四个 JSON 是**唯一进入站点的数据**：
    - `authors.json` / `places.json` / `stops.json` / `works.json`
    - 字段口径见 `docs/db/schema.md`，类型见 `packages/web/src/shared/types/data.ts`
-2. `textbase/` 是 T4 的中间层：只放词牌 / 小序 / 正文 / 底本出处，**没有编年与系地**；只有被 T5 组装进 `compiled/works.json` 后才发布。
+2. `textbase/` 由 `packages/web/scripts/import-kanripo.ts` 从 Kanripo 克隆目录生成，**未经人工校对，不得直接进产物**；只有被 T5 组装进 `compiled/works.json` 后才发布。其中 `normalize-map.json` 是检索用异体字归一表——**词句本身不改写**。
 3. `cbdb/` 只放构建期的中间文件，**不得引用其在产物中作出处**；这层可整个删除而不影响站点。
 4. 任何一次提交前都要跑校验：
 
@@ -29,5 +29,6 @@ pnpm validate:data path   # 校验指定目录（用于测试夹具）
 
 ## 当前状态
 
-`data/compiled/` 尚无数据文件——由 T3（地名库）、T4（词作文本）、T5（苏轼首批站点）逐步产出。
-在此之前校验脚本会输出"暂无数据文件，跳过"并返回 0。
+`data/compiled/` 尚无数据文件——由 T3（地名库）、T5（苏轼首批站点）逐步产出；
+`data/textbase/` 已有 3 部样板（東坡詞 328 / 稼軒詞 562 / 白石道人歌曲 84 首）。
+在此之前校验脚本会提示"暂无数据文件，跳过"并返回 0。
