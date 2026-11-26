@@ -53,7 +53,8 @@
 | `author` | 是 | string | 引用 `authors.id` | 冗余存储，便于独立检索 |
 | `stop` | 是 | string | 引用 `stops.id` | 一首作品只属一个站点 |
 | `rhythmic` | 是 | string | — | 词牌名 |
-| `preface` | 否 | string | — | 小序；四库本需人工切分 |
+| `mode` | 否 | string | 已知宫调（如中吕宫 / 越调 / 大石） | 宫调；四库本常写在词牌后，**不得混入 `preface`** |
+| `preface` | 否 | string | — | 小序；四库本需人工切分，**不得含校记与宫调** |
 | `text` | 是 | string | — | 正文，分片存于 `paragraphs` |
 | `year` | 否 | int | 960–1279 | 可比站点的 `from` 更精确 |
 | `precision` | 是 | string | `year` / `month` / `uncertain` | 仅作品可到月；`uncertain` 时 `year` 须留空 |

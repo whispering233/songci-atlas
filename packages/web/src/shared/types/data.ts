@@ -77,7 +77,9 @@ export interface Work {
   author: string;
   stop: string;
   rhythmic: string;
-  /** 小序；四库本需人工切分 */
+  /** 宫调，如「中吕宫」；仅部分词集（如白石）标注，四库本写在词牌之后 */
+  mode?: string;
+  /** 小序；四库本需人工切分，不含校记与宫调 */
   preface?: string;
   text: string;
   year?: number;
