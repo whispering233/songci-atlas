@@ -4,7 +4,13 @@
  * 样式走 content.css 的普通类名，不内联、不用 CSS Modules。
  */
 import type { ReactNode } from "react";
-import type { AuthorPageData, ContentEntry, PagePaths, RhythmicPageData } from "@/shared/lib/content-pages";
+import type {
+  AuthorPageData,
+  ContentEntry,
+  PagePaths,
+  RhythmicPageData,
+} from "@/shared/lib/content-pages";
+import type { RhythmicIndexRow } from "@/shared/lib/rhythmics";
 import { splitQuatrains } from "@/shared/lib/text";
 
 interface DocumentProps {
@@ -94,6 +100,7 @@ export function AuthorPage({ data, paths }: { data: AuthorPageData; paths: PageP
           <nav className="content__nav">
             <a href={paths.rootPrefix}>返回舆图</a>
             <a href={`${paths.rootPrefix}?author=${data.id}`}>在地图上重走</a>
+            <a href={paths.rhythmicIndexHref}>词牌索引</a>
           </nav>
         </header>
 
@@ -102,7 +109,7 @@ export function AuthorPage({ data, paths }: { data: AuthorPageData; paths: PageP
             已编年<span className="content__count">{data.dated.length} 首</span>
           </h2>
           {data.dated.length === 0 ? (
-            <p className="content__note">尚未有作品完成编年系地。</p>
+            <p className="content__note">尚无作品完成编年系地。</p>
           ) : (
             <EntryList entries={data.dated} />
           )}
@@ -110,10 +117,18 @@ export function AuthorPage({ data, paths }: { data: AuthorPageData; paths: PageP
 
         <section className="content__section">
           <h2 className="content__heading">
+            只系地待年<span className="content__count">{data.placedUndated.length} 首</span>
+          </h2>
+          <p className="content__note">已知作于何地、创作年份待考，标「年期不详」；只进十年及以上粒度的图层，不标单年。</p>
+          {data.placedUndated.length === 0 ? <p className="content__note">无。</p> : <EntryList entries={data.placedUndated} />}
+        </section>
+
+        <section className="content__section">
+          <h2 className="content__heading">
             未编年<span className="content__count">{data.undated.length} 首</span>
           </h2>
-          <p className="content__note">未编年作品不显示年份、不投影到地图，按词牌排序。</p>
-          <EntryList entries={data.undated} />
+          <p className="content__note">未编年、不投影到地图：不显示年份，按词牌排序。</p>
+          {data.undated.length === 0 ? <p className="content__note">无。</p> : <EntryList entries={data.undated} />}
         </section>
 
         <Foot sources={data.source} />
@@ -123,30 +138,95 @@ export function AuthorPage({ data, paths }: { data: AuthorPageData; paths: PageP
 }
 
 export function RhythmicPage({ data, paths }: { data: RhythmicPageData; paths: PagePaths }) {
-  const total = data.groups.reduce((sum, group) => sum + group.entries.length, 0);
   return (
     <Document title={`${data.name} · 词牌 · 宋词舆图`} paths={paths}>
       <main className="content">
         <header className="content__head">
           <h1 className="content__title">{data.name}</h1>
           <p className="content__life">
-            词牌 · 收录 {total} 首 · {data.groups.length} 家
+            词牌 · 收录 {data.count} 首 · {data.groups.length} 家
           </p>
-          {data.rhythmicRaw !== undefined && <p className="content__note">底本作《{data.rhythmicRaw}》。</p>}
+          {data.rawSpellings.length > 0 && (
+            <p className="content__note">底本又作{data.rawSpellings.map((raw) => `《${raw}》`).join("")}。</p>
+          )}
+          {data.note !== undefined && <p className="content__note">{data.note}。</p>}
           <nav className="content__nav">
             <a href={paths.rootPrefix}>返回舆图</a>
+            <a href={paths.rhythmicIndexHref}>词牌索引</a>
           </nav>
         </header>
 
         {data.groups.map((group) => (
           <section className="content__section" key={group.authorId}>
             <h2 className="content__heading">
-              {group.authorName}
+              <a className="content__author-link" href={`${paths.rootPrefix}author/${group.authorId}/`}>
+                {group.authorName}
+              </a>
               <span className="content__count">{group.entries.length} 首</span>
             </h2>
             <EntryList entries={group.entries} />
           </section>
         ))}
+
+        <Foot />
+      </main>
+    </Document>
+  );
+}
+
+/**
+ * 词牌索引页：只列词牌名、收录数与收录作者数。
+ * 达到门槛（≥5 首）的可点进词牌页，其余只在页内列名——正文一律不进索引页。
+ */
+export function RhythmicIndexPage({ rows, paths }: { rows: RhythmicIndexRow[]; paths: PagePaths }) {
+  const paged = rows.filter((row) => row.pageWorthy);
+  const listed = rows.filter((row) => !row.pageWorthy);
+  const total = rows.reduce((sum, row) => sum + row.count, 0);
+  const row = (item: RhythmicIndexRow) => (
+    <li className="content__index-item" key={item.name}>
+      {item.pageWorthy ? (
+        <a className="content__index-link" href={`./${item.slug}/`}>
+          {item.name}
+        </a>
+      ) : (
+        <span className="content__index-name">{item.name}</span>
+      )}
+      <span className="content__count">
+        {item.count} 首 · {item.authorCount} 家
+      </span>
+    </li>
+  );
+
+  return (
+    <Document title="词牌索引 · 宋词舆图" paths={paths}>
+      <main className="content">
+        <header className="content__head">
+          <h1 className="content__title">词牌索引</h1>
+          <p className="content__life">
+            共 {rows.length} 个词牌 · {total} 首
+          </p>
+          <p className="content__note">
+            {paged.length} 个词牌收录 ≥5 首，可点进详情；其余 {listed.length} 个只在此列名与计数，不内嵌正文。
+          </p>
+          <nav className="content__nav">
+            <a href={paths.rootPrefix}>返回舆图</a>
+          </nav>
+        </header>
+
+        <section className="content__section">
+          <h2 className="content__heading">
+            ≥5 首<span className="content__count">{paged.length} 个</span>
+          </h2>
+          <ul className="content__index">{paged.map(row)}</ul>
+        </section>
+
+        <section className="content__section">
+          <h2 className="content__heading">
+            其余<span className="content__count">{listed.length} 个</span>
+          </h2>
+          <p className="content__note">收录不足 5 首，暂不单独建页。</p>
+          <ul className="content__index">{listed.map(row)}</ul>
+        </section>
 
         <Foot />
       </main>

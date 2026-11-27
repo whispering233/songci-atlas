@@ -11,6 +11,7 @@
     "validate:data": "tsx scripts/validate-data.ts",
     "bake:map": "tsx scripts/bake/bake.ts",
     "build:content": "tsx scripts/build-content.ts",
+    "build:rhythmics": "tsx scripts/build-rhythmics.ts",
     "sync:data": "tsx scripts/sync-data.ts",
     "predev": "tsx scripts/sync-data.ts",
     "prebuild": "tsx scripts/sync-data.ts"

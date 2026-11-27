@@ -5,7 +5,8 @@
  */
 import { renderToStaticMarkup } from "react-dom/server";
 import type { AuthorPageData, PagePaths, RhythmicPageData } from "@/shared/lib/content-pages";
-import { AuthorPage, RhythmicPage } from "@/content/pages";
+import type { RhythmicIndexRow } from "@/shared/lib/rhythmics";
+import { AuthorPage, RhythmicIndexPage, RhythmicPage } from "@/content/pages";
 
 /** renderToStaticMarkup 不输出 doctype，自己补 */
 const withDoctype = (markup: string): string => `<!doctype html>\n${markup}\n`;
@@ -16,4 +17,8 @@ export function renderAuthorPage(data: AuthorPageData, paths: PagePaths): string
 
 export function renderRhythmicPage(data: RhythmicPageData, paths: PagePaths): string {
   return withDoctype(renderToStaticMarkup(<RhythmicPage data={data} paths={paths} />));
+}
+
+export function renderRhythmicIndexPage(rows: RhythmicIndexRow[], paths: PagePaths): string {
+  return withDoctype(renderToStaticMarkup(<RhythmicIndexPage rows={rows} paths={paths} />));
 }

@@ -1,0 +1,4285 @@
+[
+  {
+    "key": "浣溪沙",
+    "slug": "huan-xi-sha",
+    "raw": [
+      "浣溪沙",
+      "浣溪紗"
+    ],
+    "count": 227,
+    "note": "底本作《浣溪紗》：紗、沙同音通假，通行词牌作《浣溪沙》"
+  },
+  {
+    "key": "鹧鸪天",
+    "slug": "zhe-gu-tian",
+    "raw": [
+      "鹧鸪天",
+      "鷓鴣天"
+    ],
+    "count": 153
+  },
+  {
+    "key": "玉楼春",
+    "slug": "yu-lou-chun",
+    "raw": [
+      "玉楼春",
+      "玉樓春"
+    ],
+    "count": 135
+  },
+  {
+    "key": "蝶恋花",
+    "slug": "die-lian-hua",
+    "raw": [
+      "蝶恋花",
+      "蝶戀花"
+    ],
+    "count": 108
+  },
+  {
+    "key": "临江仙",
+    "slug": "lin-jiang-xian",
+    "raw": [
+      "临江仙",
+      "臨江仙",
+      "臨江僊"
+    ],
+    "count": 87,
+    "note": "底本又作《臨江僊》：僊为仙之异体"
+  },
+  {
+    "key": "菩萨蛮",
+    "slug": "pu-sa-man",
+    "raw": [
+      "菩萨蛮",
+      "菩薩鬘",
+      "菩薩蠻"
+    ],
+    "count": 86,
+    "note": "底本又作《菩薩鬘》《菩萨鬘》：鬘、蛮同音通假，通行词牌作《菩萨蛮》"
+  },
+  {
+    "key": "清平乐",
+    "slug": "qing-ping-yue",
+    "raw": [
+      "清平樂"
+    ],
+    "count": 85
+  },
+  {
+    "key": "水调歌头",
+    "slug": "shui-diao-ge-tou",
+    "raw": [
+      "水调歌头",
+      "水調歌頭"
+    ],
+    "count": 77
+  },
+  {
+    "key": "减字木兰花",
+    "slug": "jian-zi-mu-lan-hua",
+    "raw": [
+      "减字朩蘭花",
+      "减字木蘭花",
+      "減字朩蘭花",
+      "減字木蘭花"
+    ],
+    "count": 76,
+    "note": "底本又作《减字朩蘭花》《減字朩蘭花》：朩为木之异体"
+  },
+  {
+    "key": "西江月",
+    "slug": "xi-jiang-yue",
+    "raw": [
+      "西江月"
+    ],
+    "count": 71
+  },
+  {
+    "key": "点绛唇",
+    "slug": "dian-jiang-chun",
+    "raw": [
+      "点绛唇",
+      "點絳唇",
+      "㸃絳唇",
+      "㸃絳脣"
+    ],
+    "count": 68,
+    "note": "底本又作《㸃絳脣》：脣为唇之异体"
+  },
+  {
+    "key": "虞美人",
+    "slug": "yu-mei-ren",
+    "raw": [
+      "虞美人"
+    ],
+    "count": 66
+  },
+  {
+    "key": "渔家傲",
+    "slug": "yu-jia-ao",
+    "raw": [
+      "渔家傲",
+      "漁家傲"
+    ],
+    "count": 65
+  },
+  {
+    "key": "满江红",
+    "slug": "man-jiang-hong",
+    "raw": [
+      "满江红",
+      "滿江紅"
+    ],
+    "count": 64
+  },
+  {
+    "key": "采桑子",
+    "slug": "cai-sang-zi",
+    "raw": [
+      "采桑子",
+      "採桑子"
+    ],
+    "count": 62
+  },
+  {
+    "key": "南乡子",
+    "slug": "nan-xiang-zi",
+    "raw": [
+      "南乡子",
+      "南郷子",
+      "南鄉子"
+    ],
+    "count": 53
+  },
+  {
+    "key": "贺新郎",
+    "slug": "he-xin-lang",
+    "raw": [
+      "贺新郎",
+      "賀新郎"
+    ],
+    "count": 48
+  },
+  {
+    "key": "生查子",
+    "slug": "sheng-cha-zi",
+    "raw": [
+      "生查子"
+    ],
+    "count": 46
+  },
+  {
+    "key": "定风波",
+    "slug": "ding-feng-bo",
+    "raw": [
+      "定风波",
+      "定風波"
+    ],
+    "count": 44
+  },
+  {
+    "key": "水龙吟",
+    "slug": "shui-long-yin",
+    "raw": [
+      "水龙吟",
+      "水龍吟"
+    ],
+    "count": 43
+  },
+  {
+    "key": "念奴娇",
+    "slug": "nian-nu-jiao",
+    "raw": [
+      "念奴娇",
+      "念奴嬌"
+    ],
+    "count": 41
+  },
+  {
+    "key": "卜算子",
+    "slug": "bu-suan-zi",
+    "raw": [
+      "卜算子"
+    ],
+    "count": 38
+  },
+  {
+    "key": "沁园春",
+    "slug": "qin-yuan-chun",
+    "raw": [
+      "沁园春",
+      "沁園春"
+    ],
+    "count": 37
+  },
+  {
+    "key": "诉衷情",
+    "slug": "su-zhong-qing",
+    "raw": [
+      "訴衷情",
+      "訴𠂻情"
+    ],
+    "count": 37
+  },
+  {
+    "key": "阮郎归",
+    "slug": "ruan-lang-gui",
+    "raw": [
+      "阮郎歸",
+      "阮郞歸"
+    ],
+    "count": 34,
+    "note": "底本又作《阮郞歸》：郞为郎之异体"
+  },
+  {
+    "key": "少年游",
+    "slug": "shao-nian-you",
+    "raw": [
+      "少年遊"
+    ],
+    "count": 34
+  },
+  {
+    "key": "好事近",
+    "slug": "hao-shi-jin",
+    "raw": [
+      "好事近"
+    ],
+    "count": 33
+  },
+  {
+    "key": "满庭芳",
+    "slug": "man-ting-fang",
+    "raw": [
+      "滿庭芳"
+    ],
+    "count": 32
+  },
+  {
+    "key": "鹊桥仙",
+    "slug": "que-qiao-xian",
+    "raw": [
+      "鵲橋仙",
+      "鵲橋僊"
+    ],
+    "count": 31,
+    "note": "底本又作《鵲橋僊》：僊为仙之异体"
+  },
+  {
+    "key": "踏莎行",
+    "slug": "ta-suo-xing",
+    "raw": [
+      "踏莎行"
+    ],
+    "count": 30
+  },
+  {
+    "key": "南歌子",
+    "slug": "nan-ge-zi",
+    "raw": [
+      "南歌子"
+    ],
+    "count": 28
+  },
+  {
+    "key": "江城子",
+    "slug": "jiang-cheng-zi",
+    "raw": [
+      "江城子"
+    ],
+    "count": 23
+  },
+  {
+    "key": "蓦山溪",
+    "slug": "mo-shan-xi",
+    "raw": [
+      "驀山溪"
+    ],
+    "count": 23
+  },
+  {
+    "key": "南柯子",
+    "slug": "nan-ke-zi",
+    "raw": [
+      "南柯子"
+    ],
+    "count": 23
+  },
+  {
+    "key": "浪淘沙",
+    "slug": "lang-tao-sha",
+    "raw": [
+      "浪淘沙"
+    ],
+    "count": 21
+  },
+  {
+    "key": "木兰花慢",
+    "slug": "mu-lan-hua-man",
+    "raw": [
+      "木兰花慢",
+      "朩蘭花慢",
+      "木蘭花慢"
+    ],
+    "count": 21,
+    "note": "底本又作《朩蘭花慢》：朩为木之异体"
+  },
+  {
+    "key": "丑奴儿",
+    "slug": "chou-nu-er",
+    "raw": [
+      "丑奴儿",
+      "醜奴兒"
+    ],
+    "count": 20
+  },
+  {
+    "key": "更漏子",
+    "slug": "geng-lou-zi",
+    "raw": [
+      "更漏子"
+    ],
+    "count": 20
+  },
+  {
+    "key": "齐天乐",
+    "slug": "qi-tian-le",
+    "raw": [
+      "齐天乐",
+      "齊天樂"
+    ],
+    "count": 20
+  },
+  {
+    "key": "洞仙歌",
+    "slug": "dong-xian-ge",
+    "raw": [
+      "洞仙歌",
+      "洞僊歌"
+    ],
+    "count": 19,
+    "note": "底本又作《洞僊歌》：僊为仙之异体"
+  },
+  {
+    "key": "瑞鹤仙",
+    "slug": "rui-he-xian",
+    "raw": [
+      "瑞鶴仙"
+    ],
+    "count": 19
+  },
+  {
+    "key": "江神子",
+    "slug": "jiang-shen-zi",
+    "raw": [
+      "江神子"
+    ],
+    "count": 18
+  },
+  {
+    "key": "永遇乐",
+    "slug": "yong-yu-le",
+    "raw": [
+      "永遇乐",
+      "永遇樂"
+    ],
+    "count": 18
+  },
+  {
+    "key": "醉落魄",
+    "slug": "zui-luo-po",
+    "raw": [
+      "醉落魄"
+    ],
+    "count": 18
+  },
+  {
+    "key": "声声慢",
+    "slug": "sheng-sheng-man",
+    "raw": [
+      "声声慢",
+      "聲聲慢"
+    ],
+    "count": 17
+  },
+  {
+    "key": "长相思",
+    "slug": "chang-xiang-si",
+    "raw": [
+      "長相思"
+    ],
+    "count": 17
+  },
+  {
+    "key": "如梦令",
+    "slug": "ru-meng-ling",
+    "raw": [
+      "如梦令",
+      "如夢令"
+    ],
+    "count": 15
+  },
+  {
+    "key": "瑞鹧鸪",
+    "slug": "rui-zhe-gu",
+    "raw": [
+      "瑞鹧鸪",
+      "瑞鷓鴣"
+    ],
+    "count": 15
+  },
+  {
+    "key": "行香子",
+    "slug": "xing-xiang-zi",
+    "raw": [
+      "行香子"
+    ],
+    "count": 15
+  },
+  {
+    "key": "八声甘州",
+    "slug": "ba-sheng-gan-zhou",
+    "raw": [
+      "八声甘州",
+      "八聲甘州"
+    ],
+    "count": 14
+  },
+  {
+    "key": "朝中措",
+    "slug": "chao-zhong-cuo",
+    "raw": [
+      "朝中措"
+    ],
+    "count": 14
+  },
+  {
+    "key": "汉宫春",
+    "slug": "han-gong-chun",
+    "raw": [
+      "汉宫春",
+      "漢宫春",
+      "漢宮春"
+    ],
+    "count": 14
+  },
+  {
+    "key": "柳梢青",
+    "slug": "liu-shao-qing",
+    "raw": [
+      "柳梢青",
+      "栁梢青"
+    ],
+    "count": 14
+  },
+  {
+    "key": "乌夜啼",
+    "slug": "wu-ye-ti",
+    "raw": [
+      "烏夜啼"
+    ],
+    "count": 14
+  },
+  {
+    "key": "调笑令",
+    "slug": "tiao-xiao-ling",
+    "raw": [
+      "調笑令"
+    ],
+    "count": 13
+  },
+  {
+    "key": "感皇恩",
+    "slug": "gan-huang-en",
+    "raw": [
+      "感皇恩"
+    ],
+    "count": 13
+  },
+  {
+    "key": "青玉案",
+    "slug": "qing-yu-an",
+    "raw": [
+      "青玉案"
+    ],
+    "count": 13
+  },
+  {
+    "key": "祝英台近",
+    "slug": "zhu-ying-tai-jin",
+    "raw": [
+      "祝英臺近"
+    ],
+    "count": 13
+  },
+  {
+    "key": "破阵子",
+    "slug": "po-zhen-zi",
+    "raw": [
+      "破阵子",
+      "破陣子"
+    ],
+    "count": 12
+  },
+  {
+    "key": "武陵春",
+    "slug": "wu-ling-chun",
+    "raw": [
+      "武陵春"
+    ],
+    "count": 12
+  },
+  {
+    "key": "喜迁莺",
+    "slug": "xi-qian-ying",
+    "raw": [
+      "喜遷鶯",
+      "喜遷鸎"
+    ],
+    "count": 12
+  },
+  {
+    "key": "燕归梁",
+    "slug": "yan-gui-liang",
+    "raw": [
+      "燕歸梁"
+    ],
+    "count": 12
+  },
+  {
+    "key": "谒金门",
+    "slug": "ye-jin-men",
+    "raw": [
+      "謁金門"
+    ],
+    "count": 12
+  },
+  {
+    "key": "风入松",
+    "slug": "feng-ru-song",
+    "raw": [
+      "風入松"
+    ],
+    "count": 11
+  },
+  {
+    "key": "山花子",
+    "slug": "shan-hua-zi",
+    "raw": [
+      "山花子"
+    ],
+    "count": 11
+  },
+  {
+    "key": "望江南",
+    "slug": "wang-jiang-nan",
+    "raw": [
+      "望江南"
+    ],
+    "count": 11
+  },
+  {
+    "key": "夜游宫",
+    "slug": "ye-you-gong",
+    "raw": [
+      "夜遊宫"
+    ],
+    "count": 11
+  },
+  {
+    "key": "玉蝴蝶",
+    "slug": "yu-hu-die",
+    "raw": [
+      "玉蝴蝶"
+    ],
+    "count": 11
+  },
+  {
+    "key": "最高楼",
+    "slug": "zui-gao-lou",
+    "raw": [
+      "最高樓",
+      "最髙樓"
+    ],
+    "count": 11
+  },
+  {
+    "key": "绛都春",
+    "slug": "jiang-du-chun",
+    "raw": [
+      "綘都春",
+      "絳都春"
+    ],
+    "count": 10,
+    "note": "底本又作《綘都春》：綘为绛之异体"
+  },
+  {
+    "key": "桃源忆故人",
+    "slug": "tao-yuan-yi-gu-ren",
+    "raw": [
+      "桃園憶故人",
+      "桃源憶故人"
+    ],
+    "count": 10,
+    "note": "底本又作《桃園憶故人》《桃园忆故人》：园为源之讹写，通行词牌作《桃源忆故人》"
+  },
+  {
+    "key": "殢人娇",
+    "slug": "ti-ren-jiao",
+    "raw": [
+      "殢人嬌"
+    ],
+    "count": 10
+  },
+  {
+    "key": "杏花天",
+    "slug": "xing-hua-tian",
+    "raw": [
+      "杏花天"
+    ],
+    "count": 10
+  },
+  {
+    "key": "一剪梅",
+    "slug": "yi-jian-mei",
+    "raw": [
+      "一剪梅"
+    ],
+    "count": 10
+  },
+  {
+    "key": "雨中花慢",
+    "slug": "yu-zhong-hua-man",
+    "raw": [
+      "雨中花慢"
+    ],
+    "count": 10
+  },
+  {
+    "key": "烛影摇红",
+    "slug": "zhu-ying-yao-hong",
+    "raw": [
+      "燭影揺紅",
+      "燭影搖紅"
+    ],
+    "count": 10
+  },
+  {
+    "key": "小重山",
+    "slug": "xiao-chong-shan",
+    "raw": [
+      "小重山"
+    ],
+    "count": 9
+  },
+  {
+    "key": "夜行船",
+    "slug": "ye-xing-chuan",
+    "raw": [
+      "夜行船",
+      "夜行舩"
+    ],
+    "count": 9,
+    "note": "底本又作《夜行舩》：舩为船之异体"
+  },
+  {
+    "key": "忆秦娥",
+    "slug": "yi-qin-e",
+    "raw": [
+      "憶秦娥"
+    ],
+    "count": 9
+  },
+  {
+    "key": "风流子",
+    "slug": "feng-liu-zi",
+    "raw": [
+      "風流子"
+    ],
+    "count": 8
+  },
+  {
+    "key": "高阳台",
+    "slug": "gao-yang-tai",
+    "raw": [
+      "高陽臺",
+      "髙陽臺"
+    ],
+    "count": 8
+  },
+  {
+    "key": "恋绣衾",
+    "slug": "lian-xiu-qin",
+    "raw": [
+      "戀繡衾"
+    ],
+    "count": 8
+  },
+  {
+    "key": "六么令",
+    "slug": "liu-yao-ling",
+    "raw": [
+      "六么令"
+    ],
+    "count": 8
+  },
+  {
+    "key": "千秋岁",
+    "slug": "qian-qiu-sui",
+    "raw": [
+      "千秋岁",
+      "千秋嵗",
+      "千秋歲",
+      "千秋歳"
+    ],
+    "count": 8,
+    "note": "底本又作《千秋嵗》《千秋歳》：嵗、歳为岁之异体"
+  },
+  {
+    "key": "宴清都",
+    "slug": "yan-qing-du",
+    "raw": [
+      "宴清都"
+    ],
+    "count": 8
+  },
+  {
+    "key": "一落索",
+    "slug": "yi-luo-suo",
+    "raw": [
+      "一落索",
+      "一絡索"
+    ],
+    "count": 8,
+    "note": "底本又作《一络索》：络、落同音通假，通行词牌作《一落索》"
+  },
+  {
+    "key": "醉桃源",
+    "slug": "zui-tao-yuan",
+    "raw": [
+      "醉桃源"
+    ],
+    "count": 8
+  },
+  {
+    "key": "归朝欢",
+    "slug": "gui-chao-huan",
+    "raw": [
+      "归朝欢",
+      "歸朝歡"
+    ],
+    "count": 7
+  },
+  {
+    "key": "婆罗门引",
+    "slug": "po-luo-men-yin",
+    "raw": [
+      "婆羅門引"
+    ],
+    "count": 7
+  },
+  {
+    "key": "秋蕊香",
+    "slug": "qiu-rui-xiang",
+    "raw": [
+      "秋蕋香"
+    ],
+    "count": 7,
+    "note": "底本又作《秋蕋香》：蕋为蕊之异体"
+  },
+  {
+    "key": "莎行",
+    "slug": "suo-xing",
+    "raw": [
+      "莎行"
+    ],
+    "count": 7
+  },
+  {
+    "key": "探芳信",
+    "slug": "tan-fang-xin",
+    "raw": [
+      "探芳信"
+    ],
+    "count": 7
+  },
+  {
+    "key": "忆仙姿",
+    "slug": "yi-xian-zi",
+    "raw": [
+      "憶仙姿"
+    ],
+    "count": 7
+  },
+  {
+    "key": "应天长",
+    "slug": "ying-tian-chang",
+    "raw": [
+      "應天長"
+    ],
+    "count": 7
+  },
+  {
+    "key": "御街行",
+    "slug": "yu-jie-xing",
+    "raw": [
+      "御街行"
+    ],
+    "count": 7
+  },
+  {
+    "key": "两同心",
+    "slug": "liang-tong-xin",
+    "raw": [
+      "兩同心"
+    ],
+    "count": 6
+  },
+  {
+    "key": "留春令",
+    "slug": "liu-chun-ling",
+    "raw": [
+      "留春令"
+    ],
+    "count": 6
+  },
+  {
+    "key": "摸鱼儿",
+    "slug": "mo-yu-er",
+    "raw": [
+      "摸鱼儿",
+      "摸魚兒"
+    ],
+    "count": 6
+  },
+  {
+    "key": "木兰花",
+    "slug": "mu-lan-hua",
+    "raw": [
+      "木蘭花"
+    ],
+    "count": 6
+  },
+  {
+    "key": "品令",
+    "slug": "pin-ling",
+    "raw": [
+      "品令"
+    ],
+    "count": 6
+  },
+  {
+    "key": "倾杯乐",
+    "slug": "qing-bei-le",
+    "raw": [
+      "傾盃樂"
+    ],
+    "count": 6,
+    "note": "底本又作《傾盃樂》：盃为杯之异体"
+  },
+  {
+    "key": "扫花游",
+    "slug": "sao-hua-you",
+    "raw": [
+      "掃花遊",
+      "埽花遊"
+    ],
+    "count": 6,
+    "note": "底本又作《埽花遊》：埽为扫之异体"
+  },
+  {
+    "key": "霜天晓角",
+    "slug": "shuang-tian-xiao-jiao",
+    "raw": [
+      "霜天曉角"
+    ],
+    "count": 6
+  },
+  {
+    "key": "尾犯",
+    "slug": "wei-fan",
+    "raw": [
+      "尾犯"
+    ],
+    "count": 6
+  },
+  {
+    "key": "一丛花",
+    "slug": "yi-cong-hua",
+    "raw": [
+      "一樷花",
+      "一叢花"
+    ],
+    "count": 6,
+    "note": "底本又作《一樷花》：樷为丛之异体"
+  },
+  {
+    "key": "迎春乐",
+    "slug": "ying-chun-le",
+    "raw": [
+      "迎春樂"
+    ],
+    "count": 6
+  },
+  {
+    "key": "于飞乐",
+    "slug": "yu-fei-le",
+    "raw": [
+      "于飛樂"
+    ],
+    "count": 6
+  },
+  {
+    "key": "虞美人影",
+    "slug": "yu-mei-ren-ying",
+    "raw": [
+      "虞美人影"
+    ],
+    "count": 6
+  },
+  {
+    "key": "雨中花",
+    "slug": "yu-zhong-hua",
+    "raw": [
+      "雨中花"
+    ],
+    "count": 6
+  },
+  {
+    "key": "昭君怨",
+    "slug": "zhao-jun-yuan",
+    "raw": [
+      "昭君怨"
+    ],
+    "count": 6
+  },
+  {
+    "key": "醉蓬莱",
+    "slug": "zui-peng-lai",
+    "raw": [
+      "醉蓬萊"
+    ],
+    "count": 6
+  },
+  {
+    "key": "法曲献仙音",
+    "slug": "fa-qu-xian-xian-yin",
+    "raw": [
+      "法曲獻仙音"
+    ],
+    "count": 5
+  },
+  {
+    "key": "凤衔杯",
+    "slug": "feng-xian-bei",
+    "raw": [
+      "鳯銜盃"
+    ],
+    "count": 5,
+    "note": "底本又作《鳯銜盃》：鳯为凤之异体；底本又作《鳯銜盃》：盃为杯之异体"
+  },
+  {
+    "key": "好女儿",
+    "slug": "hao-nv-er",
+    "raw": [
+      "好女兒"
+    ],
+    "count": 5
+  },
+  {
+    "key": "河传",
+    "slug": "he-zhuan",
+    "raw": [
+      "河傳"
+    ],
+    "count": 5
+  },
+  {
+    "key": "河满子",
+    "slug": "he-man-zi",
+    "raw": [
+      "河滿子"
+    ],
+    "count": 5
+  },
+  {
+    "key": "鹤冲天",
+    "slug": "he-chong-tian",
+    "raw": [
+      "鶴冲天",
+      "鶴沖天"
+    ],
+    "count": 5
+  },
+  {
+    "key": "花心动",
+    "slug": "hua-xin-dong",
+    "raw": [
+      "花心動"
+    ],
+    "count": 5
+  },
+  {
+    "key": "解连环",
+    "slug": "jie-lian-huan",
+    "raw": [
+      "解連環"
+    ],
+    "count": 5
+  },
+  {
+    "key": "看花回",
+    "slug": "kan-hua-hui",
+    "raw": [
+      "看花回",
+      "看花迴"
+    ],
+    "count": 5,
+    "note": "底本又作《看花迴》：迴为回之异体"
+  },
+  {
+    "key": "六州歌头",
+    "slug": "liu-zhou-ge-tou",
+    "raw": [
+      "六州歌頭"
+    ],
+    "count": 5
+  },
+  {
+    "key": "女冠子",
+    "slug": "nv-guan-zi",
+    "raw": [
+      "女冠子"
+    ],
+    "count": 5
+  },
+  {
+    "key": "哨遍",
+    "slug": "shao-bian",
+    "raw": [
+      "哨遍",
+      "稍遍"
+    ],
+    "count": 5,
+    "note": "底本又作《稍遍》：稍为哨之讹写，通行词牌作《哨遍》"
+  },
+  {
+    "key": "望海潮",
+    "slug": "wang-hai-chao",
+    "raw": [
+      "望海潮"
+    ],
+    "count": 5
+  },
+  {
+    "key": "巫山一段云",
+    "slug": "wu-shan-yi-duan-yun",
+    "raw": [
+      "巫山一段雲"
+    ],
+    "count": 5
+  },
+  {
+    "key": "惜分飞",
+    "slug": "xi-fen-fei",
+    "raw": [
+      "惜分飛"
+    ],
+    "count": 5
+  },
+  {
+    "key": "惜秋华",
+    "slug": "xi-qiu-hua",
+    "raw": [
+      "惜秋華"
+    ],
+    "count": 5
+  },
+  {
+    "key": "新荷叶",
+    "slug": "xin-he-ye",
+    "raw": [
+      "新荷葉"
+    ],
+    "count": 5
+  },
+  {
+    "key": "乂",
+    "slug": "yi",
+    "raw": [
+      "乂"
+    ],
+    "count": 5
+  },
+  {
+    "key": "玉漏迟",
+    "slug": "yu-lou-chi",
+    "raw": [
+      "玉漏遲"
+    ],
+    "count": 5
+  },
+  {
+    "key": "安公子",
+    "slug": "an-gong-zi",
+    "raw": [
+      "安公子"
+    ],
+    "count": 4
+  },
+  {
+    "key": "步蟾宫",
+    "slug": "bu-chan-gong",
+    "raw": [
+      "歩蟾宫"
+    ],
+    "count": 4,
+    "note": "底本又作《歩蟾宫》：歩为步之异体"
+  },
+  {
+    "key": "定风波令",
+    "slug": "ding-feng-bo-ling",
+    "raw": [
+      "定風波令"
+    ],
+    "count": 4
+  },
+  {
+    "key": "东风第一枝",
+    "slug": "dong-feng-di-yi-zhi",
+    "raw": [
+      "東風第一枝"
+    ],
+    "count": 4
+  },
+  {
+    "key": "鼓笛令",
+    "slug": "gu-di-ling",
+    "raw": [
+      "鼓笛令"
+    ],
+    "count": 4
+  },
+  {
+    "key": "画堂春",
+    "slug": "hua-tang-chun",
+    "raw": [
+      "畫堂春"
+    ],
+    "count": 4
+  },
+  {
+    "key": "金盏子",
+    "slug": "jin-zhan-zi",
+    "raw": [
+      "金盞子"
+    ],
+    "count": 4
+  },
+  {
+    "key": "兰陵王",
+    "slug": "lan-ling-wang",
+    "raw": [
+      "蘭陵王"
+    ],
+    "count": 4
+  },
+  {
+    "key": "浪淘沙慢",
+    "slug": "lang-tao-sha-man",
+    "raw": [
+      "浪淘沙慢"
+    ],
+    "count": 4
+  },
+  {
+    "key": "荔枝香近",
+    "slug": "li-zhi-xiang-jin",
+    "raw": [
+      "荔枝香近",
+      "荔支香近"
+    ],
+    "count": 4,
+    "note": "底本又作《荔支香近》：支、枝同音通假，通行词牌作《荔枝香近》"
+  },
+  {
+    "key": "玲珑四犯",
+    "slug": "ling-long-si-fan",
+    "raw": [
+      "玲瓏四犯"
+    ],
+    "count": 4
+  },
+  {
+    "key": "洛阳春",
+    "slug": "luo-yang-chun",
+    "raw": [
+      "洛陽春"
+    ],
+    "count": 4
+  },
+  {
+    "key": "秦楼月",
+    "slug": "qin-lou-yue",
+    "raw": [
+      "秦樓月"
+    ],
+    "count": 4
+  },
+  {
+    "key": "秋夜雨",
+    "slug": "qiu-ye-yu",
+    "raw": [
+      "秋夜雨"
+    ],
+    "count": 4
+  },
+  {
+    "key": "绕佛阁",
+    "slug": "rao-fo-ge",
+    "raw": [
+      "遶佛閣",
+      "繞佛閣"
+    ],
+    "count": 4,
+    "note": "底本又作《遶佛閣》：遶为绕之异体"
+  },
+  {
+    "key": "瑞龙吟",
+    "slug": "rui-long-yin",
+    "raw": [
+      "瑞龍吟"
+    ],
+    "count": 4
+  },
+  {
+    "key": "太常引",
+    "slug": "tai-chang-yin",
+    "raw": [
+      "太常引"
+    ],
+    "count": 4
+  },
+  {
+    "key": "天仙子",
+    "slug": "tian-xian-zi",
+    "raw": [
+      "天仙子"
+    ],
+    "count": 4
+  },
+  {
+    "key": "天香",
+    "slug": "tian-xiang",
+    "raw": [
+      "天香"
+    ],
+    "count": 4
+  },
+  {
+    "key": "西河",
+    "slug": "xi-he",
+    "raw": [
+      "西河"
+    ],
+    "count": 4
+  },
+  {
+    "key": "忆帝京",
+    "slug": "yi-di-jing",
+    "raw": [
+      "憶帝京"
+    ],
+    "count": 4
+  },
+  {
+    "key": "忆王孙",
+    "slug": "yi-wang-sun",
+    "raw": [
+      "憶王孫"
+    ],
+    "count": 4
+  },
+  {
+    "key": "真珠帘",
+    "slug": "zhen-zhu-lian",
+    "raw": [
+      "珍珠簾",
+      "真珠簾"
+    ],
+    "count": 4,
+    "note": "底本又作《珍珠簾》《珍珠帘》：珍、真同音通假，通行词牌作《真珠帘》"
+  },
+  {
+    "key": "昼锦堂",
+    "slug": "zhou-jin-tang",
+    "raw": [
+      "晝錦堂"
+    ],
+    "count": 4
+  },
+  {
+    "key": "醉花阴",
+    "slug": "zui-hua-yin",
+    "raw": [
+      "醉花阴",
+      "醉花隂"
+    ],
+    "count": 4
+  },
+  {
+    "key": "愁倚栏令",
+    "slug": "chou-yi-lan-ling",
+    "raw": [
+      "愁倚欄令"
+    ],
+    "count": 3
+  },
+  {
+    "key": "促拍满路花",
+    "slug": "cu-pai-man-lu-hua",
+    "raw": [
+      "促拍滿路花"
+    ],
+    "count": 3
+  },
+  {
+    "key": "东坡引",
+    "slug": "dong-po-yin",
+    "raw": [
+      "東坡引"
+    ],
+    "count": 3
+  },
+  {
+    "key": "斗百花",
+    "slug": "dou-bai-hua",
+    "raw": [
+      "鬭百花"
+    ],
+    "count": 3,
+    "note": "底本又作《鬭百花》：鬭为斗之异体"
+  },
+  {
+    "key": "法驾导引",
+    "slug": "fa-jia-dao-yin",
+    "raw": [
+      "法駕導引"
+    ],
+    "count": 3
+  },
+  {
+    "key": "粉蝶儿",
+    "slug": "fen-die-er",
+    "raw": [
+      "粉蝶兒"
+    ],
+    "count": 3
+  },
+  {
+    "key": "丰乐楼",
+    "slug": "feng-le-lou",
+    "raw": [
+      "豐樂樓"
+    ],
+    "count": 3
+  },
+  {
+    "key": "凤栖梧",
+    "slug": "feng-qi-wu",
+    "raw": [
+      "鳯栖梧",
+      "鳯棲梧"
+    ],
+    "count": 3,
+    "note": "底本又作《鳯栖梧》《鳯棲梧》：鳯为凤之异体；底本又作《鳯棲梧》：棲为栖之异体"
+  },
+  {
+    "key": "拂霓裳",
+    "slug": "fu-ni-chang",
+    "raw": [
+      "拂霓裳"
+    ],
+    "count": 3
+  },
+  {
+    "key": "隔浦莲近拍",
+    "slug": "ge-pu-lian-jin-pai",
+    "raw": [
+      "隔浦蓮近拍"
+    ],
+    "count": 3
+  },
+  {
+    "key": "归梧谣",
+    "slug": "gui-wu-yao",
+    "raw": [
+      "歸梧謠"
+    ],
+    "count": 3
+  },
+  {
+    "key": "归自谣",
+    "slug": "gui-zi-yao",
+    "raw": [
+      "歸自謡"
+    ],
+    "count": 3,
+    "note": "底本又作《歸自謡》：謡为谣之异体"
+  },
+  {
+    "key": "花犯",
+    "slug": "hua-fan",
+    "raw": [
+      "花犯"
+    ],
+    "count": 3
+  },
+  {
+    "key": "解佩令",
+    "slug": "jie-pei-ling",
+    "raw": [
+      "解佩令",
+      "解珮令"
+    ],
+    "count": 3,
+    "note": "底本又作《解珮令》：珮为佩之异体"
+  },
+  {
+    "key": "解语花",
+    "slug": "jie-yu-hua",
+    "raw": [
+      "解語花"
+    ],
+    "count": 3
+  },
+  {
+    "key": "酒泉子",
+    "slug": "jiu-quan-zi",
+    "raw": [
+      "酒泉子"
+    ],
+    "count": 3
+  },
+  {
+    "key": "倦寻芳",
+    "slug": "juan-xun-fang",
+    "raw": [
+      "倦尋芳"
+    ],
+    "count": 3
+  },
+  {
+    "key": "梁州令",
+    "slug": "liang-zhou-ling",
+    "raw": [
+      "梁州令",
+      "涼州令"
+    ],
+    "count": 3,
+    "note": "底本又作《涼州令》《凉州令》：凉、梁同音通假，通行词牌作《梁州令》"
+  },
+  {
+    "key": "龙吟曲",
+    "slug": "long-yin-qu",
+    "raw": [
+      "龍吟曲"
+    ],
+    "count": 3
+  },
+  {
+    "key": "梅花引",
+    "slug": "mei-hua-yin",
+    "raw": [
+      "梅花引"
+    ],
+    "count": 3
+  },
+  {
+    "key": "七娘子",
+    "slug": "qi-niang-zi",
+    "raw": [
+      "七娘子"
+    ],
+    "count": 3
+  },
+  {
+    "key": "清商怨",
+    "slug": "qing-shang-yuan",
+    "raw": [
+      "清商怨"
+    ],
+    "count": 3
+  },
+  {
+    "key": "庆春宫",
+    "slug": "qing-chun-gong",
+    "raw": [
+      "慶春宫"
+    ],
+    "count": 3
+  },
+  {
+    "key": "塞翁吟",
+    "slug": "sai-weng-yin",
+    "raw": [
+      "塞翁吟"
+    ],
+    "count": 3
+  },
+  {
+    "key": "三部乐",
+    "slug": "san-bu-le",
+    "raw": [
+      "三部樂"
+    ],
+    "count": 3
+  },
+  {
+    "key": "三姝媚",
+    "slug": "san-shu-mei",
+    "raw": [
+      "三姝媚",
+      "三姝𡡾"
+    ],
+    "count": 3
+  },
+  {
+    "key": "双头莲",
+    "slug": "shuang-tou-lian",
+    "raw": [
+      "雙頭蓮"
+    ],
+    "count": 3
+  },
+  {
+    "key": "思佳客",
+    "slug": "si-jia-ke",
+    "raw": [
+      "思佳客"
+    ],
+    "count": 3
+  },
+  {
+    "key": "苏幕遮",
+    "slug": "su-mu-zhe",
+    "raw": [
+      "蘇幕遮",
+      "蘇幙遮"
+    ],
+    "count": 3,
+    "note": "底本又作《蘇幙遮》：幙为幕之异体"
+  },
+  {
+    "key": "锁阳台",
+    "slug": "suo-yang-tai",
+    "raw": [
+      "鏁陽臺"
+    ],
+    "count": 3,
+    "note": "底本又作《鏁陽臺》：鏁为锁之异体"
+  },
+  {
+    "key": "唐多令",
+    "slug": "tang-duo-ling",
+    "raw": [
+      "唐多令",
+      "糖多令"
+    ],
+    "count": 3,
+    "note": "底本又作《糖多令》：糖为唐之讹写，通行词牌作《唐多令》"
+  },
+  {
+    "key": "望仙门",
+    "slug": "wang-xian-men",
+    "raw": [
+      "望仙門"
+    ],
+    "count": 3
+  },
+  {
+    "key": "望远行",
+    "slug": "wang-yuan-xing",
+    "raw": [
+      "望逺行"
+    ],
+    "count": 3
+  },
+  {
+    "key": "尉迟杯",
+    "slug": "yu-chi-bei",
+    "raw": [
+      "尉遲杯",
+      "尉遲盃"
+    ],
+    "count": 3,
+    "note": "底本又作《尉遲盃》：盃为杯之异体"
+  },
+  {
+    "key": "相见欢",
+    "slug": "xiang-jian-huan",
+    "raw": [
+      "相見歡"
+    ],
+    "count": 3
+  },
+  {
+    "key": "谢池春",
+    "slug": "xie-chi-chun",
+    "raw": [
+      "謝池春"
+    ],
+    "count": 3
+  },
+  {
+    "key": "眼儿媚",
+    "slug": "yan-er-mei",
+    "raw": [
+      "眼兒媚"
+    ],
+    "count": 3
+  },
+  {
+    "key": "宴桃源",
+    "slug": "yan-tao-yuan",
+    "raw": [
+      "宴桃源"
+    ],
+    "count": 3
+  },
+  {
+    "key": "阳关曲",
+    "slug": "yang-guan-qu",
+    "raw": [
+      "陽關曲"
+    ],
+    "count": 3
+  },
+  {
+    "key": "夜合花",
+    "slug": "ye-he-hua",
+    "raw": [
+      "夜合花"
+    ],
+    "count": 3
+  },
+  {
+    "key": "一寸金",
+    "slug": "yi-cun-jin",
+    "raw": [
+      "一寸金"
+    ],
+    "count": 3
+  },
+  {
+    "key": "玉堂春",
+    "slug": "yu-tang-chun",
+    "raw": [
+      "玉堂春"
+    ],
+    "count": 3
+  },
+  {
+    "key": "玉烛新",
+    "slug": "yu-zhu-xin",
+    "raw": [
+      "玉燭新"
+    ],
+    "count": 3
+  },
+  {
+    "key": "怨王孙",
+    "slug": "yuan-wang-sun",
+    "raw": [
+      "怨王孙",
+      "怨王孫"
+    ],
+    "count": 3
+  },
+  {
+    "key": "月中行",
+    "slug": "yue-zhong-xing",
+    "raw": [
+      "月中行"
+    ],
+    "count": 3
+  },
+  {
+    "key": "暗香",
+    "slug": "an-xiang",
+    "raw": [
+      "暗香"
+    ],
+    "count": 2
+  },
+  {
+    "key": "八归",
+    "slug": "ba-gui",
+    "raw": [
+      "八歸"
+    ],
+    "count": 2
+  },
+  {
+    "key": "八节长欢",
+    "slug": "ba-jie-chang-huan",
+    "raw": [
+      "八節長歡"
+    ],
+    "count": 2
+  },
+  {
+    "key": "碧牡丹",
+    "slug": "bi-mu-dan",
+    "raw": [
+      "碧牡丹"
+    ],
+    "count": 2
+  },
+  {
+    "key": "卜算子慢",
+    "slug": "bu-suan-zi-man",
+    "raw": [
+      "卜算子慢"
+    ],
+    "count": 2
+  },
+  {
+    "key": "侧犯",
+    "slug": "ce-fan",
+    "raw": [
+      "側犯"
+    ],
+    "count": 2
+  },
+  {
+    "key": "钗头凤",
+    "slug": "chai-tou-feng",
+    "raw": [
+      "釵頭鳯"
+    ],
+    "count": 2,
+    "note": "底本又作《釵頭鳯》：鳯为凤之异体"
+  },
+  {
+    "key": "大餔",
+    "slug": "da-bu",
+    "raw": [
+      "大餔"
+    ],
+    "count": 2
+  },
+  {
+    "key": "丹凤吟",
+    "slug": "dan-feng-yin",
+    "raw": [
+      "丹鳯吟",
+      "丹鳳吟"
+    ],
+    "count": 2,
+    "note": "底本又作《丹鳯吟》：鳯为凤之异体"
+  },
+  {
+    "key": "倒犯",
+    "slug": "dao-fan",
+    "raw": [
+      "倒犯"
+    ],
+    "count": 2
+  },
+  {
+    "key": "丁香结",
+    "slug": "ding-xiang-jie",
+    "raw": [
+      "丁香結"
+    ],
+    "count": 2
+  },
+  {
+    "key": "渡江云",
+    "slug": "du-jiang-yun",
+    "raw": [
+      "渡江雲"
+    ],
+    "count": 2
+  },
+  {
+    "key": "二郎神",
+    "slug": "er-lang-shen",
+    "raw": [
+      "二郎神"
+    ],
+    "count": 2
+  },
+  {
+    "key": "芳草渡",
+    "slug": "fang-cao-du",
+    "raw": [
+      "芳草渡"
+    ],
+    "count": 2
+  },
+  {
+    "key": "凤归云",
+    "slug": "feng-gui-yun",
+    "raw": [
+      "鳯歸雲"
+    ],
+    "count": 2,
+    "note": "底本又作《鳯歸雲》：鳯为凤之异体"
+  },
+  {
+    "key": "凤来朝",
+    "slug": "feng-lai-chao",
+    "raw": [
+      "鳯來朝",
+      "鳳來朝"
+    ],
+    "count": 2,
+    "note": "底本又作《鳯來朝》：鳯为凤之异体"
+  },
+  {
+    "key": "甘草子",
+    "slug": "gan-cao-zi",
+    "raw": [
+      "甘草子"
+    ],
+    "count": 2
+  },
+  {
+    "key": "隔浦莲",
+    "slug": "ge-pu-lian",
+    "raw": [
+      "隔浦蓮"
+    ],
+    "count": 2
+  },
+  {
+    "key": "归去来",
+    "slug": "gui-qu-lai",
+    "raw": [
+      "歸去來"
+    ],
+    "count": 2
+  },
+  {
+    "key": "归田乐引",
+    "slug": "gui-tian-le-yin",
+    "raw": [
+      "歸田樂引"
+    ],
+    "count": 2
+  },
+  {
+    "key": "过龙门",
+    "slug": "guo-long-men",
+    "raw": [
+      "過龍門"
+    ],
+    "count": 2
+  },
+  {
+    "key": "过秦楼",
+    "slug": "guo-qin-lou",
+    "raw": [
+      "過秦樓"
+    ],
+    "count": 2
+  },
+  {
+    "key": "还京乐",
+    "slug": "huan-jing-le",
+    "raw": [
+      "還京樂"
+    ],
+    "count": 2
+  },
+  {
+    "key": "红窗听",
+    "slug": "hong-chuang-ting",
+    "raw": [
+      "紅窗聽"
+    ],
+    "count": 2
+  },
+  {
+    "key": "红林檎近",
+    "slug": "hong-lin-qin-jin",
+    "raw": [
+      "紅林檎近"
+    ],
+    "count": 2
+  },
+  {
+    "key": "胡捣练",
+    "slug": "hu-dao-lian",
+    "raw": [
+      "胡搗練"
+    ],
+    "count": 2
+  },
+  {
+    "key": "蕙兰芳引",
+    "slug": "hui-lan-fang-yin",
+    "raw": [
+      "蕙蘭芳引"
+    ],
+    "count": 2
+  },
+  {
+    "key": "极相思",
+    "slug": "ji-xiang-si",
+    "raw": [
+      "極相思"
+    ],
+    "count": 2
+  },
+  {
+    "key": "祭天神",
+    "slug": "ji-tian-shen",
+    "raw": [
+      "祭天神"
+    ],
+    "count": 2
+  },
+  {
+    "key": "解蹀躞",
+    "slug": "jie-die-xie",
+    "raw": [
+      "解蹀躞"
+    ],
+    "count": 2
+  },
+  {
+    "key": "金蕉叶",
+    "slug": "jin-jiao-ye",
+    "raw": [
+      "金蕉葉"
+    ],
+    "count": 2
+  },
+  {
+    "key": "金缕歌",
+    "slug": "jin-lv-ge",
+    "raw": [
+      "金縷歌"
+    ],
+    "count": 2
+  },
+  {
+    "key": "离亭燕",
+    "slug": "li-ting-yan",
+    "raw": [
+      "離亭宴",
+      "離亭燕"
+    ],
+    "count": 2,
+    "note": "底本又作《離亭宴》《离亭宴》：与《离亭燕》同调异写，归入正名《离亭燕》"
+  },
+  {
+    "key": "连理枝",
+    "slug": "lian-li-zhi",
+    "raw": [
+      "連理枝"
+    ],
+    "count": 2
+  },
+  {
+    "key": "留客住",
+    "slug": "liu-ke-zhu",
+    "raw": [
+      "留客住",
+      "畱客住"
+    ],
+    "count": 2,
+    "note": "底本又作《畱客住》：畱为留之异体"
+  },
+  {
+    "key": "六丑",
+    "slug": "liu-chou",
+    "raw": [
+      "六醜"
+    ],
+    "count": 2
+  },
+  {
+    "key": "满路花",
+    "slug": "man-lu-hua",
+    "raw": [
+      "滿路花"
+    ],
+    "count": 2
+  },
+  {
+    "key": "迷神引",
+    "slug": "mi-shen-yin",
+    "raw": [
+      "迷神引"
+    ],
+    "count": 2
+  },
+  {
+    "key": "木兰花令",
+    "slug": "mu-lan-hua-ling",
+    "raw": [
+      "朩蘭花令"
+    ],
+    "count": 2,
+    "note": "底本又作《朩蘭花令》：朩为木之异体"
+  },
+  {
+    "key": "南浦",
+    "slug": "nan-pu",
+    "raw": [
+      "南浦"
+    ],
+    "count": 2
+  },
+  {
+    "key": "破子",
+    "slug": "po-zi",
+    "raw": [
+      "破子"
+    ],
+    "count": 2
+  },
+  {
+    "key": "凄凉犯",
+    "slug": "qi-liang-fan",
+    "raw": [
+      "凄凉犯",
+      "凄涼犯",
+      "淒涼犯"
+    ],
+    "count": 2
+  },
+  {
+    "key": "戚氏",
+    "slug": "qi-shi",
+    "raw": [
+      "戚氏"
+    ],
+    "count": 2
+  },
+  {
+    "key": "千年调",
+    "slug": "qian-nian-diao",
+    "raw": [
+      "千年調"
+    ],
+    "count": 2
+  },
+  {
+    "key": "倾杯",
+    "slug": "qing-bei",
+    "raw": [
+      "傾盃"
+    ],
+    "count": 2,
+    "note": "底本又作《傾盃》：盃为杯之异体"
+  },
+  {
+    "key": "庆春时",
+    "slug": "qing-chun-shi",
+    "raw": [
+      "慶春時"
+    ],
+    "count": 2
+  },
+  {
+    "key": "庆宫春",
+    "slug": "qing-gong-chun",
+    "raw": [
+      "庆宫春",
+      "慶宫春"
+    ],
+    "count": 2
+  },
+  {
+    "key": "秋波媚",
+    "slug": "qiu-bo-mei",
+    "raw": [
+      "秋波媚"
+    ],
+    "count": 2
+  },
+  {
+    "key": "秋霁",
+    "slug": "qiu-ji",
+    "raw": [
+      "秋霽"
+    ],
+    "count": 2
+  },
+  {
+    "key": "睿恩新",
+    "slug": "rui-en-xin",
+    "raw": [
+      "睿恩新"
+    ],
+    "count": 2
+  },
+  {
+    "key": "塞垣春",
+    "slug": "sai-yuan-chun",
+    "raw": [
+      "塞垣春"
+    ],
+    "count": 2
+  },
+  {
+    "key": "上西平",
+    "slug": "shang-xi-ping",
+    "raw": [
+      "上西平"
+    ],
+    "count": 2
+  },
+  {
+    "key": "少年心",
+    "slug": "shao-nian-xin",
+    "raw": [
+      "少年心"
+    ],
+    "count": 2
+  },
+  {
+    "key": "疏影",
+    "slug": "shu-ying",
+    "raw": [
+      "疏影",
+      "疎影"
+    ],
+    "count": 2,
+    "note": "底本又作《疎影》：疎为疏之异体"
+  },
+  {
+    "key": "双双燕",
+    "slug": "shuang-shuang-yan",
+    "raw": [
+      "雙雙燕"
+    ],
+    "count": 2
+  },
+  {
+    "key": "霜叶飞",
+    "slug": "shuang-ye-fei",
+    "raw": [
+      "霜葉飛"
+    ],
+    "count": 2
+  },
+  {
+    "key": "诉衷情近",
+    "slug": "su-zhong-qing-jin",
+    "raw": [
+      "訴衷情近"
+    ],
+    "count": 2
+  },
+  {
+    "key": "探春慢",
+    "slug": "tan-chun-man",
+    "raw": [
+      "探春慢"
+    ],
+    "count": 2
+  },
+  {
+    "key": "剔银灯",
+    "slug": "ti-yin-deng",
+    "raw": [
+      "剔銀燈"
+    ],
+    "count": 2
+  },
+  {
+    "key": "偷声木兰花",
+    "slug": "tou-sheng-mu-lan-hua",
+    "raw": [
+      "偷聲木蘭花"
+    ],
+    "count": 2
+  },
+  {
+    "key": "望汉月",
+    "slug": "wang-han-yue",
+    "raw": [
+      "望漢月"
+    ],
+    "count": 2
+  },
+  {
+    "key": "西平乐",
+    "slug": "xi-ping-le",
+    "raw": [
+      "西平樂"
+    ],
+    "count": 2
+  },
+  {
+    "key": "西施",
+    "slug": "xi-shi",
+    "raw": [
+      "西施"
+    ],
+    "count": 2
+  },
+  {
+    "key": "惜红衣",
+    "slug": "xi-hong-yi",
+    "raw": [
+      "惜红衣",
+      "惜紅衣"
+    ],
+    "count": 2
+  },
+  {
+    "key": "惜黄花慢",
+    "slug": "xi-huang-hua-man",
+    "raw": [
+      "惜黄花慢"
+    ],
+    "count": 2
+  },
+  {
+    "key": "相思儿令",
+    "slug": "xiang-si-er-ling",
+    "raw": [
+      "相思兒令"
+    ],
+    "count": 2
+  },
+  {
+    "key": "小重山令",
+    "slug": "xiao-chong-shan-ling",
+    "raw": [
+      "小重山令"
+    ],
+    "count": 2
+  },
+  {
+    "key": "新雁过妆楼",
+    "slug": "xin-yan-guo-zhuang-lou",
+    "raw": [
+      "新鴈過粧樓"
+    ],
+    "count": 2,
+    "note": "底本又作《新鴈過粧樓》：鴈为雁之异体；底本又作《新鴈過粧樓》：粧为妆之异体"
+  },
+  {
+    "key": "夜半乐",
+    "slug": "ye-ban-le",
+    "raw": [
+      "夜半樂"
+    ],
+    "count": 2
+  },
+  {
+    "key": "夜飞鹊",
+    "slug": "ye-fei-que",
+    "raw": [
+      "夜飛鵲"
+    ],
+    "count": 2
+  },
+  {
+    "key": "忆旧游",
+    "slug": "yi-jiu-you",
+    "raw": [
+      "憶舊遊"
+    ],
+    "count": 2
+  },
+  {
+    "key": "意难忘",
+    "slug": "yi-nan-wang",
+    "raw": [
+      "意難忘"
+    ],
+    "count": 2
+  },
+  {
+    "key": "引驾行",
+    "slug": "yin-jia-xing",
+    "raw": [
+      "引駕行"
+    ],
+    "count": 2
+  },
+  {
+    "key": "莺啼序",
+    "slug": "ying-ti-xu",
+    "raw": [
+      "鸎啼序"
+    ],
+    "count": 2
+  },
+  {
+    "key": "月上海棠",
+    "slug": "yue-shang-hai-tang",
+    "raw": [
+      "月上海棠"
+    ],
+    "count": 2
+  },
+  {
+    "key": "月下笛",
+    "slug": "yue-xia-di",
+    "raw": [
+      "月下笛"
+    ],
+    "count": 2
+  },
+  {
+    "key": "早梅芳近",
+    "slug": "zao-mei-fang-jin",
+    "raw": [
+      "早梅芳近"
+    ],
+    "count": 2
+  },
+  {
+    "key": "长生乐",
+    "slug": "chang-sheng-le",
+    "raw": [
+      "長生樂"
+    ],
+    "count": 2
+  },
+  {
+    "key": "昼夜乐",
+    "slug": "zhou-ye-le",
+    "raw": [
+      "晝夜樂"
+    ],
+    "count": 2
+  },
+  {
+    "key": "醉垂鞭",
+    "slug": "zui-chui-bian",
+    "raw": [
+      "醉垂鞭"
+    ],
+    "count": 2
+  },
+  {
+    "key": "醉太平",
+    "slug": "zui-tai-ping",
+    "raw": [
+      "醉太平"
+    ],
+    "count": 2
+  },
+  {
+    "key": "爱恩深",
+    "slug": "ai-en-shen",
+    "raw": [
+      "愛恩深"
+    ],
+    "count": 1
+  },
+  {
+    "key": "八六子",
+    "slug": "ba-liu-zi",
+    "raw": [
+      "八六子"
+    ],
+    "count": 1
+  },
+  {
+    "key": "跋",
+    "slug": "ba",
+    "raw": [
+      "跋"
+    ],
+    "count": 1
+  },
+  {
+    "key": "白苎",
+    "slug": "bai-zhu",
+    "raw": [
+      "白苧"
+    ],
+    "count": 1
+  },
+  {
+    "key": "百媚娘",
+    "slug": "bai-mei-niang",
+    "raw": [
+      "百媚娘"
+    ],
+    "count": 1
+  },
+  {
+    "key": "拜新月慢",
+    "slug": "bai-xin-yue-man",
+    "raw": [
+      "拜新月慢"
+    ],
+    "count": 1
+  },
+  {
+    "key": "拜星月慢",
+    "slug": "bai-xing-yue-man",
+    "raw": [
+      "拜星月慢"
+    ],
+    "count": 1
+  },
+  {
+    "key": "遍地花",
+    "slug": "bian-di-hua",
+    "raw": [
+      "遍地花"
+    ],
+    "count": 1
+  },
+  {
+    "key": "鬓云松令",
+    "slug": "bin-yun-song-ling",
+    "raw": [
+      "鬢雲鬆令"
+    ],
+    "count": 1
+  },
+  {
+    "key": "拨棹子",
+    "slug": "bo-zhao-zi",
+    "raw": [
+      "撥棹子"
+    ],
+    "count": 1
+  },
+  {
+    "key": "步月",
+    "slug": "bu-yue",
+    "raw": [
+      "步月"
+    ],
+    "count": 1
+  },
+  {
+    "key": "采莲令",
+    "slug": "cai-lian-ling",
+    "raw": [
+      "采蓮令"
+    ],
+    "count": 1
+  },
+  {
+    "key": "彩云归",
+    "slug": "cai-yun-gui",
+    "raw": [
+      "彩雲歸"
+    ],
+    "count": 1
+  },
+  {
+    "key": "愁春未醒",
+    "slug": "chou-chun-wei-xing",
+    "raw": [
+      "愁春未醒"
+    ],
+    "count": 1
+  },
+  {
+    "key": "丑奴儿近",
+    "slug": "chou-nu-er-jin",
+    "raw": [
+      "醜奴兒近"
+    ],
+    "count": 1
+  },
+  {
+    "key": "垂丝钓",
+    "slug": "chui-si-diao",
+    "raw": [
+      "垂絲釣"
+    ],
+    "count": 1
+  },
+  {
+    "key": "春夏两相期",
+    "slug": "chun-xia-liang-xiang-qi",
+    "raw": [
+      "春夏兩相期"
+    ],
+    "count": 1
+  },
+  {
+    "key": "翠楼吟",
+    "slug": "cui-lou-yin",
+    "raw": [
+      "翠楼吟",
+      "翠樓吟"
+    ],
+    "count": 1
+  },
+  {
+    "key": "翠羽吟",
+    "slug": "cui-yu-yin",
+    "raw": [
+      "翠羽吟"
+    ],
+    "count": 1
+  },
+  {
+    "key": "大酺",
+    "slug": "da-pu",
+    "raw": [
+      "大酺"
+    ],
+    "count": 1
+  },
+  {
+    "key": "大圣乐",
+    "slug": "da-sheng-le",
+    "raw": [
+      "大聖樂"
+    ],
+    "count": 1
+  },
+  {
+    "key": "大有",
+    "slug": "da-you",
+    "raw": [
+      "大有"
+    ],
+    "count": 1
+  },
+  {
+    "key": "淡黄柳",
+    "slug": "dan-huang-liu",
+    "raw": [
+      "淡黄柳"
+    ],
+    "count": 1
+  },
+  {
+    "key": "氐州第一",
+    "slug": "di-zhou-di-yi",
+    "raw": [
+      "氐州第一"
+    ],
+    "count": 1
+  },
+  {
+    "key": "滴滴金",
+    "slug": "di-di-jin",
+    "raw": [
+      "滴滴金"
+    ],
+    "count": 1
+  },
+  {
+    "key": "笛家",
+    "slug": "di-jia",
+    "raw": [
+      "笛家"
+    ],
+    "count": 1
+  },
+  {
+    "key": "洞天春",
+    "slug": "dong-tian-chun",
+    "raw": [
+      "洞天春"
+    ],
+    "count": 1
+  },
+  {
+    "key": "洞庭春色",
+    "slug": "dong-ting-chun-se",
+    "raw": [
+      "洞庭春色"
+    ],
+    "count": 1
+  },
+  {
+    "key": "多丽",
+    "slug": "duo-li",
+    "raw": [
+      "多麗"
+    ],
+    "count": 1
+  },
+  {
+    "key": "翻香令",
+    "slug": "fan-xiang-ling",
+    "raw": [
+      "翻香令"
+    ],
+    "count": 1
+  },
+  {
+    "key": "泛清波摘遍",
+    "slug": "fan-qing-bo-zhai-bian",
+    "raw": [
+      "泛清波摘遍"
+    ],
+    "count": 1
+  },
+  {
+    "key": "泛清苕",
+    "slug": "fan-qing-tiao",
+    "raw": [
+      "汎清苕"
+    ],
+    "count": 1,
+    "note": "底本又作《汎清苕》：汎为泛之异体"
+  },
+  {
+    "key": "粉蝶儿慢",
+    "slug": "fen-die-er-man",
+    "raw": [
+      "粉蝶兒慢"
+    ],
+    "count": 1
+  },
+  {
+    "key": "凤池吟",
+    "slug": "feng-chi-yin",
+    "raw": [
+      "鳳池吟"
+    ],
+    "count": 1
+  },
+  {
+    "key": "凤孤飞",
+    "slug": "feng-gu-fei",
+    "raw": [
+      "鳯孤飛"
+    ],
+    "count": 1,
+    "note": "底本又作《鳯孤飛》：鳯为凤之异体"
+  },
+  {
+    "key": "凤凰台上忆吹箫",
+    "slug": "feng-huang-tai-shang-yi-chui-xiao",
+    "raw": [
+      "凤凰台上忆吹箫",
+      "鳳凰臺上憶吹簫"
+    ],
+    "count": 1
+  },
+  {
+    "key": "甘州令",
+    "slug": "gan-zhou-ling",
+    "raw": [
+      "甘州令"
+    ],
+    "count": 1
+  },
+  {
+    "key": "高山流水",
+    "slug": "gao-shan-liu-shui",
+    "raw": [
+      "髙山流水"
+    ],
+    "count": 1
+  },
+  {
+    "key": "隔帘听",
+    "slug": "ge-lian-ting",
+    "raw": [
+      "隔簾聴"
+    ],
+    "count": 1,
+    "note": "底本又作《隔簾聴》：聴为听之异体"
+  },
+  {
+    "key": "隔浦莲近",
+    "slug": "ge-pu-lian-jin",
+    "raw": [
+      "隔浦蓮近"
+    ],
+    "count": 1
+  },
+  {
+    "key": "隔溪梅令",
+    "slug": "ge-xi-mei-ling",
+    "raw": [
+      "隔溪梅令"
+    ],
+    "count": 1
+  },
+  {
+    "key": "古倾杯",
+    "slug": "gu-qing-bei",
+    "raw": [
+      "古傾盃"
+    ],
+    "count": 1,
+    "note": "底本又作《古傾盃》：盃为杯之异体"
+  },
+  {
+    "key": "鼓笛慢",
+    "slug": "gu-di-man",
+    "raw": [
+      "鼓笛慢"
+    ],
+    "count": 1
+  },
+  {
+    "key": "关河令",
+    "slug": "guan-he-ling",
+    "raw": [
+      "關河令"
+    ],
+    "count": 1
+  },
+  {
+    "key": "归去难",
+    "slug": "gui-qu-nan",
+    "raw": [
+      "歸去難"
+    ],
+    "count": 1
+  },
+  {
+    "key": "归田乐",
+    "slug": "gui-tian-le",
+    "raw": [
+      "歸田樂"
+    ],
+    "count": 1
+  },
+  {
+    "key": "归田乐令",
+    "slug": "gui-tian-le-ling",
+    "raw": [
+      "歸田樂令"
+    ],
+    "count": 1
+  },
+  {
+    "key": "桂殿秋",
+    "slug": "gui-dian-qiu",
+    "raw": [
+      "桂殿秋"
+    ],
+    "count": 1
+  },
+  {
+    "key": "郭郎儿近拍",
+    "slug": "guo-lang-er-jin-pai",
+    "raw": [
+      "郭郎兒近拍"
+    ],
+    "count": 1
+  },
+  {
+    "key": "过涧歇",
+    "slug": "guo-jian-xie",
+    "raw": [
+      "過澗歇"
+    ],
+    "count": 1
+  },
+  {
+    "key": "海棠春",
+    "slug": "hai-tang-chun",
+    "raw": [
+      "海棠春"
+    ],
+    "count": 1
+  },
+  {
+    "key": "海棠春令",
+    "slug": "hai-tang-chun-ling",
+    "raw": [
+      "海棠春令"
+    ],
+    "count": 1
+  },
+  {
+    "key": "撼庭秋",
+    "slug": "han-ting-qiu",
+    "raw": [
+      "撼庭秋"
+    ],
+    "count": 1
+  },
+  {
+    "key": "撼庭竹",
+    "slug": "han-ting-zhu",
+    "raw": [
+      "撼庭竹"
+    ],
+    "count": 1
+  },
+  {
+    "key": "喝火令",
+    "slug": "he-huo-ling",
+    "raw": [
+      "喝火令"
+    ],
+    "count": 1
+  },
+  {
+    "key": "合欢带",
+    "slug": "he-huan-dai",
+    "raw": [
+      "合歡帶"
+    ],
+    "count": 1
+  },
+  {
+    "key": "河渎神",
+    "slug": "he-du-shen",
+    "raw": [
+      "河瀆神"
+    ],
+    "count": 1
+  },
+  {
+    "key": "荷华媚",
+    "slug": "he-hua-mei",
+    "raw": [
+      "荷華媚"
+    ],
+    "count": 1
+  },
+  {
+    "key": "贺圣朝",
+    "slug": "he-sheng-chao",
+    "raw": [
+      "賀聖朝"
+    ],
+    "count": 1
+  },
+  {
+    "key": "贺圣朝影",
+    "slug": "he-sheng-chao-ying",
+    "raw": [
+      "賀聖朝影"
+    ],
+    "count": 1
+  },
+  {
+    "key": "红窗迥",
+    "slug": "hong-chuang-jiong",
+    "raw": [
+      "紅窻迥"
+    ],
+    "count": 1
+  },
+  {
+    "key": "红窗睡",
+    "slug": "hong-chuang-shui",
+    "raw": [
+      "紅窗睡"
+    ],
+    "count": 1
+  },
+  {
+    "key": "红罗袄",
+    "slug": "hong-luo-ao",
+    "raw": [
+      "紅羅襖"
+    ],
+    "count": 1
+  },
+  {
+    "key": "红香流水",
+    "slug": "hong-xiang-liu-shui",
+    "raw": [
+      "紅香流水"
+    ],
+    "count": 1
+  },
+  {
+    "key": "壶中天慢",
+    "slug": "hu-zhong-tian-man",
+    "raw": [
+      "壶中天慢",
+      "壺中天慢"
+    ],
+    "count": 1
+  },
+  {
+    "key": "花上月令",
+    "slug": "hua-shang-yue-ling",
+    "raw": [
+      "花上月令"
+    ],
+    "count": 1
+  },
+  {
+    "key": "华清引",
+    "slug": "hua-qing-yin",
+    "raw": [
+      "華清引"
+    ],
+    "count": 1
+  },
+  {
+    "key": "华胥引",
+    "slug": "hua-xu-yin",
+    "raw": [
+      "華胥引"
+    ],
+    "count": 1
+  },
+  {
+    "key": "换巢鸾凤",
+    "slug": "huan-chao-luan-feng",
+    "raw": [
+      "換巢鸞鳯"
+    ],
+    "count": 1,
+    "note": "底本又作《換巢鸞鳯》：鳯为凤之异体"
+  },
+  {
+    "key": "浣溪沙慢",
+    "slug": "huan-xi-sha-man",
+    "raw": [
+      "浣溪沙慢"
+    ],
+    "count": 1
+  },
+  {
+    "key": "黄鹂绕碧树",
+    "slug": "huang-li-rao-bi-shu",
+    "raw": [
+      "黃鸝遶碧樹"
+    ],
+    "count": 1,
+    "note": "底本又作《黃鸝遶碧樹》：遶为绕之异体"
+  },
+  {
+    "key": "黄莺儿",
+    "slug": "huang-ying-er",
+    "raw": [
+      "黄鶯兒"
+    ],
+    "count": 1
+  },
+  {
+    "key": "击梧桐",
+    "slug": "ji-wu-tong",
+    "raw": [
+      "擊梧桐"
+    ],
+    "count": 1
+  },
+  {
+    "key": "集贤宾",
+    "slug": "ji-xian-bin",
+    "raw": [
+      "集賢賓"
+    ],
+    "count": 1
+  },
+  {
+    "key": "佳人醉",
+    "slug": "jia-ren-zui",
+    "raw": [
+      "佳人醉"
+    ],
+    "count": 1
+  },
+  {
+    "key": "剪牡丹",
+    "slug": "jian-mu-dan",
+    "raw": [
+      "剪牡丹"
+    ],
+    "count": 1
+  },
+  {
+    "key": "江城梅花引",
+    "slug": "jiang-cheng-mei-hua-yin",
+    "raw": [
+      "江城梅花引"
+    ],
+    "count": 1
+  },
+  {
+    "key": "江梅引",
+    "slug": "jiang-mei-yin",
+    "raw": [
+      "江梅引"
+    ],
+    "count": 1
+  },
+  {
+    "key": "江南春",
+    "slug": "jiang-nan-chun",
+    "raw": [
+      "江南春"
+    ],
+    "count": 1
+  },
+  {
+    "key": "江南好",
+    "slug": "jiang-nan-hao",
+    "raw": [
+      "江南好"
+    ],
+    "count": 1
+  },
+  {
+    "key": "角招",
+    "slug": "jue-zhao",
+    "raw": [
+      "角招"
+    ],
+    "count": 1
+  },
+  {
+    "key": "锦帐春",
+    "slug": "jin-zhang-chun",
+    "raw": [
+      "錦帳春"
+    ],
+    "count": 1
+  },
+  {
+    "key": "菊花新",
+    "slug": "ju-hua-xin",
+    "raw": [
+      "菊花新"
+    ],
+    "count": 1
+  },
+  {
+    "key": "浪淘沙令",
+    "slug": "lang-tao-sha-ling",
+    "raw": [
+      "浪淘沙令"
+    ],
+    "count": 1
+  },
+  {
+    "key": "离别难",
+    "slug": "li-bie-nan",
+    "raw": [
+      "離别難"
+    ],
+    "count": 1
+  },
+  {
+    "key": "荔枝香",
+    "slug": "li-zhi-xiang",
+    "raw": [
+      "荔枝香"
+    ],
+    "count": 1
+  },
+  {
+    "key": "柳初新",
+    "slug": "liu-chu-xin",
+    "raw": [
+      "栁初新"
+    ],
+    "count": 1
+  },
+  {
+    "key": "柳腰轻",
+    "slug": "liu-yao-qing",
+    "raw": [
+      "栁腰輕"
+    ],
+    "count": 1
+  },
+  {
+    "key": "龙山会",
+    "slug": "long-shan-hui",
+    "raw": [
+      "龍山㑹"
+    ],
+    "count": 1
+  },
+  {
+    "key": "辘轳金井",
+    "slug": "lu-lu-jin-jing",
+    "raw": [
+      "轆轤金井"
+    ],
+    "count": 1
+  },
+  {
+    "key": "轮台子",
+    "slug": "lun-tai-zi",
+    "raw": [
+      "輪臺子"
+    ],
+    "count": 1
+  },
+  {
+    "key": "满朝欢",
+    "slug": "man-chao-huan",
+    "raw": [
+      "滿朝歡"
+    ],
+    "count": 1
+  },
+  {
+    "key": "满园花",
+    "slug": "man-yuan-hua",
+    "raw": [
+      "滿園花"
+    ],
+    "count": 1
+  },
+  {
+    "key": "慢卷绸",
+    "slug": "man-juan-chou",
+    "raw": [
+      "慢巻紬"
+    ],
+    "count": 1
+  },
+  {
+    "key": "眉妩",
+    "slug": "mei-wu",
+    "raw": [
+      "眉嫵"
+    ],
+    "count": 1
+  },
+  {
+    "key": "梦芙蓉",
+    "slug": "meng-fu-rong",
+    "raw": [
+      "夢芙蓉"
+    ],
+    "count": 1
+  },
+  {
+    "key": "梦还京",
+    "slug": "meng-huan-jing",
+    "raw": [
+      "夢還京"
+    ],
+    "count": 1
+  },
+  {
+    "key": "梦行云",
+    "slug": "meng-xing-yun",
+    "raw": [
+      "夢行雲"
+    ],
+    "count": 1
+  },
+  {
+    "key": "梦扬州",
+    "slug": "meng-yang-zhou",
+    "raw": [
+      "夢揚州"
+    ],
+    "count": 1
+  },
+  {
+    "key": "迷仙引",
+    "slug": "mi-xian-yin",
+    "raw": [
+      "迷仙引"
+    ],
+    "count": 1
+  },
+  {
+    "key": "内家娇",
+    "slug": "nei-jia-jiao",
+    "raw": [
+      "内家嬌"
+    ],
+    "count": 1
+  },
+  {
+    "key": "霓裳中序第一",
+    "slug": "ni-chang-zhong-xu-di-yi",
+    "raw": [
+      "霓裳中序第一"
+    ],
+    "count": 1
+  },
+  {
+    "key": "抛球乐",
+    "slug": "pao-qiu-le",
+    "raw": [
+      "抛毬樂"
+    ],
+    "count": 1,
+    "note": "底本又作《抛毬樂》：毬为球之异体"
+  },
+  {
+    "key": "琵琶仙",
+    "slug": "pi-pa-xian",
+    "raw": [
+      "琵琶仙"
+    ],
+    "count": 1
+  },
+  {
+    "key": "婆罗门令",
+    "slug": "po-luo-men-ling",
+    "raw": [
+      "婆羅門令"
+    ],
+    "count": 1
+  },
+  {
+    "key": "破阵乐",
+    "slug": "po-zhen-le",
+    "raw": [
+      "破陣樂"
+    ],
+    "count": 1
+  },
+  {
+    "key": "凄凉调",
+    "slug": "qi-liang-diao",
+    "raw": [
+      "凄凉調"
+    ],
+    "count": 1
+  },
+  {
+    "key": "绮寮怨",
+    "slug": "qi-liao-yuan",
+    "raw": [
+      "綺寮怨"
+    ],
+    "count": 1
+  },
+  {
+    "key": "绮罗春",
+    "slug": "qi-luo-chun",
+    "raw": [
+      "綺羅春"
+    ],
+    "count": 1
+  },
+  {
+    "key": "青门引",
+    "slug": "qing-men-yin",
+    "raw": [
+      "青門引"
+    ],
+    "count": 1
+  },
+  {
+    "key": "清波引",
+    "slug": "qing-bo-yin",
+    "raw": [
+      "清波引"
+    ],
+    "count": 1
+  },
+  {
+    "key": "庆春泽",
+    "slug": "qing-chun-ze",
+    "raw": [
+      "慶春澤"
+    ],
+    "count": 1
+  },
+  {
+    "key": "庆金枝",
+    "slug": "qing-jin-zhi",
+    "raw": [
+      "慶金枝"
+    ],
+    "count": 1
+  },
+  {
+    "key": "庆清朝",
+    "slug": "qing-qing-chao",
+    "raw": [
+      "慶清朝"
+    ],
+    "count": 1
+  },
+  {
+    "key": "秋蕊香引",
+    "slug": "qiu-rui-xiang-yin",
+    "raw": [
+      "秋蘂香引"
+    ],
+    "count": 1,
+    "note": "底本又作《秋蘂香引》：蘂为蕊之异体"
+  },
+  {
+    "key": "秋思耗",
+    "slug": "qiu-si-hao",
+    "raw": [
+      "秋思耗"
+    ],
+    "count": 1
+  },
+  {
+    "key": "秋宵吟",
+    "slug": "qiu-xiao-yin",
+    "raw": [
+      "秋宵吟"
+    ],
+    "count": 1
+  },
+  {
+    "key": "秋夜月",
+    "slug": "qiu-ye-yue",
+    "raw": [
+      "秋夜月"
+    ],
+    "count": 1
+  },
+  {
+    "key": "曲玉管",
+    "slug": "qu-yu-guan",
+    "raw": [
+      "曲玉管"
+    ],
+    "count": 1
+  },
+  {
+    "key": "劝金船",
+    "slug": "quan-jin-chuan",
+    "raw": [
+      "勸金船"
+    ],
+    "count": 1
+  },
+  {
+    "key": "鹊桥仙令",
+    "slug": "que-qiao-xian-ling",
+    "raw": [
+      "鵲橋仙令"
+    ],
+    "count": 1
+  },
+  {
+    "key": "人",
+    "slug": "ren",
+    "raw": [
+      "人"
+    ],
+    "count": 1
+  },
+  {
+    "key": "如鱼水",
+    "slug": "ru-yu-shui",
+    "raw": [
+      "如魚水"
+    ],
+    "count": 1
+  },
+  {
+    "key": "塞孤",
+    "slug": "sai-gu",
+    "raw": [
+      "塞孤"
+    ],
+    "count": 1
+  },
+  {
+    "key": "三妺媚",
+    "slug": "san-mo-mei",
+    "raw": [
+      "三妺媚"
+    ],
+    "count": 1
+  },
+  {
+    "key": "三字令",
+    "slug": "san-zi-ling",
+    "raw": [
+      "三字令"
+    ],
+    "count": 1
+  },
+  {
+    "key": "散余霞",
+    "slug": "san-yu-xia",
+    "raw": [
+      "散餘霞"
+    ],
+    "count": 1
+  },
+  {
+    "key": "山亭柳",
+    "slug": "shan-ting-liu",
+    "raw": [
+      "山亭柳"
+    ],
+    "count": 1
+  },
+  {
+    "key": "山亭宴",
+    "slug": "shan-ting-yan",
+    "raw": [
+      "山亭宴"
+    ],
+    "count": 1
+  },
+  {
+    "key": "伤情怨",
+    "slug": "shang-qing-yuan",
+    "raw": [
+      "傷情怨"
+    ],
+    "count": 1
+  },
+  {
+    "key": "上林春令",
+    "slug": "shang-lin-chun-ling",
+    "raw": [
+      "上林春令"
+    ],
+    "count": 1
+  },
+  {
+    "key": "上西楼",
+    "slug": "shang-xi-lou",
+    "raw": [
+      "上西樓"
+    ],
+    "count": 1
+  },
+  {
+    "key": "少年游慢",
+    "slug": "shao-nian-you-man",
+    "raw": [
+      "少年游慢"
+    ],
+    "count": 1
+  },
+  {
+    "key": "圣无忧",
+    "slug": "sheng-wu-you",
+    "raw": [
+      "聖無憂"
+    ],
+    "count": 1
+  },
+  {
+    "key": "师师令",
+    "slug": "shi-shi-ling",
+    "raw": [
+      "師師令"
+    ],
+    "count": 1
+  },
+  {
+    "key": "十二郎",
+    "slug": "shi-er-lang",
+    "raw": [
+      "十二郎"
+    ],
+    "count": 1
+  },
+  {
+    "key": "十六字令",
+    "slug": "shi-liu-zi-ling",
+    "raw": [
+      "十六字令"
+    ],
+    "count": 1
+  },
+  {
+    "key": "十拍子",
+    "slug": "shi-pai-zi",
+    "raw": [
+      "十拍子"
+    ],
+    "count": 1
+  },
+  {
+    "key": "石湖仙",
+    "slug": "shi-hu-xian",
+    "raw": [
+      "石湖仙"
+    ],
+    "count": 1
+  },
+  {
+    "key": "拾翠羽",
+    "slug": "shi-cui-yu",
+    "raw": [
+      "拾翠羽"
+    ],
+    "count": 1
+  },
+  {
+    "key": "寿楼春",
+    "slug": "shou-lou-chun",
+    "raw": [
+      "壽樓春"
+    ],
+    "count": 1
+  },
+  {
+    "key": "书夜乐",
+    "slug": "shu-ye-le",
+    "raw": [
+      "書夜樂"
+    ],
+    "count": 1
+  },
+  {
+    "key": "双荷叶",
+    "slug": "shuang-he-ye",
+    "raw": [
+      "雙荷葉"
+    ],
+    "count": 1
+  },
+  {
+    "key": "双声子",
+    "slug": "shuang-sheng-zi",
+    "raw": [
+      "雙聲子"
+    ],
+    "count": 1
+  },
+  {
+    "key": "霜花腴",
+    "slug": "shuang-hua-yu",
+    "raw": [
+      "霜花腴"
+    ],
+    "count": 1
+  },
+  {
+    "key": "丝钓",
+    "slug": "si-diao",
+    "raw": [
+      "絲釣"
+    ],
+    "count": 1
+  },
+  {
+    "key": "思归乐",
+    "slug": "si-gui-le",
+    "raw": [
+      "思歸樂"
+    ],
+    "count": 1
+  },
+  {
+    "key": "思远人",
+    "slug": "si-yuan-ren",
+    "raw": [
+      "思逺人"
+    ],
+    "count": 1
+  },
+  {
+    "key": "四犯剪梅花",
+    "slug": "si-fan-jian-mei-hua",
+    "raw": [
+      "四犯剪梅花"
+    ],
+    "count": 1
+  },
+  {
+    "key": "四园竹",
+    "slug": "si-yuan-zhu",
+    "raw": [
+      "四園竹"
+    ],
+    "count": 1
+  },
+  {
+    "key": "送征衣",
+    "slug": "song-zheng-yi",
+    "raw": [
+      "送征衣"
+    ],
+    "count": 1
+  },
+  {
+    "key": "苏武慢",
+    "slug": "su-wu-man",
+    "raw": [
+      "蘇武慢"
+    ],
+    "count": 1
+  },
+  {
+    "key": "锁窗寒",
+    "slug": "suo-chuang-han",
+    "raw": [
+      "鏁窻寒"
+    ],
+    "count": 1,
+    "note": "底本又作《鏁窻寒》：鏁为锁之异体"
+  },
+  {
+    "key": "锁寒窗",
+    "slug": "suo-han-chuang",
+    "raw": [
+      "鎖寒窻"
+    ],
+    "count": 1
+  },
+  {
+    "key": "太平时",
+    "slug": "tai-ping-shi",
+    "raw": [
+      "太平時"
+    ],
+    "count": 1
+  },
+  {
+    "key": "探春令",
+    "slug": "tan-chun-ling",
+    "raw": [
+      "探春令"
+    ],
+    "count": 1
+  },
+  {
+    "key": "探芳新",
+    "slug": "tan-fang-xin1",
+    "raw": [
+      "探芳新"
+    ],
+    "count": 1
+  },
+  {
+    "key": "唐河传",
+    "slug": "tang-he-zhuan",
+    "raw": [
+      "唐河傳"
+    ],
+    "count": 1
+  },
+  {
+    "key": "透碧霄",
+    "slug": "tou-bi-xiao",
+    "raw": [
+      "透碧霄"
+    ],
+    "count": 1
+  },
+  {
+    "key": "万里春",
+    "slug": "wan-li-chun",
+    "raw": [
+      "萬里春"
+    ],
+    "count": 1
+  },
+  {
+    "key": "万年欢",
+    "slug": "wan-nian-huan",
+    "raw": [
+      "萬年歡"
+    ],
+    "count": 1
+  },
+  {
+    "key": "望江东",
+    "slug": "wang-jiang-dong",
+    "raw": [
+      "望江東"
+    ],
+    "count": 1
+  },
+  {
+    "key": "望梅",
+    "slug": "wang-mei",
+    "raw": [
+      "望梅"
+    ],
+    "count": 1
+  },
+  {
+    "key": "望仙楼",
+    "slug": "wang-xian-lou",
+    "raw": [
+      "望僊樓"
+    ],
+    "count": 1,
+    "note": "底本又作《望僊樓》：僊为仙之异体"
+  },
+  {
+    "key": "无愁可解",
+    "slug": "wu-chou-ke-jie",
+    "raw": [
+      "無愁可解"
+    ],
+    "count": 1
+  },
+  {
+    "key": "无闷",
+    "slug": "wu-men",
+    "raw": [
+      "無悶"
+    ],
+    "count": 1
+  },
+  {
+    "key": "西平乐慢",
+    "slug": "xi-ping-le-man",
+    "raw": [
+      "西平樂慢"
+    ],
+    "count": 1
+  },
+  {
+    "key": "西子妆慢",
+    "slug": "xi-zi-zhuang-man",
+    "raw": [
+      "西子粧慢"
+    ],
+    "count": 1,
+    "note": "底本又作《西子粧慢》：粧为妆之异体"
+  },
+  {
+    "key": "惜黄花",
+    "slug": "xi-huang-hua",
+    "raw": [
+      "惜黄花"
+    ],
+    "count": 1
+  },
+  {
+    "key": "惜奴娇",
+    "slug": "xi-nu-jiao",
+    "raw": [
+      "惜奴嬌"
+    ],
+    "count": 1
+  },
+  {
+    "key": "惜琼花",
+    "slug": "xi-qiong-hua",
+    "raw": [
+      "惜瓊花"
+    ],
+    "count": 1
+  },
+  {
+    "key": "惜余欢",
+    "slug": "xi-yu-huan",
+    "raw": [
+      "惜餘歡"
+    ],
+    "count": 1
+  },
+  {
+    "key": "喜迁莺慢",
+    "slug": "xi-qian-ying-man",
+    "raw": [
+      "喜遷鶯慢"
+    ],
+    "count": 1
+  },
+  {
+    "key": "喜团圆",
+    "slug": "xi-tuan-yuan",
+    "raw": [
+      "喜團圓"
+    ],
+    "count": 1
+  },
+  {
+    "key": "系裙腰",
+    "slug": "xi-qun-yao",
+    "raw": [
+      "繫裙腰"
+    ],
+    "count": 1
+  },
+  {
+    "key": "下水船",
+    "slug": "xia-shui-chuan",
+    "raw": [
+      "下水船"
+    ],
+    "count": 1
+  },
+  {
+    "key": "夏云峰",
+    "slug": "xia-yun-feng",
+    "raw": [
+      "夏雲峯"
+    ],
+    "count": 1,
+    "note": "底本又作《夏雲峯》：峯为峰之异体"
+  },
+  {
+    "key": "湘江静",
+    "slug": "xiang-jiang-jing",
+    "raw": [
+      "湘江靜"
+    ],
+    "count": 1
+  },
+  {
+    "key": "湘月",
+    "slug": "xiang-yue",
+    "raw": [
+      "湘月"
+    ],
+    "count": 1
+  },
+  {
+    "key": "逍遥乐",
+    "slug": "xiao-yao-le",
+    "raw": [
+      "逍遙樂"
+    ],
+    "count": 1
+  },
+  {
+    "key": "小桃红",
+    "slug": "xiao-tao-hong",
+    "raw": [
+      "小桃紅"
+    ],
+    "count": 1
+  },
+  {
+    "key": "小镇西",
+    "slug": "xiao-zhen-xi",
+    "raw": [
+      "小鎮西"
+    ],
+    "count": 1
+  },
+  {
+    "key": "小镇西犯",
+    "slug": "xiao-zhen-xi-fan",
+    "raw": [
+      "小鎮西犯"
+    ],
+    "count": 1
+  },
+  {
+    "key": "谢池春慢",
+    "slug": "xie-chi-chun-man",
+    "raw": [
+      "謝池春慢"
+    ],
+    "count": 1
+  },
+  {
+    "key": "杏花天影",
+    "slug": "xing-hua-tian-ying",
+    "raw": [
+      "杏花天影"
+    ],
+    "count": 1
+  },
+  {
+    "key": "绣停针",
+    "slug": "xiu-ting-zhen",
+    "raw": [
+      "繡停針"
+    ],
+    "count": 1
+  },
+  {
+    "key": "宣清",
+    "slug": "xuan-qing",
+    "raw": [
+      "宣清"
+    ],
+    "count": 1
+  },
+  {
+    "key": "雪花飞",
+    "slug": "xue-hua-fei",
+    "raw": [
+      "雪花飛"
+    ],
+    "count": 1
+  },
+  {
+    "key": "雪梅香",
+    "slug": "xue-mei-xiang",
+    "raw": [
+      "雪梅香"
+    ],
+    "count": 1
+  },
+  {
+    "key": "寻芳草",
+    "slug": "xun-fang-cao",
+    "raw": [
+      "㝷芳草"
+    ],
+    "count": 1
+  },
+  {
+    "key": "燕春台",
+    "slug": "yan-chun-tai",
+    "raw": [
+      "燕春臺"
+    ],
+    "count": 1
+  },
+  {
+    "key": "燕归来",
+    "slug": "yan-gui-lai",
+    "raw": [
+      "燕歸來"
+    ],
+    "count": 1
+  },
+  {
+    "key": "扬州慢",
+    "slug": "yang-zhou-man",
+    "raw": [
+      "扬州慢",
+      "揚州慢"
+    ],
+    "count": 1
+  },
+  {
+    "key": "阳春曲",
+    "slug": "yang-chun-qu",
+    "raw": [
+      "陽春曲"
+    ],
+    "count": 1
+  },
+  {
+    "key": "阳台路",
+    "slug": "yang-tai-lu",
+    "raw": [
+      "陽臺路"
+    ],
+    "count": 1
+  },
+  {
+    "key": "瑶池燕",
+    "slug": "yao-chi-yan",
+    "raw": [
+      "瑤池燕"
+    ],
+    "count": 1
+  },
+  {
+    "key": "瑶花",
+    "slug": "yao-hua",
+    "raw": [
+      "瑶花"
+    ],
+    "count": 1
+  },
+  {
+    "key": "一萼红",
+    "slug": "yi-e-hong",
+    "raw": [
+      "一萼红",
+      "一萼紅"
+    ],
+    "count": 1
+  },
+  {
+    "key": "一斛珠",
+    "slug": "yi-hu-zhu",
+    "raw": [
+      "一斛珠"
+    ],
+    "count": 1
+  },
+  {
+    "key": "一枝花",
+    "slug": "yi-zhi-hua",
+    "raw": [
+      "一枝花"
+    ],
+    "count": 1
+  },
+  {
+    "key": "忆汉月",
+    "slug": "yi-han-yue",
+    "raw": [
+      "憶漢月"
+    ],
+    "count": 1
+  },
+  {
+    "key": "忆闷令",
+    "slug": "yi-men-ling",
+    "raw": [
+      "憶悶令"
+    ],
+    "count": 1
+  },
+  {
+    "key": "忆瑶姬",
+    "slug": "yi-yao-ji",
+    "raw": [
+      "憶瑶姬"
+    ],
+    "count": 1
+  },
+  {
+    "key": "莺声绕红楼",
+    "slug": "ying-sheng-rao-hong-lou",
+    "raw": [
+      "莺声绕红楼",
+      "鶯聲繞紅樓"
+    ],
+    "count": 1
+  },
+  {
+    "key": "迎新春",
+    "slug": "ying-xin-chun",
+    "raw": [
+      "迎新春"
+    ],
+    "count": 1
+  },
+  {
+    "key": "雨霖铃",
+    "slug": "yu-lin-ling",
+    "raw": [
+      "雨霖鈴"
+    ],
+    "count": 1
+  },
+  {
+    "key": "玉簟凉",
+    "slug": "yu-dian-liang",
+    "raw": [
+      "玉簟凉"
+    ],
+    "count": 1
+  },
+  {
+    "key": "玉京谣",
+    "slug": "yu-jing-yao",
+    "raw": [
+      "玉京謠"
+    ],
+    "count": 1
+  },
+  {
+    "key": "玉联环",
+    "slug": "yu-lian-huan",
+    "raw": [
+      "玉聫環"
+    ],
+    "count": 1,
+    "note": "底本又作《玉聫環》：聫为联之异体"
+  },
+  {
+    "key": "玉梅令",
+    "slug": "yu-mei-ling",
+    "raw": [
+      "玉梅令"
+    ],
+    "count": 1
+  },
+  {
+    "key": "玉女摇仙佩",
+    "slug": "yu-nv-yao-xian-pei",
+    "raw": [
+      "玉女揺仙珮"
+    ],
+    "count": 1,
+    "note": "底本又作《玉女揺仙珮》：珮为佩之异体"
+  },
+  {
+    "key": "玉山枕",
+    "slug": "yu-shan-zhen",
+    "raw": [
+      "玉山枕"
+    ],
+    "count": 1
+  },
+  {
+    "key": "玉树后庭花",
+    "slug": "yu-shu-hou-ting-hua",
+    "raw": [
+      "玉樹後庭花"
+    ],
+    "count": 1
+  },
+  {
+    "key": "玉团儿",
+    "slug": "yu-tuan-er",
+    "raw": [
+      "玉團兒"
+    ],
+    "count": 1
+  },
+  {
+    "key": "御带花",
+    "slug": "yu-dai-hua",
+    "raw": [
+      "御帶花"
+    ],
+    "count": 1
+  },
+  {
+    "key": "月当厅",
+    "slug": "yue-dang-ting",
+    "raw": [
+      "月當㕔"
+    ],
+    "count": 1
+  },
+  {
+    "key": "越溪春",
+    "slug": "yue-xi-chun",
+    "raw": [
+      "越溪春"
+    ],
+    "count": 1
+  },
+  {
+    "key": "澡兰香",
+    "slug": "zao-lan-xiang",
+    "raw": [
+      "澡蘭香"
+    ],
+    "count": 1
+  },
+  {
+    "key": "皂罗特髻",
+    "slug": "zao-luo-te-ji",
+    "raw": [
+      "皂羅特髻"
+    ],
+    "count": 1
+  },
+  {
+    "key": "占春芳",
+    "slug": "zhan-chun-fang",
+    "raw": [
+      "占春芳"
+    ],
+    "count": 1
+  },
+  {
+    "key": "长寿乐",
+    "slug": "chang-shou-le",
+    "raw": [
+      "長壽樂"
+    ],
+    "count": 1
+  },
+  {
+    "key": "长亭怨慢",
+    "slug": "chang-ting-yuan-man",
+    "raw": [
+      "長亭怨慢"
+    ],
+    "count": 1
+  },
+  {
+    "key": "长相思慢",
+    "slug": "chang-xiang-si-man",
+    "raw": [
+      "長相思慢"
+    ],
+    "count": 1
+  },
+  {
+    "key": "征部乐",
+    "slug": "zheng-bu-le",
+    "raw": [
+      "征部樂"
+    ],
+    "count": 1
+  },
+  {
+    "key": "徵招",
+    "slug": "zhi-zhao",
+    "raw": [
+      "徵招"
+    ],
+    "count": 1
+  },
+  {
+    "key": "珠帘卷",
+    "slug": "zhu-lian-juan",
+    "raw": [
+      "珠簾捲"
+    ],
+    "count": 1
+  },
+  {
+    "key": "竹马儿",
+    "slug": "zhu-ma-er",
+    "raw": [
+      "竹馬兒"
+    ],
+    "count": 1
+  },
+  {
+    "key": "竹马子",
+    "slug": "zhu-ma-zi",
+    "raw": [
+      "竹馬子"
+    ],
+    "count": 1
+  },
+  {
+    "key": "竹香子",
+    "slug": "zhu-xiang-zi",
+    "raw": [
+      "竹香子"
+    ],
+    "count": 1
+  },
+  {
+    "key": "驻马听",
+    "slug": "zhu-ma-ting",
+    "raw": [
+      "駐馬聴"
+    ],
+    "count": 1,
+    "note": "底本又作《駐馬聴》：聴为听之异体"
+  },
+  {
+    "key": "祝英台",
+    "slug": "zhu-ying-tai",
+    "raw": [
+      "祝英臺"
+    ],
+    "count": 1
+  },
+  {
+    "key": "醉公子",
+    "slug": "zui-gong-zi",
+    "raw": [
+      "醉公子"
+    ],
+    "count": 1
+  },
+  {
+    "key": "醉红妆",
+    "slug": "zui-hong-zhuang",
+    "raw": [
+      "醉紅糚"
+    ],
+    "count": 1,
+    "note": "底本又作《醉紅糚》：糚为妆之异体"
+  },
+  {
+    "key": "醉翁操",
+    "slug": "zui-weng-cao",
+    "raw": [
+      "醉翁操"
+    ],
+    "count": 1
+  },
+  {
+    "key": "醉乡春",
+    "slug": "zui-xiang-chun",
+    "raw": [
+      "醉鄉春"
+    ],
+    "count": 1
+  },
+  {
+    "key": "醉吟商小品",
+    "slug": "zui-yin-shang-xiao-pin",
+    "raw": [
+      "醉吟商小品"
+    ],
+    "count": 1
+  }
+]
