@@ -10,9 +10,9 @@
 | [`design/10-data.md`](design/10-data.md) | 数据分层、实体关系、精度与出处规则、校对流程 |
 | [`design/20-map.md`](design/20-map.md) | 底图分层、视觉资产、时空联动、交互与注记、移动端 |
 | [`design/architecture.md`](design/architecture.md) | 技术栈、分包方案、包依赖链、三条分层铁律 |
-| [`design/backlog.md`](design/backlog.md) | 待排期任务卡、未排期项（专题二、检索、预渲染等）与明确不做项 |
+| [`design/backlog.md`](design/backlog.md) | 未排期项（内容 / 功能 / 工程待办）与明确不做项 |
 | [`design/build.md`](design/build.md) | 环境、命令、检查链（含测试流程）、构建产物、部署与发布检查单 |
-| [`design/tasks.md`](design/tasks.md) | 执行约束、依赖顺序与进行中的任务卡（临时，完成后删除） |
+| [`design/tasks.md`](design/tasks.md) | 执行约束、依赖顺序与任务卡队列（进行中 + 待排期，完成后删除） |
 
 ## 数据模型
 
