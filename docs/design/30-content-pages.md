@@ -76,4 +76,6 @@
 
 **合并规则实测**：同一作者下用「正文逐字相等」匹配 compiled 与 textbase，苏轼 **20/20 全部命中**（去重后不新增任何一首）。样本单一，T9 前须用辛弃疾 562 首复核；若命中率恶化，改用 `works.textbase_ref` 显式引用。
 
-**待 T9 定稿**：① 557 个词牌的繁→简与 slug 映射（spike 只硬编码 5 条）；② 作者名改读 `authors.json`（spike 临时写成表）；③ 「只系地不定年」的作品现归入「已编年」栏并标「年期不详」，需定稿；④ 索引页、`sitemap.xml`、地图→内容页的站内互链。
+**待 T9 定稿**：① 557 个词牌的繁→简与 slug 映射（spike 只硬编码 5 条）；② 作者名改读 `authors.json`（spike 临时写成表）；③ 「只系地不定年」的作品现归入「已编年」栏并标「年期不详」，需定稿；④ 索引页、`sitemap.xml`、地图→内容页的站内互链；⑤ **word牌匹配只做原字精确比较**——实测 `浣溪紗`（8 首，姜夔等）不会进 `浣溪沙` 页，其中 6 首因编译层补齐而可见、**2 首静默缺席**；T9 必须把变体写法归一（`normalize-map.json` 只管字形异体，不管此类通用字/异体字之别）。
+
+**作者 id 与 textbase 文件键是两套命名**：`jiangkui ⇄ baishi`、`xinqiji ⇄ jiaxuan`、`liqingzhao ⇄ liqingzhao`、`sushi ⇄ sushi`。内容页取编年数据必须按 `authors.id`，textbase 文件名只用于读文本；映射表在 `scripts/build-content.ts` 的 `TEXTBASE_TO_AUTHOR`，T9 铺满 22 家时须补全并加校验（两套命名必须一一对应）。
