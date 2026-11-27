@@ -48,6 +48,35 @@
   color: var(--color-ink-soft);
 }
 
+.sectionTitle {
+  margin: var(--spacing-6) 0 var(--spacing-2);
+  font-size: var(--text-heading);
+  font-weight: normal;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid var(--color-ink-faint);
+  padding-bottom: var(--spacing-2);
+}
+
+.list {
+  margin: 0;
+  padding-left: 1.2em;
+  /* Tailwind preflight 会清掉 list-style，这里显式加回 */
+  list-style: disc;
+  color: var(--color-ink-soft);
+  font-size: var(--text-note);
+  line-height: var(--leading-body);
+}
+
+.list > li + li {
+  margin-top: var(--spacing-1);
+}
+
+.inline {
+  color: var(--color-cinnabar);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
 .footer {
   margin-top: var(--spacing-6);
   font-size: var(--text-note);

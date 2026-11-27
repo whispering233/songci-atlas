@@ -1,6 +1,6 @@
 # 样式与视觉 token
 
-> 唯一 token 文件。色值在首版视觉定稿（T6）前为初值，可调；但**层级与语义不变**。
+> 唯一 token 文件。色值为首版定稿，改动须同时改 `shared/styles/tokens.css` 与本表；**层级与语义不变**。
 > 约定：视觉样式写进组件的 CSS Modules；Tailwind utility 只用于布局（flex/grid/gap/position）。
 
 ## 1. 色彩
