@@ -75,15 +75,15 @@ export default function App() {
     // 年粒度下只看该年（url-protocol.md §2「year + place」）
     const year = state.granularity === "year" ? state.year : undefined;
     return dataset.works
-      .filter((work) => stopIds.has(work.stop) && (year === undefined || work.year === year))
+      .filter((work) => work.stop !== undefined && stopIds.has(work.stop) && (year === undefined || work.year === year))
       .sort((a, b) => (a.year ?? 0) - (b.year ?? 0));
   }, [dataset, place, placeMode, state.granularity, state.year]);
   const authorName = (id: string) => dataset?.authors.find((item) => item.id === id)?.name ?? id;
   const stopsById = useMemo(() => new Map(dataset?.stops.map((stop) => [stop.id, stop])), [dataset]);
   const placesById = useMemo(() => new Map(dataset?.places.map((item) => [item.id, item])), [dataset]);
   // 作品卡的上下文：作者、宋名、今地、编年
-  const workContext = (work: { author: string; stop: string; year?: number }) => {
-    const stop = stopsById.get(work.stop);
+  const workContext = (work: { author: string; stop?: string; year?: number }) => {
+    const stop = work.stop ? stopsById.get(work.stop) : undefined;
     const stopPlace = stop ? placesById.get(stop.place) : undefined;
     return {
       author: authorName(work.author),

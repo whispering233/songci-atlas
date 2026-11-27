@@ -16,7 +16,7 @@ export function plotStops(dataset: Dataset, authorId: string, state: AtlasState)
   const places = byId(dataset.places);
   const worksByStop = new Map<string, Work[]>();
   for (const work of dataset.works) {
-    if (work.author !== authorId) continue;
+    if (work.author !== authorId || !work.stop) continue;
     const list = worksByStop.get(work.stop) ?? [];
     list.push(work);
     worksByStop.set(work.stop, list);

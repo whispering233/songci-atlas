@@ -6,7 +6,12 @@ import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { summarize, validateDataset } from "@/shared/lib/validate";
+import {
+  BASELINE_GAP_PREFIX,
+  summarize,
+  validateDataset,
+  type KnownGaps,
+} from "@/shared/lib/validate";
 import type { Dataset } from "@/shared/types/data";
 
 const FILES = {
@@ -19,6 +24,18 @@ const FILES = {
 // 脚本在 packages/web 下执行（pnpm -F web），路径基准必须是仓库根目录
 const repoRoot = fileURLToPath(new URL("../../..", import.meta.url));
 const dataDir = resolve(repoRoot, process.argv[2] ?? "data/compiled");
+/** 已知缺项基线：仓库根 data/known-gaps.json，缺文件即视为空基线 */
+const KNOWN_GAPS_FILE = join(repoRoot, "data/known-gaps.json");
+
+async function loadKnownGaps(): Promise<KnownGaps> {
+  if (!existsSync(KNOWN_GAPS_FILE)) return {};
+  const raw = await readFile(KNOWN_GAPS_FILE, "utf8");
+  try {
+    return JSON.parse(raw) as KnownGaps;
+  } catch (cause) {
+    throw new Error(`${KNOWN_GAPS_FILE} 不是合法 JSON：${(cause as Error).message}`, { cause });
+  }
+}
 
 async function load(): Promise<Partial<Dataset>> {
   const loaded: Partial<Dataset> = {};
@@ -49,8 +66,10 @@ async function main() {
 
   const loaded = await load();
   const ds: Dataset = { authors: [], places: [], stops: [], works: [], ...loaded };
-  const issues = validateDataset(ds);
+  const knownGaps = await loadKnownGaps();
+  const issues = validateDataset(ds, knownGaps);
   const { errors, warnings } = summarize(issues);
+  const inBaseline = issues.filter((i) => i.level === "warning" && i.message.startsWith(BASELINE_GAP_PREFIX)).length;
 
   for (const issue of issues) {
     const line = `${issue.level === "error" ? "✗" : "!"} ${issue.path}：${issue.message}`;
@@ -59,7 +78,7 @@ async function main() {
   }
 
   console.log(
-    `[validate-data] ${ds.authors.length} 作者 / ${ds.places.length} 地名 / ${ds.stops.length} 站点 / ${ds.works.length} 作品 → ${errors} 错误，${warnings} 警告`,
+    `[validate-data] ${ds.authors.length} 作者 / ${ds.places.length} 地名 / ${ds.stops.length} 站点 / ${ds.works.length} 作品 → ${errors} 错误，${warnings} 警告（基线内 ${inBaseline} / 基线外 ${warnings - inBaseline}）`,
   );
   return errors > 0 ? 1 : 0;
 }

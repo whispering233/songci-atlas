@@ -123,4 +123,74 @@ describe("validateDataset", () => {
     ds.authors[0]!.death = 1090;
     expect(hasError(ds, "晚于 death")).toBe(true);
   });
+
+  it("places.road 悬空且不在基线内 → 错误", () => {
+    const ds = clone();
+    ds.places[0]!.road = "两浙西路";
+    expect(hasError(ds, "不是已有的路级地名")).toBe(true);
+  });
+
+  it("places.road 悬空但命中基线 → 警告", () => {
+    const ds = clone();
+    ds.places[0]!.road = "两浙西路";
+    const issues = validateDataset(ds, { danglingRoads: ["两浙西路"] });
+    expect(issues.filter((i) => i.level === "error")).toHaveLength(0);
+    expect(issues.some((i) => i.level === "warning" && i.message.startsWith("基线内缺项"))).toBe(true);
+  });
+
+  it("同作者同地年段重叠 → 错误", () => {
+    const ds = clone();
+    ds.stops.push({ ...ds.stops[0]!, id: "sushi-huangzhou-1083", from: 1083, to: 1086 });
+    expect(hasError(ds, "重叠")).toBe(true);
+  });
+
+  it("同地去而复返但年段不重叠 → 通过", () => {
+    const ds = clone();
+    ds.stops.push({ ...ds.stops[0]!, id: "sushi-huangzhou-1089", from: 1089, to: 1091 });
+    expect(validateDataset(ds)).toEqual([]);
+  });
+
+  it("未系地但 precision=year → 错误；三态齐备则通过", () => {
+    const ds = clone();
+    delete ds.works[0]!.stop;
+    delete ds.works[0]!.year;
+    expect(hasError(ds, "precision 必须为 uncertain")).toBe(true);
+
+    const ok = clone();
+    delete ok.works[0]!.stop;
+    delete ok.works[0]!.year;
+    ok.works[0]!.precision = "uncertain";
+    expect(validateDataset(ok)).toEqual([]);
+  });
+
+  it("未系地却有 year → 错误", () => {
+    const ds = clone();
+    delete ds.works[0]!.stop;
+    ds.works[0]!.precision = "uncertain";
+    expect(hasError(ds, "未系地不存在精确年份")).toBe(true);
+  });
+
+  it("reviewed 非布尔 → 错误", () => {
+    const ds = clone();
+    (ds.works[0] as unknown as { reviewed: string }).reviewed = "yes";
+    expect(hasError(ds, "reviewed 若存在必须为布尔值")).toBe(true);
+  });
+
+  it("基线项已失效（路已补齐）→ 警告", () => {
+    const ds = clone();
+    ds.places.push({
+      id: "liangxilu",
+      song: "两浙西路",
+      modern: "浙江杭州",
+      lon: 120.15,
+      lat: 30.27,
+      admin: "路",
+      coord_source: ["GeoNames CN"],
+      source: ["《宋史》卷88 地理志四"],
+    });
+    ds.places[0]!.road = "两浙西路";
+    const issues = validateDataset(ds, { danglingRoads: ["两浙西路"] });
+    expect(issues.filter((i) => i.level === "error")).toHaveLength(0);
+    expect(issues.some((i) => i.level === "warning" && i.message.includes("基线项已失效"))).toBe(true);
+  });
 });

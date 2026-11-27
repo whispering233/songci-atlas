@@ -75,7 +75,8 @@ export interface Stop {
 export interface Work {
   id: string;
   author: string;
-  stop: string;
+  /** 缺失 = 未系地（schema §5 作品三态）；未系地时 year 须缺失、precision 须为 uncertain */
+  stop?: string;
   rhythmic: string;
   /** 宫调，如「中吕宫」；仅部分词集（如白石）标注，四库本写在词牌之后 */
   mode?: string;
@@ -85,6 +86,8 @@ export interface Work {
   year?: number;
   precision: WorkPrecision;
   source: string[];
+  /** 是否已与影印本逐字对校；默认 false，false 时内容页须显示“未经校勘” */
+  reviewed?: boolean;
   note?: string;
 }
 

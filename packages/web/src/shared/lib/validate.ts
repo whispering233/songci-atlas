@@ -7,6 +7,7 @@ import {
   YEAR_MAX,
   YEAR_MIN,
   type Dataset,
+  type Stop,
 } from "@/shared/types/data";
 
 export type IssueLevel = "error" | "warning";
@@ -21,6 +22,14 @@ export interface Issue {
 /** 出处不得填数据库名：产物必须是原典（reference/data/forbidden.md §2④） */
 const DATABASE_NAMES = ["CBDB", "CHGIS", "DGSD", "chinese-poetry", "Kanripo"];
 
+/** 已知缺项基线：当前只收悬空路名，写在仓库根 `data/known-gaps.json`，只减不增 */
+export interface KnownGaps {
+  danglingRoads?: string[];
+}
+
+/** 基线内缺项的 warning 前缀；脚本据此把警告分成「基线内 / 基线外」。勿单独改动此行 */
+export const BASELINE_GAP_PREFIX = "基线内缺项";
+
 const isNonEmptyString = (v: unknown): v is string => typeof v === "string" && v.trim() !== "";
 
 const isStringArray = (v: unknown): v is string[] =>
@@ -33,8 +42,9 @@ const inRange = (v: number, min: number, max: number) => v >= min && v <= max;
 /**
  * 校验整份数据集。纯函数，不读文件、不抛异常：所有问题以 Issue 返回。
  * 规则来源：docs/db/schema.md §5 约束。
+ * `knownGaps` 为已知缺项基线（可省略）：命中基线的缺项降为 warning，已失效的基线条目也报 warning。
  */
-export function validateDataset(ds: Dataset): Issue[] {
+export function validateDataset(ds: Dataset, knownGaps: KnownGaps = {}): Issue[] {
   const issues: Issue[] = [];
   const err = (path: string, message: string) => issues.push({ level: "error", path, message });
   const warn = (path: string, message: string) => issues.push({ level: "warning", path, message });
@@ -45,6 +55,11 @@ export function validateDataset(ds: Dataset): Issue[] {
   const workIds = new Set<string>();
   const authorsById = new Map(ds.authors.map((a) => [a.id, a]));
   const stopsById = new Map(ds.stops.map((s) => [s.id, s]));
+  /** `places.road` 存宋名，必须命中某条 admin = 路 的 song */
+  const roadNames = new Set(ds.places.filter((pl) => pl.admin === "路").map((pl) => pl.song));
+  const danglingRoads = knownGaps.danglingRoads ?? [];
+  /** 悬空路名 → 引用它的地名路径；同一路名只报一条 warning，括号里带引用处数 */
+  const danglingRoadRefs = new Map<string, string[]>();
 
   const checkUnique = (ids: Set<string>, id: unknown, path: string) => {
     if (!isNonEmptyString(id)) {
@@ -97,6 +112,20 @@ export function validateDataset(ds: Dataset): Issue[] {
     if (typeof pl.lon !== "number" || !inRange(pl.lon, 70, 140)) err(`${p}.lon`, "lon 应在 70–140");
     if (typeof pl.lat !== "number" || !inRange(pl.lat, 15, 55)) err(`${p}.lat`, "lat 应在 15–55");
     if (pl.admin && !ADMIN_LEVELS.includes(pl.admin)) err(`${p}.admin`, `admin 取值非法：${pl.admin}`);
+
+    if (pl.road !== undefined) {
+      if (!isNonEmptyString(pl.road)) {
+        err(`${p}.road`, "road 应为非空字符串（存宋名，不存 id）");
+      } else if (!roadNames.has(pl.road)) {
+        if (danglingRoads.includes(pl.road)) {
+          const refs = danglingRoadRefs.get(pl.road) ?? [];
+          refs.push(`${p}.road`);
+          danglingRoadRefs.set(pl.road, refs);
+        } else {
+          err(`${p}.road`, `road「${pl.road}」不是已有的路级地名（须等于某条 admin = 路 的 song）`);
+        }
+      }
+    }
   });
 
   // ---- stops ----
@@ -123,6 +152,30 @@ export function validateDataset(ds: Dataset): Issue[] {
     }
   });
 
+  // 同一作者同一地的多个站点按 from 排序后年段不得交叠（同地去而复返可另立一段，但不得重叠）
+  const stopsByAuthorPlace = new Map<string, { index: number; stop: Stop }[]>();
+  ds.stops.forEach((s, i) => {
+    const key = `${s.author}\u0000${s.place}`;
+    const list = stopsByAuthorPlace.get(key) ?? [];
+    list.push({ index: i, stop: s });
+    stopsByAuthorPlace.set(key, list);
+  });
+  for (const list of stopsByAuthorPlace.values()) {
+    if (list.length < 2) continue;
+    const sorted = [...list].sort((a, b) => a.stop.from - b.stop.from || a.stop.to - b.stop.to);
+    for (let k = 1; k < sorted.length; k += 1) {
+      const prev = sorted[k - 1]!;
+      const cur = sorted[k]!;
+      if (!isInt(prev.stop.from) || !isInt(prev.stop.to) || !isInt(cur.stop.from)) continue;
+      if (prev.stop.to >= cur.stop.from) {
+        err(
+          `stops[${cur.index}]`,
+          `年段与站点 ${prev.stop.id} 重叠（${prev.stop.from}–${prev.stop.to} 与 ${cur.stop.from}–${cur.stop.to}）；同地去而复返须分段不重叠`,
+        );
+      }
+    }
+  }
+
   // ---- works ----
   ds.works.forEach((w, i) => {
     const p = `works[${i}]`;
@@ -132,6 +185,10 @@ export function validateDataset(ds: Dataset): Issue[] {
     if (!authorIds.has(w.author)) err(`${p}.author`, `引用了不存在的作者：${w.author}`);
     if (!isNonEmptyString(w.rhythmic)) err(`${p}.rhythmic`, "rhythmic（词牌）必填");
     if (!isNonEmptyString(w.text)) err(`${p}.text`, "text 必填");
+
+    if (w.reviewed !== undefined && typeof w.reviewed !== "boolean") {
+      err(`${p}.reviewed`, "reviewed 若存在必须为布尔值");
+    }
 
     if (!WORK_PRECISIONS.includes(w.precision)) {
       err(`${p}.precision`, `precision 取值非法：${w.precision}`);
@@ -146,9 +203,15 @@ export function validateDataset(ds: Dataset): Issue[] {
       err(`${p}.year`, `year 应为 ${YEAR_MIN}–${YEAR_MAX} 的整数`);
     }
 
-    const stop = stopsById.get(w.stop);
+    // 作品三态（schema §5）：未系地 ⇒ 无 year、precision = uncertain
+    const stop = w.stop ? stopsById.get(w.stop) : undefined;
     if (!w.stop) {
-      err(`${p}.stop`, "stop 必填：每首作品必须属于一个站点");
+      if (w.precision !== "uncertain") {
+        err(`${p}.precision`, `stop 缺失（未系地）时 precision 必须为 uncertain，实为：${w.precision}`);
+      }
+      if (w.year !== undefined) {
+        err(`${p}.year`, "stop 缺失（未系地）时 year 必须留空：未系地不存在精确年份");
+      }
     } else if (!stop) {
       err(`${p}.stop`, `引用了不存在的站点：${w.stop}`);
     } else {
@@ -165,6 +228,21 @@ export function validateDataset(ds: Dataset): Issue[] {
       if (w.year < author.birth || w.year > author.death) {
         warn(`${p}.year`, `year(${w.year}) 不在作者生卒年 ${author.birth}–${author.death} 内`);
       }
+    }
+  });
+
+  // 基线棘轮：基线内缺项每条路名只报一条 warning（个数可核），路名已补齐则报“基线项已失效”
+  danglingRoads.forEach((road, i) => {
+    if (roadNames.has(road)) {
+      warn(
+        `known-gaps.danglingRoads[${i}]`,
+        "基线项已失效（该路名已不再悬空），请从 data/known-gaps.json 删除",
+      );
+      return;
+    }
+    const refs = danglingRoadRefs.get(road);
+    if (refs && refs.length > 0) {
+      warn(refs[0]!, `${BASELINE_GAP_PREFIX}：「${road}」暂无 admin = 路 的地名条目（${refs.length} 处地名引用）`);
     }
   });
 
