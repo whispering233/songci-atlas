@@ -91,12 +91,51 @@
     ]
   },
   {
+    "id": "sushi-dengzhou-1085",
+    "place": "dengzhou",
+    "from": 1085,
+    "to": 1085,
+    "kind": "任所",
+    "note": "元丰八年五月复朝奉郎知登州，十月到任，到任五日即召还朝；此段无系年可考之词，仅作行迹站点",
+    "author": "sushi",
+    "precision": "year",
+    "source": [
+      "《宋史》卷338 苏轼传"
+    ]
+  },
+  {
+    "id": "sushi-kaifeng-1086",
+    "place": "kaifengfu",
+    "from": 1086,
+    "to": 1088,
+    "kind": "任所",
+    "note": "元祐元年至三年还朝，任翰林学士知制诰；与开头还朝段（1069–1071）同一地名而年段不重叠，依 D3 另立一站",
+    "author": "sushi",
+    "precision": "year",
+    "source": [
+      "《宋史》卷338 苏轼传"
+    ]
+  },
+  {
+    "id": "sushi-hangzhou-1089",
+    "place": "hangzhou",
+    "from": 1089,
+    "to": 1091,
+    "kind": "任所",
+    "note": "元祐四年七月到杭州任，六年三月离杭；与通判杭州段（1071–1074）同一地名而年段不重叠，依 D3 另立一站；与颍州站同年交界——三月离杭、八月知颍州",
+    "author": "sushi",
+    "precision": "year",
+    "source": [
+      "《宋史》卷338 苏轼传"
+    ]
+  },
+  {
     "id": "sushi-yingzhou-1091",
     "place": "yingzhou",
     "from": 1091,
     "to": 1092,
     "kind": "任所",
-    "note": "知颍州",
+    "note": "知颍州；元祐六年三月离杭、八月到任，与杭州站同年交界",
     "author": "sushi",
     "precision": "year",
     "source": [
