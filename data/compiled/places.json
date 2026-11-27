@@ -65,6 +65,230 @@
     ]
   },
   {
+    "id": "jingjilu",
+    "song": "京畿路",
+    "modern": "河南开封（治开封府）",
+    "lon": 114.31,
+    "lat": 34.8,
+    "admin": "路",
+    "coord_source": [
+      "GeoNames CN 地名库：Kaifeng（PPL）；治所同本库 kaifengfu 条"
+    ],
+    "source": [
+      "《宋史》卷85 地理志一·京畿路（治开封府）"
+    ]
+  },
+  {
+    "id": "jingdongdonglu",
+    "song": "京东东路",
+    "modern": "山东青州（治青州）",
+    "lon": 118.48,
+    "lat": 36.7,
+    "admin": "路",
+    "coord_source": [
+      "GeoNames CN 地名库：Qingzhou（PPL，山东，id 1786731）"
+    ],
+    "source": [
+      "《宋史》卷85 地理志一·京东东路（治青州）"
+    ]
+  },
+  {
+    "id": "jingdongxilu",
+    "song": "京东西路",
+    "modern": "河南商丘（治应天府）",
+    "lon": 115.66,
+    "lat": 34.41,
+    "admin": "路",
+    "coord_source": [
+      "GeoNames CN 地名库：Shangqiu（PPLA2）；治所同本库 yingtianfu 条"
+    ],
+    "source": [
+      "《宋史》卷85 地理志一·京东西路（治应天府）"
+    ]
+  },
+  {
+    "id": "jingxibeilu",
+    "song": "京西北路",
+    "modern": "河南洛阳（治河南府）",
+    "lon": 112.44,
+    "lat": 34.67,
+    "admin": "路",
+    "coord_source": [
+      "GeoNames CN 地名库：Luoyang（PPLA2）；治所同本库 henanfu 条"
+    ],
+    "source": [
+      "《宋史》卷85 地理志一·京西北路（治河南府）"
+    ]
+  },
+  {
+    "id": "jingxinanlu",
+    "song": "京西南路",
+    "modern": "湖北襄阳（治襄阳府）",
+    "lon": 112.14,
+    "lat": 32.04,
+    "admin": "路",
+    "coord_source": [
+      "GeoNames CN 地名库：Xiangyang（PPLA2）；治所同本库 xiangyangfu 条"
+    ],
+    "source": [
+      "《宋史》卷85 地理志一·京西南路（治襄阳府）"
+    ]
+  },
+  {
+    "id": "hebeidonglu",
+    "song": "河北东路",
+    "modern": "河北大名（治大名府）",
+    "lon": 115.14,
+    "lat": 36.29,
+    "admin": "路",
+    "coord_source": [
+      "GeoNames CN 地名库：Daming（PPLA3）；治所同本库 damingfu 条"
+    ],
+    "source": [
+      "《宋史》卷86 地理志二·河北东路（治大名府）"
+    ]
+  },
+  {
+    "id": "hebeixilu",
+    "song": "河北西路",
+    "modern": "河北正定（治真定府）",
+    "lon": 114.57,
+    "lat": 38.15,
+    "admin": "路",
+    "coord_source": [
+      "GeoNames CN 地名库：Zhengding（PPLA3，河北，id 1784712）"
+    ],
+    "source": [
+      "《宋史》卷86 地理志二·河北西路（治真定府）"
+    ]
+  },
+  {
+    "id": "qinfenglu",
+    "song": "秦凤路",
+    "modern": "陕西凤翔（治凤翔府）",
+    "lon": 107.39,
+    "lat": 34.52,
+    "admin": "路",
+    "coord_source": [
+      "GeoNames CN 地名库：Fengxiang（PPLA3）；治所同本库 fengxiangfu 条"
+    ],
+    "source": [
+      "《宋史》卷87 地理志三·秦凤路（治凤翔府）"
+    ]
+  },
+  {
+    "id": "liangzhexilu",
+    "song": "两浙西路",
+    "modern": "浙江杭州（治临安府）",
+    "lon": 120.16,
+    "lat": 30.29,
+    "admin": "路",
+    "coord_source": [
+      "GeoNames CN 地名库：Hangzhou（PPLA）；治所同本库 hangzhou 条"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四·两浙西路（治临安府）"
+    ]
+  },
+  {
+    "id": "liangzhedonglu",
+    "song": "两浙东路",
+    "modern": "浙江绍兴（治绍兴府）",
+    "lon": 120.58,
+    "lat": 30,
+    "admin": "路",
+    "coord_source": [
+      "GeoNames CN 地名库：Shaoxing（PPLA3）；治所同本库 yuezhou_zhe 条"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四·两浙东路（治绍兴府）"
+    ]
+  },
+  {
+    "id": "jiangnanxilu",
+    "song": "江南西路",
+    "modern": "江西南昌（治隆兴府）",
+    "lon": 115.85,
+    "lat": 28.68,
+    "admin": "路",
+    "coord_source": [
+      "GeoNames CN 地名库：Nanchang（PPLA）；治所同本库 hongzhou 条"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四·江南西路（治隆兴府）"
+    ]
+  },
+  {
+    "id": "huainandonglu",
+    "song": "淮南东路",
+    "modern": "江苏扬州（治扬州）",
+    "lon": 119.44,
+    "lat": 32.4,
+    "admin": "路",
+    "coord_source": [
+      "GeoNames CN 地名库：Yangzhou（PPL）；治所同本库 yangzhou 条"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四·淮南东路（治扬州）"
+    ]
+  },
+  {
+    "id": "huainanxilu",
+    "song": "淮南西路",
+    "modern": "安徽合肥（治庐州）",
+    "lon": 117.28,
+    "lat": 31.86,
+    "admin": "路",
+    "coord_source": [
+      "GeoNames CN 地名库：Hefei（PPLA）；治所同本库 luzhou 条"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四·淮南西路（治庐州）"
+    ]
+  },
+  {
+    "id": "jinghubeilu",
+    "song": "荆湖北路",
+    "modern": "湖北荆州（治江陵府）",
+    "lon": 112.19,
+    "lat": 30.35,
+    "admin": "路",
+    "coord_source": [
+      "GeoNames CN 地名库：Jingzhou（PPLA2）；治所同本库 jianglingfu 条"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四·荆湖北路（治江陵府）"
+    ]
+  },
+  {
+    "id": "chengdufulu",
+    "song": "成都府路",
+    "modern": "四川成都（治成都府）",
+    "lon": 104.07,
+    "lat": 30.67,
+    "admin": "路",
+    "coord_source": [
+      "GeoNames CN 地名库：Chengdu（PPLA）；治所同本库 chengdufu 条"
+    ],
+    "source": [
+      "《宋史》卷89 地理志五·成都府路（治成都府）"
+    ]
+  },
+  {
+    "id": "guangnanxilu",
+    "song": "广南西路",
+    "modern": "广西桂林（治静江府）",
+    "lon": 110.3,
+    "lat": 25.28,
+    "admin": "路",
+    "coord_source": [
+      "GeoNames CN 地名库：Guilin（PPLA2）；治所同本库 guizhou 条"
+    ],
+    "source": [
+      "《宋史》卷90 地理志六·广南西路（治静江府）"
+    ]
+  },
+  {
     "id": "kaifengfu",
     "song": "开封府",
     "aliases": [
