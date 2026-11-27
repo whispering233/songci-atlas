@@ -35,6 +35,11 @@ export default function App() {
       if (patch.year !== undefined && prev.granularity === "all") next.granularity = "decade";
       // 站点序号以作者为前提（url-protocol.md §2），点站时把作者一并写进链接
       if (patch.stop !== undefined && !next.author) next.author = fallbackAuthor;
+      // 点地名注记 = 进地名反查模式，与作者模式互斥（url-protocol.md §2）
+      if (patch.place !== undefined) {
+        delete next.author;
+        delete next.stop;
+      }
       // 时间粒度或年份变化后，原选中站点可能已不可见，直接丢弃选中
       if (patch.year !== undefined || patch.granularity !== undefined || patch.author !== undefined) delete next.stop;
       return next;
@@ -53,6 +58,23 @@ export default function App() {
     [dataset, authorId, state],
   );
   const selected = state.stop ? allStops[state.stop - 1] : undefined;
+
+  // 地名反查：author 与 place 同时出现时 author 优先，place 不生效（url-protocol.md §2）
+  const place = useMemo(
+    () => (dataset && state.place ? dataset.places.find((item) => item.id === state.place) : undefined),
+    [dataset, state.place],
+  );
+  const placeMode = Boolean(place) && !state.author;
+  const placeWorks = useMemo(() => {
+    if (!dataset || !place || !placeMode) return [];
+    const stopIds = new Set(dataset.stops.filter((stop) => stop.place === place.id).map((stop) => stop.id));
+    // 年粒度下只看该年（url-protocol.md §2「year + place」）
+    const year = state.granularity === "year" ? state.year : undefined;
+    return dataset.works
+      .filter((work) => stopIds.has(work.stop) && (year === undefined || work.year === year))
+      .sort((a, b) => (a.year ?? 0) - (b.year ?? 0));
+  }, [dataset, place, placeMode, state.granularity, state.year]);
+  const authorName = (id: string) => dataset?.authors.find((item) => item.id === id)?.name ?? id;
 
   return (
     <div className={styles.shell}>
@@ -77,14 +99,39 @@ export default function App() {
               authorName={author?.name ?? ""}
               selectedId={selected?.id}
               onSelect={(ordinal) => update({ stop: ordinal }, authorId)}
+              onSelectPlace={(placeId) => update({ place: placeId })}
             />
           ) : (
             <p className={styles.notice}>载入中……</p>
           )}
         </div>
 
-        <aside className={styles.panel} aria-label="站点">
-          {selected ? (
+        <aside className={styles.panel} aria-label={placeMode ? "地名" : "站点"}>
+          {placeMode && place ? (
+            <>
+              <h2 className={styles.panelTitle}>
+                {place.song}
+                <span className={styles.panelYear}>{place.modern}</span>
+              </h2>
+              <p className={styles.panelNote}>
+                {placeWorks.length === 0
+                  ? "此地暂无系地作品。"
+                  : `${state.granularity === "year" ? `${state.year} 年` : "此地"}收录 ${placeWorks.length} 首`}
+              </p>
+              {placeWorks.length > 0 && (
+                <ul className={styles.workList}>
+                  {placeWorks.map((work) => (
+                    <li key={work.id}>
+                      <span className={styles.rhythmic}>{work.rhythmic}</span>
+                      <span className={styles.workYear}>
+                        {authorName(work.author)}{"\u3000"}{work.year ?? "约"}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </>
+          ) : selected ? (
             <>
               <h2 className={styles.panelTitle}>
                 {selected.song}
@@ -105,7 +152,7 @@ export default function App() {
               )}
             </>
           ) : (
-            <p className={styles.panelHint}>点地图上的站点，看此地系年的词。</p>
+            <p className={styles.panelHint}>点地图上的站点或地名，看此地的词。</p>
           )}
         </aside>
       </main>

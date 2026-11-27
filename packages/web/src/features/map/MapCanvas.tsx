@@ -33,6 +33,8 @@ interface Props {
   /** 选中的站点 id（序号是作者全量站序，不随粒度过滤变化） */
   selectedId?: string;
   onSelect: (ordinal: number) => void;
+  /** 点地名注记：反查该地全部作品（跨作者，20-map.md §5） */
+  onSelectPlace: (placeId: string) => void;
 }
 
 /** 注记避让的最小间距（CSS 像素） */
@@ -41,12 +43,14 @@ const LABEL_GAP = 46;
 /** 视野：整幅宋境（含海南）按容器比例装入，四边留 16px 供描边呼吸 */
 const fitView = (map: L.Map) => map.fitBounds(SONG_VIEW, { animate: false, padding: [16, 16] });
 
-export default function MapCanvas({ stops, state, authorName, selectedId, onSelect }: Props) {
+export default function MapCanvas({ stops, state, authorName, selectedId, onSelect, onSelectPlace }: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const overlayRef = useRef<L.LayerGroup | null>(null);
   const onSelectRef = useRef(onSelect);
   onSelectRef.current = onSelect;
+  const onSelectPlaceRef = useRef(onSelectPlace);
+  onSelectPlaceRef.current = onSelectPlace;
 
   // 底图只建一次：地形栅格 + 水系 + 疆域
   useEffect(() => {
@@ -176,14 +180,15 @@ export default function MapCanvas({ stops, state, authorName, selectedId, onSele
       if (placed.some((other) => other.distanceTo(point) < LABEL_GAP)) continue;
       placed.push(point);
       const years = stopYearLabel(stop, state);
-      L.marker([stop.lat, stop.lon], {
-        interactive: false,
+      const label = L.marker([stop.lat, stop.lon], {
+        title: `${stop.song}：反查此地全部作品`,
         icon: L.divIcon({
           className: styles.labelAnchor,
           html: `<span class="${styles.label}">${stop.song}</span><span class="${styles.labelYear}">${years}</span>`,
           iconSize: [0, 0],
         }),
       }).addTo(group);
+      label.on("click", () => onSelectPlaceRef.current(stop.place));
     }
 
     return () => {

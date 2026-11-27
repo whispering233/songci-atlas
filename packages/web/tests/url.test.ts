@@ -39,6 +39,18 @@ describe("URL 协议（docs/api/url-protocol.md）", () => {
     expect(parseState(serializeState(state))).toEqual(state);
   });
 
+  it("地名反查参数按协议顺序序列化，空值不写", () => {
+    expect(parseState("?place=huangzhou").place).toBe("huangzhou");
+    expect(parseState("?place=").place).toBeUndefined();
+    expect(serializeState({ year: DEFAULT_YEAR, granularity: "all", place: "huangzhou" })).toBe("?place=huangzhou");
+    // 顺序：year → granularity → author → place → stop
+    expect(serializeState({ year: 1085, granularity: "year", author: "sushi", place: "huangzhou", stop: 3 })).toBe(
+      "?year=1085&granularity=year&author=sushi&place=huangzhou&stop=3",
+    );
+    // author 与 place 并存时两个都保留，优先级由界面决定
+    expect(parseState("?author=sushi&place=huangzhou")).toEqual({ year: DEFAULT_YEAR, granularity: "all", author: "sushi", place: "huangzhou" });
+  });
+
   it("年粒度不含 uncertain 站点，十年粒度按区间相交判定", () => {
     const uncertain = stop({ precision: "uncertain" });
     expect(isStopVisible(uncertain, { year: 1082, granularity: "year" })).toBe(false);

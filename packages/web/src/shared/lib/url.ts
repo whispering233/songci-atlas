@@ -6,6 +6,7 @@ export interface AtlasState {
   year: number;
   granularity: Granularity;
   author?: string;
+  place?: string;
   stop?: number;
 }
 
@@ -29,20 +30,24 @@ export function parseState(search: string): AtlasState {
   const granularity = GRANULARITIES.includes(rawGrain as Granularity) ? (rawGrain as Granularity) : DEFAULT_GRANULARITY;
 
   const author = params.get("author")?.trim() || undefined;
+  const place = params.get("place")?.trim() || undefined;
   const rawStop = Number(params.get("stop"));
 
   const state: AtlasState = { year, granularity };
   if (author) state.author = author;
+  // author 与 place 同时出现时 author 优先（url-protocol.md §2），place 留给界面做提示
+  if (place) state.place = place;
   if (author && Number.isInteger(rawStop) && rawStop >= 1) state.stop = rawStop;
   return state;
 }
 
-/** 序列化：只写非默认值，保持链接短；顺序固定 year → granularity → author → stop */
+/** 序列化：只写非默认值，保持链接短；顺序固定 year → granularity → author → place → stop */
 export function serializeState(state: AtlasState): string {
   const parts: string[] = [];
   if (state.year !== DEFAULT_YEAR) parts.push(`year=${state.year}`);
   if (state.granularity !== DEFAULT_GRANULARITY) parts.push(`granularity=${state.granularity}`);
   if (state.author) parts.push(`author=${state.author}`);
+  if (state.place) parts.push(`place=${state.place}`);
   if (state.author && state.stop) parts.push(`stop=${state.stop}`);
   return parts.length === 0 ? "" : `?${parts.join("&")}`;
 }
