@@ -4,16 +4,20 @@ import {
   buildRhythmicPage,
   mergeAuthorWorks,
   type AuthorInput,
+  type AuthorPageData,
   type RhythmicSpec,
   type TextbaseWork,
 } from "@/shared/lib/content-pages";
 import type { Work } from "@/shared/types/data";
 
-// 本卡临时合并口径（docs/design/30-content-pages.md §2.1 / T9 再定稿）
+// 词牌登记的一条（data/compiled/rhythmics.json 的页面侧形状）
 const specs: RhythmicSpec[] = [
-  { slug: "huan-xi-sha", name: "浣溪沙", raw: "浣溪沙" },
-  { slug: "zhe-gu-tian", name: "鹧鸪天", raw: "鷓鴣天" },
+  { slug: "huan-xi-sha", name: "浣溪沙", raws: ["浣溪沙", "浣溪紗"], note: "底本作《浣溪紗》：紗、沙同音通假" },
+  { slug: "zhe-gu-tian", name: "鹧鸪天", raws: ["鹧鸪天", "鷓鴣天"] },
 ];
+
+/** 130 个词牌页共用算好的词人页数据（build-content.ts 同此口径） */
+const pagesOf = (...inputs: AuthorInput[]): AuthorPageData[] => inputs.map((item) => buildAuthorPage(item, specs));
 
 const text = (body: string): TextbaseWork => ({ rhythmic: "鷓鴣天", text: body, source: "《東坡詞》四庫本 KR4j0005 卷1" });
 
@@ -172,22 +176,36 @@ describe("buildRhythmicPage", () => {
   const sushi = input({ textbase: [text("丙")] });
 
   it("跨作者分组，按收录数降序，按简体词牌过滤", () => {
-    const page = buildRhythmicPage(specs[1], [sushi, jiaxuan]);
+    const page = buildRhythmicPage(specs[1], pagesOf(sushi, jiaxuan));
     expect(page.name).toBe("鹧鸪天");
-    expect(page.rhythmicRaw).toBe("鷓鴣天");
+    expect(page.rawSpellings).toEqual(["鷓鴣天"]);
+    expect(page.count).toBe(3);
     expect(page.groups.map((group) => group.authorName)).toEqual(["辛弃疾", "苏轼"]);
     expect(page.groups[0].entries).toHaveLength(2);
   });
 
   it("只收该词牌：别的词牌不进组", () => {
-    const page = buildRhythmicPage(specs[1], [input({ textbase: [{ rhythmic: "浣溪沙", text: "丁", source: "底本" }] })]);
-    expect(page.groups).toHaveLength(0);
+    const only = input({ textbase: [{ rhythmic: "浣溪沙", text: "丁", source: "底本" }] });
+    expect(buildRhythmicPage(specs[1], pagesOf(only)).groups).toHaveLength(0);
+  });
+
+  it("变体写法并进同一个词牌页：浣溪紗 与 浣溪沙 同组", () => {
+    const mixed = input({
+      textbase: [
+        { rhythmic: "浣溪沙", text: "其一", source: "底本" },
+        { rhythmic: "浣溪紗", text: "其二", source: "底本" },
+      ],
+    });
+    const page = buildRhythmicPage(specs[0], pagesOf(mixed));
+    expect(page.groups[0].entries.map((entry) => entry.text)).toEqual(["其一", "其二"]);
+    expect(page.groups[0].entries.map((entry) => entry.rhythmicRaw)).toEqual([undefined, "浣溪紗"]);
+    expect(page.rawSpellings).toEqual(["浣溪紗"]);
   });
 
   it("已编年在前、只系地待年居中、未编年随后", () => {
     const page = buildRhythmicPage(
       specs[0],
-      [
+      pagesOf(
         input({
           compiled: [
             work({ id: "w1", year: 1078, text: "已编" }),
@@ -195,7 +213,7 @@ describe("buildRhythmicPage", () => {
           ],
           textbase: [{ rhythmic: "浣溪沙", text: "未编", source: "底本" }],
         }),
-      ],
+      ),
     );
     expect(page.groups[0].entries.map((entry) => [entry.text, entry.year])).toEqual([
       ["已编", 1078],

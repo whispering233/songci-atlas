@@ -11,8 +11,19 @@ import {
   WORD_SLUG_READINGS,
 } from "../scripts/rhythmics-map";
 import { TEXTBASE_TO_AUTHOR } from "../scripts/textbase-authors";
-import { mergeAuthorWorks, type AuthorInput, type TextbaseWork } from "@/shared/lib/content-pages";
-import { RHYTHMIC_PAGE_MIN_COUNT, type RhythmicEntry } from "@/shared/lib/rhythmics";
+import {
+  buildAuthorPage,
+  mergeAuthorWorks,
+  type AuthorInput,
+  type RhythmicSpec,
+  type TextbaseWork,
+} from "@/shared/lib/content-pages";
+import {
+  buildRhythmicIndex,
+  pageWorthyEntries,
+  RHYTHMIC_PAGE_MIN_COUNT,
+  type RhythmicEntry,
+} from "@/shared/lib/rhythmics";
 import type { Work } from "@/shared/types/data";
 
 const dataRoot = fileURLToPath(new URL("../../../data", import.meta.url));
@@ -205,5 +216,45 @@ describe("rhythmics.json 繁简与异体（本卡要修的缺陷）", () => {
 
   it("建页门槛：≥5 首的词牌数与登记表自洽", () => {
     expect(entries.filter((entry) => entry.count >= RHYTHMIC_PAGE_MIN_COUNT)).toHaveLength(130);
+    expect(pageWorthyEntries(entries)).toHaveLength(130);
+  });
+});
+
+describe("buildRhythmicIndex", () => {
+  const specs: RhythmicSpec[] = [
+    { slug: "huan-xi-sha", name: "浣溪沙", raws: ["浣溪沙", "浣溪紗"] },
+    { slug: "sha-xing", name: "莎行", raws: ["莎行"] },
+  ];
+  const textbase = (rhythmic: string, body: string): TextbaseWork => ({ rhythmic, text: body, source: "底本" });
+  const pages = [
+    buildAuthorPage(
+      { profile: { id: "a", name: "甲" }, compiled: [], textbase: [textbase("浣溪沙", "一"), textbase("浣溪紗", "二")] },
+      specs,
+    ),
+    buildAuthorPage(
+      { profile: { id: "b", name: "乙" }, compiled: [], textbase: [textbase("浣溪沙", "三")] },
+      specs,
+    ),
+  ];
+  const rows = buildRhythmicIndex(
+    [
+      { key: "浣溪沙", slug: "huan-xi-sha", raw: ["浣溪沙", "浣溪紗"], count: 3 },
+      { key: "莎行", slug: "sha-xing", raw: ["莎行"], count: 1 },
+    ],
+    pages,
+  );
+
+  it("一行一个词牌：只带名、计数与收录作者数", () => {
+    expect(rows.map((row) => [row.name, row.count, row.authorCount])).toEqual([
+      ["浣溪沙", 3, 2],
+      ["莎行", 1, 0],
+    ]);
+  });
+
+  it("达到门槛的才可点进详情，其余只列名", () => {
+    expect(rows.map((row) => row.pageWorthy)).toEqual([false, false]);
+    expect(buildRhythmicIndex([{ key: "浣溪沙", slug: "huan-xi-sha", raw: ["浣溪沙"], count: 5 }], pages)[0].pageWorthy).toBe(
+      true,
+    );
   });
 });

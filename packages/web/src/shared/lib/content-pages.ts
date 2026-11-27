@@ -13,14 +13,16 @@ export interface TextbaseWork {
   source: string;
 }
 
-/** 词牌：slug 与繁→简的对应关系（本卡只硬编码 5 条，全量留 T9） */
+/** 词牌：取自 `data/compiled/rhythmics.json` 的一条（key/slug/raw/note 的页面侧名字） */
 export interface RhythmicSpec {
   /** URL 段，无声调拼音 */
   slug: string;
   /** 页面显示与排序用的简体规范名 */
   name: string;
-  /** 底本原字；与 `name` 不同时页面注明「底本作…」 */
-  raw: string;
+  /** 数据里出现过的全部原始写法（含 `name` 本身）；与 `name` 不同的注明「底本作…」 */
+  raws: string[];
+  /** 归并用字的依据，来自登记表的 `note` */
+  note?: string;
 }
 
 /**
@@ -32,6 +34,8 @@ export interface PagePaths {
   rootPrefix: string;
   /** 样式表路径（含哈希文件名），如 `../../assets/content-3f2a.css` */
   cssHref: string;
+  /** 词牌索引页的相对路径：词人页与词牌页都是两层目录，索引页自己是一层 */
+  rhythmicIndexHref: string;
 }
 
 /** 词人页头部所需的最少信息；18 家只有文本层，除 id 与 name 外都缺 */
@@ -100,8 +104,12 @@ export interface RhythmicGroup {
 export interface RhythmicPageData {
   slug: string;
   name: string;
-  /** spec.raw 与 name 不同时给出，用于「底本作《鷓鴣天》」 */
-  rhythmicRaw?: string;
+  /** 与 `name` 不同的底本写法，用于「底本又作《鷓鴣天》」；纯繁简差异也列在这里 */
+  rawSpellings: string[];
+  /** 归并用字的依据（异体/通假），来自登记表 */
+  note?: string;
+  /** 该词牌的作品总数（跨作者），与登记表的 count 同源 */
+  count: number;
   groups: RhythmicGroup[];
 }
 
@@ -125,9 +133,9 @@ export interface MergedWorks {
   unmatchedCount: number;
 }
 
-/** 按 `spec.raw` 或 `spec.name` 认词牌；两边都不认得就返回 undefined */
+/** 按 `spec.raws`（全部原始写法）或 `spec.name` 认词牌；都不认得就返回 undefined */
 function findSpec(rhythmic: string, specs: RhythmicSpec[]): RhythmicSpec | undefined {
-  return specs.find((spec) => spec.raw === rhythmic || spec.name === rhythmic);
+  return specs.find((spec) => spec.name === rhythmic || spec.raws.includes(rhythmic));
 }
 
 /** 作品三态（schema §5）：由 `year` / `stop` 推导，不另设字段 */
@@ -214,23 +222,33 @@ export function buildAuthorPage(input: AuthorInput, specs: RhythmicSpec[]): Auth
   };
 }
 
-/** 词牌页：跨作者列出该词牌下的全部作品，按作者分组、组内先已编年，再只系地待年，最后未编年 */
-export function buildRhythmicPage(spec: RhythmicSpec, inputs: AuthorInput[]): RhythmicPageData {
+/** 词人页里的全部作品（三栏合一），按栏顺序：已编年 → 只系地待年 → 未编年 */
+export const allEntries = (page: AuthorPageData): ContentEntry[] => [
+  ...page.dated,
+  ...page.placedUndated,
+  ...page.undated,
+];
+
+/**
+ * 词牌页：跨作者列出该词牌下的全部作品，按作者分组、组内先已编年，再只系地待年，最后未编年。
+ * 输入是算好的词人页——130 个词牌页共用同一批数据，不重复合并。
+ */
+export function buildRhythmicPage(spec: RhythmicSpec, pages: AuthorPageData[]): RhythmicPageData {
   const groups: RhythmicGroup[] = [];
-  for (const input of inputs) {
-    const page = buildAuthorPage(input, [spec]);
-    const entries = [...page.dated, ...page.placedUndated, ...page.undated].filter(
-      (entry) => entry.rhythmic === spec.name,
-    );
-    if (entries.length > 0) {
-      groups.push({ authorId: page.id, authorName: page.name, entries });
-    }
+  let count = 0;
+  for (const page of pages) {
+    const entries = allEntries(page).filter((entry) => entry.rhythmic === spec.name);
+    if (entries.length === 0) continue;
+    count += entries.length;
+    groups.push({ authorId: page.id, authorName: page.name, entries });
   }
   groups.sort((a, b) => b.entries.length - a.entries.length || a.authorName.localeCompare(b.authorName, "zh-Hans-CN"));
   return {
     slug: spec.slug,
     name: spec.name,
-    rhythmicRaw: spec.raw === spec.name ? undefined : spec.raw,
+    rawSpellings: spec.raws.filter((raw) => raw !== spec.name),
+    note: spec.note,
+    count,
     groups,
   };
 }
