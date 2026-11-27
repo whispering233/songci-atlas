@@ -61,13 +61,14 @@ export default function App() {
     [dataset, authorId, state],
   );
   const selected = state.stop ? allStops[state.stop - 1] : undefined;
-
   // 地名反查：author 与 place 同时出现时 author 优先，place 不生效（url-protocol.md §2）
   const place = useMemo(
     () => (dataset && state.place ? dataset.places.find((item) => item.id === state.place) : undefined),
     [dataset, state.place],
   );
   const placeMode = Boolean(place) && !state.author;
+  // 年粒度且没选站点/地名：右栏改为当年作品列表
+  const yearMode = state.granularity === "year" && !placeMode && !selected;
   const placeWorks = useMemo(() => {
     if (!dataset || !place || !placeMode) return [];
     const stopIds = new Set(dataset.stops.filter((stop) => stop.place === place.id).map((stop) => stop.id));
@@ -92,6 +93,14 @@ export default function App() {
     };
   };
   const toggleWork = (id: string) => setOpenWork((current) => (current === id ? null : id));
+  // 年粒度且没选站点/地名时，右栏列当年全部系地作品（url-protocol.md §5）
+  const yearWorks = useMemo(
+    () =>
+      dataset && state.granularity === "year"
+        ? dataset.works.filter((work) => work.year === state.year).sort((a, b) => a.author.localeCompare(b.author))
+        : [],
+    [dataset, state.granularity, state.year],
+  );
 
   return (
     <div className={styles.shell}>
@@ -123,7 +132,7 @@ export default function App() {
           )}
         </div>
 
-        <aside className={styles.panel} aria-label={placeMode ? "地名" : "站点"}>
+        <aside className={styles.panel} aria-label={placeMode ? "地名" : yearMode ? "年份" : "站点"}>
           {placeMode && place ? (
             <>
               <h2 className={styles.panelTitle}>
@@ -161,6 +170,28 @@ export default function App() {
               ) : (
                 <ul className={styles.workList}>
                   {selected.works.map((work) => (
+                    <WorkRow
+                      key={work.id}
+                      work={work}
+                      context={workContext(work)}
+                      open={openWork === work.id}
+                      onToggle={() => toggleWork(work.id)}
+                    />
+                  ))}
+                </ul>
+              )}
+            </>
+          ) : yearMode ? (
+            <>
+              <h2 className={styles.panelTitle}>
+                {state.year} 年
+                <span className={styles.panelYear}>{yearWorks.length} 首</span>
+              </h2>
+              {yearWorks.length === 0 ? (
+                <p className={styles.panelNote}>该年暂无系地作品。</p>
+              ) : (
+                <ul className={styles.workList}>
+                  {yearWorks.map((work) => (
                     <WorkRow
                       key={work.id}
                       work={work}

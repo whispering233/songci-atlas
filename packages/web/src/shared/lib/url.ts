@@ -35,11 +35,15 @@ function parseSpan(raw: string | null): { from: number; to: number } | undefined
 /** 解析查询串。任何非法值都降级到默认，不抛异常、不白屏（api/url-protocol.md §3） */
 export function parseState(search: string): AtlasState {
   const params = new URLSearchParams(search);
+  const hasYear = params.has("year");
   const rawYear = Number(params.get("year"));
-  const year = Number.isFinite(rawYear) && params.has("year") ? clampYear(rawYear) : DEFAULT_YEAR;
+  const year = hasYear && Number.isFinite(rawYear) ? clampYear(rawYear) : DEFAULT_YEAR;
 
   const rawGrain = params.get("granularity");
-  const granularity = GRANULARITIES.includes(rawGrain as Granularity) ? (rawGrain as Granularity) : DEFAULT_GRANULARITY;
+  let granularity: Granularity = DEFAULT_GRANULARITY;
+  if (GRANULARITIES.includes(rawGrain as Granularity)) granularity = rawGrain as Granularity;
+  // URL 明确给了 year 就按年看；没给 year 才用默认的「全宋」（url-protocol.md §3）
+  else if (hasYear) granularity = "year";
 
   const author = params.get("author")?.trim() || undefined;
   const place = params.get("place")?.trim() || undefined;
@@ -58,8 +62,11 @@ export function parseState(search: string): AtlasState {
 /** 序列化：只写非默认值，保持链接短；顺序固定 year → granularity → author → place → stop → span */
 export function serializeState(state: AtlasState): string {
   const parts: string[] = [];
-  if (state.year !== DEFAULT_YEAR) parts.push(`year=${state.year}`);
-  if (state.granularity !== DEFAULT_GRANULARITY) parts.push(`granularity=${state.granularity}`);
+  const writesYear = state.year !== DEFAULT_YEAR;
+  if (writesYear) parts.push(`year=${state.year}`);
+  // 带 year 时 parse 会推成 year 粒度：这种可以省；但 all 必须显式写，否则回环会变样
+  const implied = writesYear && state.granularity === "year";
+  if (!implied && !(state.granularity === DEFAULT_GRANULARITY && !writesYear)) parts.push(`granularity=${state.granularity}`);
   if (state.author) parts.push(`author=${state.author}`);
   if (state.place) parts.push(`place=${state.place}`);
   if (state.author && state.stop) parts.push(`stop=${state.stop}`);

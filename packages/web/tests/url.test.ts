@@ -25,7 +25,7 @@ describe("URL 协议（docs/api/url-protocol.md）", () => {
     expect(parseState("?year=abc").year).toBe(DEFAULT_YEAR);
   });
 
-  it("非法粒度回落 year，无 author 时忽略 stop", () => {
+  it("非法粒度回落默认，无 author 时忽略 stop", () => {
     expect(parseState("?granularity=century").granularity).toBe("all");
     expect(parseState("?stop=3").stop).toBeUndefined();
     expect(parseState("?author=sushi&stop=3").stop).toBe(3);
@@ -45,10 +45,18 @@ describe("URL 协议（docs/api/url-protocol.md）", () => {
     expect(serializeState({ year: DEFAULT_YEAR, granularity: "all", place: "huangzhou" })).toBe("?place=huangzhou");
     // 顺序：year → granularity → author → place → stop
     expect(serializeState({ year: 1085, granularity: "year", author: "sushi", place: "huangzhou", stop: 3 })).toBe(
-      "?year=1085&granularity=year&author=sushi&place=huangzhou&stop=3",
+      "?year=1085&author=sushi&place=huangzhou&stop=3",
     );
     // author 与 place 并存时两个都保留，优先级由界面决定
     expect(parseState("?author=sushi&place=huangzhou")).toEqual({ year: DEFAULT_YEAR, granularity: "all", author: "sushi", place: "huangzhou" });
+  });
+
+  it("URL 给了 year 就按年看，显式 granularity 优先", () => {
+    expect(parseState("?year=1100").granularity).toBe("year");
+    expect(parseState("?year=1100&granularity=all").granularity).toBe("all");
+    expect(parseState("?year=1100&granularity=decade").granularity).toBe("decade");
+    expect(parseState("?year=1100&granularity=century").granularity).toBe("year");
+    expect(parseState("?granularity=decade").granularity).toBe("decade");
   });
 
   it("span 只收窄时间轴：越界夹取、格式错或倒序则忽略", () => {
@@ -60,7 +68,11 @@ describe("URL 协议（docs/api/url-protocol.md）", () => {
     // 顺序：… → stop → span
     expect(
       serializeState({ year: 1085, granularity: "year", author: "sushi", place: "huangzhou", stop: 3, span: { from: 1080, to: 1085 } }),
-    ).toBe("?year=1085&granularity=year&author=sushi&place=huangzhou&stop=3&span=1080-1085");
+    ).toBe("?year=1085&author=sushi&place=huangzhou&stop=3&span=1080-1085");
+    // 带 year 时 all 必须显式写进 URL，否则 parse 会推成 year 粒度
+    expect(serializeState({ year: 1085, granularity: "all", span: { from: 1080, to: 1085 } })).toBe(
+      "?year=1085&granularity=all&span=1080-1085",
+    );
     expect(parseState(serializeState({ year: 1085, granularity: "all", span: { from: 1080, to: 1085 } }))).toEqual({
       year: 1085,
       granularity: "all",
