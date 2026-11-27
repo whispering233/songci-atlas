@@ -196,18 +196,25 @@ for (const spec of specs) {
 const indexCount = pageWorthyEntries(entries).length;
 
 /**
- * sitemap.xml：站点挂在 GitHub Pages 的 `/<repo>/` 子路径下，没有独立域名，故 loc 一律用相对路径。
- * 取舍：sitemaps.org 协议要求绝对 URL，相对路径不会被搜索引擎收录；这里只作站内可达性清单，
- * 将来接上域名后在同一个清单里拼前缀即可。
+ * 生产站点基址。GitHub Pages 项目站点固定为 `https://<user>.github.io/<repo>/`；
+ * 换平台或接自定义域名时只改这一处。
+ *
+ * sitemaps.org 协议要求 `loc` 是绝对 URL，相对路径虽能表达站内路径，但不会被搜索引擎收录——
+ * 因此这里拼前缀；页面内部的链接与资源仍全部相对，保证子路径部署不 404。
  */
+const SITE_ORIGIN = "https://whispering233.github.io/songci-atlas/";
+const absoluteLoc = (loc: string) => new URL(loc === "./" ? "." : loc.replace(/^\.\//, ""), SITE_ORIGIN).href;
 const sitemapXml = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...sitemap.map((loc) => `  <url><loc>${loc}</loc></url>`),
+  ...sitemap.map((loc) => `  <url><loc>${absoluteLoc(loc)}</loc></url>`),
   "</urlset>",
   "",
 ].join("\n");
 if (/(?:href|src)="\//.test(sitemapXml)) throw new Error("sitemap 含根绝对路径：子路径部署会 404");
+if (!sitemapXml.split("<loc>").slice(1).every((s) => s.startsWith("https://"))) {
+  throw new Error("sitemap 的 loc 必须是绝对 URL（sitemaps.org 协议）");
+}
 await writeFile(join(outRoot, "sitemap.xml"), sitemapXml, "utf8");
 
 for (const page of pages) {
