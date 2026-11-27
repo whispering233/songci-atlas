@@ -29,8 +29,13 @@ const dataRoot = join(repoRoot, "data");
 const outRoot = join(webRoot, "dist");
 const ssrRoot = join(webRoot, "dist-ssr");
 
-/** 本卡只做 3 家词人页；T9 铺满 22 家 */
-const AUTHOR_PAGE_IDS = ["sushi", "baishi", "liqingzhao"];
+/** 本卡只做 3 家词人页；T9 铺满 22 家（此处用 authors.id） */
+const AUTHOR_PAGE_IDS = ["sushi", "jiangkui", "liqingzhao"];
+/**
+ * textbase 文件名 → authors.id。两套命名不同源：`baishi` 是《白石道人歌曲》的书名键，
+ * 人物 id 是 `jiangkui`；《稼軒詞》同理（`jiaxuan` → `xinqiji`）。其余家目前两套同名。
+ */
+const TEXTBASE_TO_AUTHOR: Record<string, string> = { baishi: "jiangkui", jiaxuan: "xinqiji" };
 /** 内容页都在两层目录下（`author/<id>/`、`rhythmic/<slug>/`），回链前缀固定两级 */
 const ROOT_PREFIX = "../../";
 /** 内容页样式表的 manifest 键：与 vite.config.ts 的 input 源文件一一对应 */
@@ -56,13 +61,14 @@ async function loadInputs(): Promise<AuthorInput[]> {
   return Promise.all(
     files.map(async (name) => {
       const id = name.replace(/\.json$/, "");
-      const row = authors.find((author) => author.id === id);
+      const authorId = TEXTBASE_TO_AUTHOR[id] ?? id;
+      const row = authors.find((author) => author.id === authorId);
       const displayName = row?.name ?? AUTHOR_NAMES[id];
       if (displayName === undefined) {
         throw new Error(`data/textbase/${name} 缺作者名：先补 src/content/author-names.ts`);
       }
       const profile: AuthorProfile = {
-        id,
+        id: authorId,
         name: displayName,
         birth: row?.birth,
         death: row?.death,
@@ -71,7 +77,7 @@ async function loadInputs(): Promise<AuthorInput[]> {
       };
       return {
         profile,
-        compiled: works.filter((work) => work.author === id),
+        compiled: works.filter((work) => work.author === authorId),
         textbase: await readJson<TextbaseWork[]>(join(dataRoot, "textbase", name)),
       };
     }),
