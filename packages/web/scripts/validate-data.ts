@@ -55,12 +55,12 @@ async function load(): Promise<Partial<Dataset>> {
 async function main() {
   const present = Object.keys(FILES).filter((key) => existsSync(join(dataDir, FILES[key as keyof Dataset])));
   if (present.length === 0) {
-    console.log(`[validate-data] ${dataDir} 下暂无数据文件（T3/T4 产出后启用），跳过。`);
+    console.log(`[validate-data] ${dataDir} 下暂无数据文件，跳过。`);
     return 0;
   }
   if (present.length !== 4) {
     const missing = Object.keys(FILES).filter((k) => !present.includes(k));
-    // 数据是逐批建的（T3 先出地名、T4 再出作品），缺文件按空集合处理，但要说清楚缺了什么
+    // 数据是逐批建的（先出地名或先出作品都可能），缺文件按空集合处理，但要说清楚缺了什么
     console.warn(`[validate-data] 数据文件不完整，缺：${missing.join("、")}（按空集合处理）`);
   }
 

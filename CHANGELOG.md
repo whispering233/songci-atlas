@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [v0.0.2] - 2026-11-28
+
 ### Added
 
 - 数据校验收紧：`places.road` 须等于某条 `admin = 路` 的路名、同作者同地站点年段不得重叠、`works.reviewed` 须为布尔、`works.stop` 改为可选（未系地作品须无 `year` 且 `precision = uncertain`）；已知缺项记入 `data/known-gaps.json`，基线内缺项报警告，基线项失效亦报警告。

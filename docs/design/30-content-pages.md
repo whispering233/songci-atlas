@@ -75,7 +75,7 @@
 | 地图页未受影响 | 改动前后 `main` / `about` / `jsx-runtime` 的 JS 哈希与字节数完全一致 |
 | 体积 | 单页 8.5–155.5 KB（gzip 3.3–46.3 KB）；内容样式表 9.6 KB（gzip 2.6 KB），8 页共用 |
 
-**合并规则实测**：同一作者下用「正文逐字相等」匹配 compiled 与 textbase，苏轼 **20/20 全部命中**（去重后不新增任何一首）。样本单一，T9 前须用辛弃疾 562 首复核；若命中率恶化，改用 `works.textbase_ref` 显式引用。
+**合并规则实测（四家 110 首）**：同一作者下用「正文逐字相等」匹配 compiled 与 textbase——苏轼 25、姜夔 30、李清照 17、辛弃疾 38，**合计 110 首全部命中、0 未匹配**。规则可用，暂不需要 `works.textbase_ref`。
 
 **T9 已收口**：① 词牌登记表 517 条 / 604 种原字，字级转换表 + 一致性测试（每个 `rhythmic` 原字必须落到某条 `raw`，零漏网）；② 作者名与生卒改读 `authors.json`，`TEXTBASE_TO_AUTHOR` 22 条并加校验；③ 三栏定稿：**已编年 / 只系地待年 / 未编年**；④ 索引页（只列名与计数）、`sitemap.xml`（155 条，**绝对 URL**）；⑤ 变体归一后 `浣溪沙` 页由 225 首 / 18 家 → **227 首 / 19 家**（新增陆游 2 首，页首注「底本又作《浣溪紗》」）。
 
@@ -90,4 +90,4 @@
 | 最大页 | 稼轩 303.3 KB（gzip 89.1 KB） |
 | sitemap | 155 条 loc，全部绝对 URL |
 
-**作者 id 与 textbase 文件键是两套命名**：`jiangkui ⇄ baishi`、`xinqiji ⇄ jiaxuan`、`liqingzhao ⇄ liqingzhao`、`sushi ⇄ sushi`。内容页取编年数据必须按 `authors.id`，textbase 文件名只用于读文本；映射表在 `scripts/build-content.ts` 的 `TEXTBASE_TO_AUTHOR`，T9 铺满 22 家时须补全并加校验（两套命名必须一一对应）。
+**作者 id 与 textbase 文件键是两套命名**：`jiangkui ⇄ baishi`、`xinqiji ⇄ jiaxuan`、`liqingzhao ⇄ liqingzhao`、`sushi ⇄ sushi`。内容页取编年数据必须按 `authors.id`，textbase 文件名只用于读文本；映射表在 `scripts/build-content.ts` 的 `TEXTBASE_TO_AUTHOR`，22 条已补全，由 `tests/textbase-authors.test.ts` 守着（两套命名必须一一对应）。
