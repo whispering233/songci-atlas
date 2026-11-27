@@ -3,8 +3,7 @@
 > 本文件只放**进行中 / 待排期**的任务卡；卡完成后删除，实现记录只进 `CHANGELOG.md`。
 > 不属于任务卡的事项（内容 / 功能 / 工程待办）登记在 [`backlog.md`](backlog.md)。
 
-**当前任务卡：2 张（v0.0.2 · 内容密度与内容页）。** v0.0.1 已发布（2026-11-27）。
-决策依据：`00-master-design.md` D14–D19、`10-data.md` §3（取篇 / 未校勘）、`30-content-pages.md`。
+**当前无任务卡。** v0.0.1 已发布（2026-11-27）；v0.0.2 待发布。
 
 ## 1. 执行约束（每张卡都适用）
 
@@ -22,31 +21,10 @@ GeoNames 对这 9 条无独立点位；Wikimedia 与 Overpass 在本项目网络
 
 ## 3. 任务卡
 
-### 批 1
+**当前无任务卡。**
 
-#### T8 · 地图改为跨作者分布 + 一地聚合
-
-- 范围：① `?author=` 缺席时画全部作者（`App.tsx` 现在 `state.author ?? authors[0].id` 会把无参 URL 静默变成作者模式，必须改）；② 站点按地名聚合为「此地 N 人 · M 首」，标记按 `stops.kind` 区分；③ `MapCanvas` 现在只要 `points.length > 1` 就画一条朱砂折线，跨作者视图必须**不画折线**；④ 面板按作者分组，空态按路分组；⑤ `Timeline` 的 `stopCount` / `workCount` 语义从“该作者”改为当前视图全局；⑥ 点聚合标记写 `?place=`，`?stop` 只在 `?author=` 模式下产生。
-- 验收：`?year=1100` 可见 ≥2 位作者的站点；同地聚合数正确；无参数 / `author` / `place` / `author+stop` 四例行为与 `url-protocol.md` 一致。**负面验收**：无参视图下不存在跨作者折线；无 `author` 时 `stop` 被忽略；切换作者后不存在残留旧轨迹。
-
-### 批 2
-
-#### T9 · 内容页铺全量
-
-- 范围：22 个词人页 + 135 个词牌页 + 词牌索引页（只列名与计数）+ `sitemap.xml`。词人页**不写生平长文**，只有 `bio_short` + 生卒 + 站点表 + 作品两栏（见 `30-content-pages.md` §2）。
-- spike 遗留收口（详见 [`30-content-pages.md`](30-content-pages.md) §8）：① 557 个词牌的繁→简与 slug 映射，并**归一变体写法**——实测 8 首作 `浣溪紗`，其中 2 首在 `浣溪沙` 页静默缺席；② 补全 `TEXTBASE_TO_AUTHOR` 映射并加校验（作者 id 与 textbase 文件名必须一一对应）；③ 「只系地不定年」的显示口径（现落在「已编年」栏标「年期不详」）。
-- 验收：见 [`30-content-pages.md`](30-content-pages.md) §7 五条。
-
-### 依赖图
-
-```text
-T8（地图跨作者 + 一地聚合）
-T9（内容页铺全量）
-```
-
-两张卡互不依赖，可并行。
-
-已完成并删卡：T1（校验与基线）、T2（16 条路）、T3（内容页 spike）、T4（6 条州）、T5（姜夔 13 站 / 30 首）、T6（李清照 7 站 / 17 首）、T7（辛弃疾 14 站 / 38 首）、T10（苏轼补元祐段）。结论见 `CHANGELOG.md`、[`30-content-pages.md`](30-content-pages.md) §8、[`../reference/data/gazetteer.md`](../reference/data/gazetteer.md) §5.2。
+已完成并删卡（v0.0.2）：T1 校验与基线、T2 补 16 条路、T3 内容页 spike、T4 补 6 条州、T5 姜夔 13 站/30 首、T6 李清照 7 站/17 首、T7 辛弃疾 14 站/38 首、T8 跨作者分布与一地聚合、T9 内容页铺全量（22 词人页 + 130 词牌页 + 索引 + sitemap）、T10 苏轼补元祐段。
+结论见 `CHANGELOG.md`、[`30-content-pages.md`](30-content-pages.md) §8、[`../reference/data/gazetteer.md`](../reference/data/gazetteer.md) §5.2。
 
 ## 4. 取卡方式
 
