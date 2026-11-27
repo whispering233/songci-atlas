@@ -1153,6 +1153,84 @@
     ]
   },
   {
+    "id": "qizhou",
+    "song": "齐州",
+    "aliases": [
+      "济南府"
+    ],
+    "modern": "山东济南",
+    "lon": 117,
+    "lat": 36.67,
+    "admin": "州",
+    "road": "京东东路",
+    "coord_source": [
+      "GeoNames CN 地名库：Jinan（PPLA，山东，id 1805753）"
+    ],
+    "source": [
+      "《宋史》卷85 地理志一 京东东路·齐州"
+    ]
+  },
+  {
+    "id": "qingzhou",
+    "song": "青州",
+    "modern": "山东青州",
+    "lon": 118.48,
+    "lat": 36.7,
+    "admin": "州",
+    "road": "京东东路",
+    "coord_source": [
+      "GeoNames CN 地名库：Qingzhou（PPL，山东，id 1786731）；与 jingdongdonglu 同点"
+    ],
+    "source": [
+      "《宋史》卷85 地理志一 京东东路·青州"
+    ]
+  },
+  {
+    "id": "laizhou",
+    "song": "莱州",
+    "modern": "山东莱州",
+    "lon": 119.94,
+    "lat": 37.18,
+    "admin": "州",
+    "road": "京东东路",
+    "coord_source": [
+      "GeoNames CN 地名库：Laizhou（PPLA3，山东，id 1804578）"
+    ],
+    "source": [
+      "《宋史》卷85 地理志一 京东东路·莱州"
+    ]
+  },
+  {
+    "id": "raozhou",
+    "song": "饶州",
+    "modern": "江西鄱阳",
+    "lon": 116.67,
+    "lat": 28.99,
+    "admin": "州",
+    "road": "江南东路",
+    "coord_source": [
+      "GeoNames CN 地名库：Poyang（PPLA3，江西，id 1798548）"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四 江南东路·饶州"
+    ]
+  },
+  {
+    "id": "xinzhou",
+    "song": "信州",
+    "modern": "江西上饶",
+    "lon": 117.94,
+    "lat": 28.45,
+    "admin": "州",
+    "road": "江南东路",
+    "coord_source": [
+      "GeoNames CN 地名库：Shangrao（PPLA2，江西，id 1787858）"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四 江南东路·信州"
+    ]
+  },
+  {
     "id": "jiangningxian",
     "song": "江宁县",
     "modern": "江苏南京江宁",
