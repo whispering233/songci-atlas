@@ -104,6 +104,24 @@
     ]
   },
   {
+    "id": "ruzhou",
+    "song": "汝州",
+    "aliases": [
+      "临汝郡"
+    ],
+    "modern": "河南汝州",
+    "lon": 112.83,
+    "lat": 34.16,
+    "admin": "州",
+    "road": "京西北路",
+    "coord_source": [
+      "GeoNames CN 地名库：Ruzhou（PPLA3）"
+    ],
+    "source": [
+      "《宋史》卷85 地理志一 京西北路·汝州"
+    ]
+  },
+  {
     "id": "yingtianfu",
     "song": "应天府",
     "aliases": [
@@ -140,6 +158,25 @@
     ],
     "source": [
       "《宋史》卷86 地理志二 河北东路·大名府"
+    ]
+  },
+  {
+    "id": "dingzhou",
+    "song": "定州",
+    "aliases": [
+      "中山府",
+      "博陵郡"
+    ],
+    "modern": "河北定州",
+    "lon": 114.99,
+    "lat": 38.51,
+    "admin": "州",
+    "road": "河北西路",
+    "coord_source": [
+      "GeoNames CN 地名库：Dingzhou（PPLA3）"
+    ],
+    "source": [
+      "《宋史》卷86 地理志二 河北西路·定州"
     ]
   },
   {
@@ -370,6 +407,24 @@
     ]
   },
   {
+    "id": "fengxiangfu",
+    "song": "凤翔府",
+    "aliases": [
+      "扶风郡"
+    ],
+    "modern": "陕西宝鸡凤翔",
+    "lon": 107.39,
+    "lat": 34.52,
+    "admin": "州",
+    "road": "秦凤路",
+    "coord_source": [
+      "GeoNames CN 地名库：Fengxiang（PPLA3）"
+    ],
+    "source": [
+      "《宋史》卷87 地理志三 秦凤路·凤翔府"
+    ]
+  },
+  {
     "id": "jiangningfu",
     "song": "江宁府",
     "aliases": [
@@ -580,6 +635,24 @@
     ],
     "source": [
       "《宋史》卷90 地理志六 广南东路·广州"
+    ]
+  },
+  {
+    "id": "huizhou",
+    "song": "惠州",
+    "aliases": [
+      "博罗"
+    ],
+    "modern": "广东惠州",
+    "lon": 114.42,
+    "lat": 23.11,
+    "admin": "州",
+    "road": "广南东路",
+    "coord_source": [
+      "GeoNames CN 地名库：Huizhou（PPLA2）"
+    ],
+    "source": [
+      "《宋史》卷90 地理志六 广南东路·惠州"
     ]
   },
   {

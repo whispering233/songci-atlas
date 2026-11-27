@@ -1,5 +1,18 @@
 [
   {
+    "id": "sushi-fengxiang-1061",
+    "place": "fengxiangfu",
+    "from": 1061,
+    "to": 1065,
+    "kind": "任所",
+    "note": "签书凤翔府判官，治平二年还朝判登闻鼓院；此段无系年可考之词",
+    "author": "sushi",
+    "precision": "year",
+    "source": [
+      "《宋史》卷338 苏轼传"
+    ]
+  },
+  {
     "id": "sushi-kaifeng-1069",
     "place": "kaifengfu",
     "from": 1069,
@@ -97,6 +110,32 @@
     "to": 1092,
     "kind": "任所",
     "note": "知扬州，短期内召还",
+    "author": "sushi",
+    "precision": "year",
+    "source": [
+      "《宋史》卷338 苏轼传"
+    ]
+  },
+  {
+    "id": "sushi-dingzhou-1093",
+    "place": "dingzhou",
+    "from": 1093,
+    "to": 1094,
+    "kind": "任所",
+    "note": "元祐八年出知定州；次年落职南贬，与惠州站同年交界",
+    "author": "sushi",
+    "precision": "year",
+    "source": [
+      "《宋史》卷338 苏轼传"
+    ]
+  },
+  {
+    "id": "sushi-huizhou-1094",
+    "place": "huizhou",
+    "from": 1094,
+    "to": 1097,
+    "kind": "贬所",
+    "note": "贬宁远军节度副使，惠州安置，居三年再贬儋州",
     "author": "sushi",
     "precision": "year",
     "source": [
