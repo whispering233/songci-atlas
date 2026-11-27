@@ -6,9 +6,10 @@ import { bakePaper } from './paper';
 import { bakeTerrain } from './terrain';
 import { bakeTerritory } from './territory';
 import { bakeWater } from './water';
+import { W } from './grid';
 
 const OUT = new URL('../../public/assets/', import.meta.url);
-const MOBILE_FIRST_SCREEN = ['terrain-896.webp', 'paper-512.webp', 'rivers.json', 'lakes.json', 'song-territory.json'];
+const MOBILE_FIRST_SCREEN = [`terrain-${W / 2}.webp`, 'paper-512.webp', 'rivers.json', 'lakes.json', 'song-territory.json'];
 
 await mkdir(OUT, { recursive: true });
 const sizes = {

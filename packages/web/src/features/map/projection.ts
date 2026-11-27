@@ -2,9 +2,9 @@
 // 一致性由 tests/projection.test.ts 守着；改一边必须同时改另一边。
 
 export const Z = 6;
-export const X0 = 48;
+export const X0 = 47;
 export const Y0 = 23;
-export const NX = 7;
+export const NX = 10;
 export const NY = 6;
 
 const lonAt = (x: number) => (x * 360) / 2 ** Z - 180;
@@ -20,6 +20,10 @@ export const IMAGE_BOUNDS: [[number, number], [number, number]] = [
   [LAT_MIN, LON_MIN],
   [LAT_MAX, LON_MAX],
 ];
+
+/** 地形栅格文件名跟网格宽度走，避免改网格时两边文件名对不上 */
+export const TERRAIN_FILE = `terrain-${NX * 256}.webp`;
+export const TERRAIN_FILE_LO = `terrain-${(NX * 256) / 2}.webp`;
 
 /**
  * 首屏视野：宋境单一外轮廓的 bbox（102.39–122.59°E / 18.26–39.21°N）四周各留 0.4°，

@@ -1,4 +1,4 @@
-// 地形晕渲 + 海陆分色 + 海岸描边 → terrain-1792 / terrain-896（WebP）。
+// 地形晕渲 + 海陆分色 + 海岸描边 → terrain-<W> / terrain-<W/2>（WebP），文件名跟网格宽度走。
 // DEM：AWS Open Data `elevation-tiles-prod`（Mapzen Terrarium，z6，7×6 块）。
 // 海陆：Natural Earth 1:10m land（填色掩膜，模糊后用于海色）+ coastline（描边，另画）。
 
@@ -229,7 +229,7 @@ export async function bakeTerrain(outDir: URL): Promise<Record<string, number>> 
     await writeFile(new URL(name, outDir), buf);
     sizes[name] = buf.length;
   };
-  await write('terrain-1792.webp', 1792, 74);
-  await write('terrain-896.webp', 896, 62);
+  await write(`terrain-${W}.webp`, W, 74);
+  await write(`terrain-${W / 2}.webp`, W / 2, 62);
   return sizes;
 }

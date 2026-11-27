@@ -10,8 +10,8 @@ describe("底图投影与烘焙网格一致", () => {
   });
 
   it("覆盖宋境主体（经纬度落在合理范围）", () => {
-    expect(LON_MIN).toBeCloseTo(90, 3);
-    expect(LON_MAX).toBeCloseTo(129.375, 3);
+    expect(LON_MIN).toBeCloseTo(84.375, 3);
+    expect(LON_MAX).toBeCloseTo(140.625, 3);
     expect(LAT_MIN).toBeLessThan(20);
     expect(LAT_MAX).toBeGreaterThan(42);
   });

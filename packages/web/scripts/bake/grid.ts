@@ -1,10 +1,11 @@
-// 底图网格：Web Mercator z6 的 7×6 块瓦片（1792×1536），栅格与矢量共用同一投影。
-// 页面按同样的常量把经纬度投到 0..1792 / 0..1536 的用户坐标，因此烘焙图与矢量天然配准。
+// 底图网格：Web Mercator z6 的 10×6 块瓦片（2560×1536），栅格与矢量共用同一投影。
+// 向西多取一列、向东到 140.6°E：1920 宽窗口下首屏（约 53° 经度）也盖得住，不露纸边。
+// 页面按同样的常量把经纬度投到 0..2560 / 0..1536 的用户坐标，因此烘焙图与矢量天然配准。
 
 export const Z = 6;
-export const X0 = 48;
+export const X0 = 47;
 export const Y0 = 23;
-export const NX = 7;
+export const NX = 10;
 export const NY = 6;
 export const TS = 256;
 export const W = NX * TS;

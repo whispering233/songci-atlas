@@ -25,6 +25,7 @@
 ### Changed
 
 - 首屏默认年定为 1082（黄州元丰五年）作叙事起点，不再按站点数排序：默认「全宋」粒度已保证首屏不空，年份只决定滑杆起点。
+- 底图栅格从 7×6 扩到 10×6（2560×1536，经度 84.4–140.6°）：1920 宽窗口首屏也不露纸边；地形启用两档，窄屏先取 1280、放大到 1:1 以上再取 2560（窄屏首屏少 42 KB）。
 - 首版发布：<https://whispering233.github.io/songci-atlas/>（GitHub Pages，Actions 发布）。移动端 Lighthouse 性能 99 / FCP 1.4 s / LCP 2.0 s / TBT 0 ms / CLS 0。
 - 部署平台改为 GitHub Pages（`upload-pages-artifact` + `deploy-pages`），不再需要 Cloudflare 账号与 secrets；构建改 `base: "./"`、资源与数据一律相对路径，可挂在 `/<repo>/` 子路径下。
 - 时间粒度的默认值由「年」改为「全宋」：站点稀疏时按年切片首屏只剩一个点，看不到轨迹；在「全宋」下拖动时间轴自动落到「十年」。

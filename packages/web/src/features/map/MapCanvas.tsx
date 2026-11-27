@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import styles from "./MapCanvas.module.css";
-import { IMAGE_BOUNDS, SONG_VIEW } from "./projection";
+import { IMAGE_BOUNDS, SONG_VIEW, TERRAIN_FILE, TERRAIN_FILE_LO } from "./projection";
 import { countWorks, stopYearLabel, type PlotStop } from "@/shared/lib/timeline";
 import type { AtlasState } from "@/shared/lib/url";
 
@@ -76,10 +76,20 @@ export default function MapCanvas({ stops, state, authorName, selectedId, onSele
     const ink = token("--color-ink");
     const land = token("--color-land");
 
-    L.imageOverlay("assets/terrain-1792.webp", IMAGE_BOUNDS, {
+    // 地形两档：窄屏先用低级（21 KB），放大到 1:1 以上再换高级（20-map.md §3、§7）
+    const TERRAIN_LO = `assets/${TERRAIN_FILE_LO}`;
+    const TERRAIN_HI = `assets/${TERRAIN_FILE}`;
+    const terrain = L.imageOverlay(host.clientWidth < 900 ? TERRAIN_LO : TERRAIN_HI, IMAGE_BOUNDS, {
       className: styles.terrain,
       interactive: false,
     }).addTo(map);
+    // 896 宽在 zoom 6 正好 1:1，再放大就是插值；此时补一次高级图
+    let upgraded = host.clientWidth >= 900;
+    map.on("zoomend", () => {
+      if (upgraded || map.getZoom() < 6) return;
+      upgraded = true;
+      terrain.setUrl(TERRAIN_HI);
+    });
 
     const overlay = L.layerGroup().addTo(map);
     overlayRef.current = overlay;

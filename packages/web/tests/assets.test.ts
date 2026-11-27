@@ -2,12 +2,13 @@ import { readFile, stat } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
+import { NX, NY, TERRAIN_FILE, TERRAIN_FILE_LO } from '@/features/map/projection';
 
 const ASSETS = new URL('../public/assets/', import.meta.url);
 const bytes = async (name: string) => (await stat(new URL(name, ASSETS))).size;
 
 // 移动首屏：地形（最低级）+ 纸纹 + 水系 + 疆域（docs/design/20-map.md §7）
-const MOBILE_FIRST_SCREEN = ['terrain-896.webp', 'paper-512.webp', 'rivers.json', 'lakes.json', 'song-territory.json'];
+const MOBILE_FIRST_SCREEN = [TERRAIN_FILE_LO, 'paper-512.webp', 'rivers.json', 'lakes.json', 'song-territory.json'];
 
 // 取 JSON.stringify 的最短表示判断小数位：多余位会以 119.46400000000001 之类露出来
 const over3Decimals = (value: unknown): string[] => {
@@ -48,9 +49,12 @@ describe('底图成品资产（packages/web/public/assets）', () => {
   });
 
   it('两档地形与纸纹是 WebP，且尺寸与档位一致', async () => {
+    // 文件名与尺寸都跟网格宽度走：改网格常量不用改这份测试
+    const W = NX * 256;
+    const H = NY * 256;
     const expectSize: Record<string, [number, number]> = {
-      'terrain-1792.webp': [1792, 1536],
-      'terrain-896.webp': [896, 768],
+      [TERRAIN_FILE]: [W, H],
+      [TERRAIN_FILE_LO]: [W / 2, H / 2],
       'paper-512.webp': [512, 512],
     };
     for (const [name, [width, height]] of Object.entries(expectSize)) {
