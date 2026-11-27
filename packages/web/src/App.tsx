@@ -169,7 +169,7 @@ export default function App() {
                     </h3>
                     <ul className={styles.workList}>
                       {group.works.length === 0 ? (
-                        <li className={styles.panelNote}>此地暂无系地作品。</li>
+                        <li className={styles.panelNote}>其作品未系于此地。</li>
                       ) : (
                         group.works.map((work) => (
                           <WorkRow
