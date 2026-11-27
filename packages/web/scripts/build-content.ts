@@ -1,6 +1,7 @@
 /**
  * 内容页（词人页 / 词牌页）渲染入口：读 data/ 的 compiled 与 textbase 两处数据，
- * 渲染成零客户端 JS 的静态 HTML 写进 dist/。
+ * 渲染成零客户端 JS 的静态 HTML 写进 dist/。词人页覆盖全部 22 家（由 textbase 词集与
+ * authors.json 推导），三家只有文本层的词集只出「未编年」栏。
  *
  * 前提是同一命令链里已跑完两段 Vite 构建：
  * 1. `vite build`（客户端段）——地图页、关于页，另带内容页样式表（entry: src/content/content.css）；
@@ -13,7 +14,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { gzipSync } from "node:zlib";
 import { AUTHOR_NAMES } from "@/content/author-names";
 import { RHYTHMIC_SPECS } from "@/content/rhythmic-specs";
-import { TEXTBASE_TO_AUTHOR } from "./textbase-authors";
+import { resolveTextbaseAuthors } from "./textbase-authors";
 import {
   buildAuthorPage,
   buildRhythmicPage,
@@ -30,8 +31,6 @@ const dataRoot = join(repoRoot, "data");
 const outRoot = join(webRoot, "dist");
 const ssrRoot = join(webRoot, "dist-ssr");
 
-/** 本卡只做 3 家词人页；T9 铺满 22 家（此处用 authors.id） */
-const AUTHOR_PAGE_IDS = ["sushi", "jiangkui", "liqingzhao"];
 /** 内容页都在两层目录下（`author/<id>/`、`rhythmic/<slug>/`），回链前缀固定两级 */
 const ROOT_PREFIX = "../../";
 /** 内容页样式表的 manifest 键：与 vite.config.ts 的 input 源文件一一对应 */
@@ -44,8 +43,10 @@ async function readJson<T>(path: string): Promise<T> {
 }
 
 /**
- * 每家在各自词集文件里取 compiled 侧编年数据 + textbase 侧全量文本。
- * 作者名优先取 authors.json，缺的（目前 21 家）用 author-names.ts 的临时表。
+ * 22 家词人页的输入：每家在各自词集文件里取 textbase 侧全量文本，
+ * 再按 `authors.id` 取 compiled 侧编年数据（两套命名经 TEXTBASE_TO_AUTHOR 一一对应）。
+ * 作者名与生卒优先取 authors.json；只有文本层的 18 家没有 compiled 行，
+ * 生卒、传略、站点留空——不编。
  */
 async function loadInputs(): Promise<AuthorInput[]> {
   const authors = await readJson<Author[]>(join(dataRoot, "compiled/authors.json"));
@@ -54,14 +55,18 @@ async function loadInputs(): Promise<AuthorInput[]> {
     (name) => name.endsWith(".json") && name !== "normalize-map.json",
   );
 
+  const resolved = resolveTextbaseAuthors({
+    textbaseFiles: files,
+    compiledAuthorIds: authors.map((author) => author.id),
+    namedAuthorIds: [...authors.map((author) => author.id), ...Object.keys(AUTHOR_NAMES)],
+  });
+
   return Promise.all(
-    files.map(async (name) => {
-      const id = name.replace(/\.json$/, "");
-      const authorId = TEXTBASE_TO_AUTHOR[id] ?? id;
+    resolved.map(async ({ file, authorId }) => {
       const row = authors.find((author) => author.id === authorId);
-      const displayName = row?.name ?? AUTHOR_NAMES[id];
+      const displayName = row?.name ?? AUTHOR_NAMES[authorId];
       if (displayName === undefined) {
-        throw new Error(`data/textbase/${name} 缺作者名：先补 src/content/author-names.ts`);
+        throw new Error(`data/textbase/${file}.json 缺作者名：先补 src/content/author-names.ts 的「${authorId}」`);
       }
       const profile: AuthorProfile = {
         id: authorId,
@@ -74,7 +79,7 @@ async function loadInputs(): Promise<AuthorInput[]> {
       return {
         profile,
         compiled: works.filter((work) => work.author === authorId),
-        textbase: await readJson<TextbaseWork[]>(join(dataRoot, "textbase", name)),
+        textbase: await readJson<TextbaseWork[]>(join(dataRoot, "textbase", `${file}.json`)),
       };
     }),
   );
@@ -120,12 +125,10 @@ const inputs = await loadInputs();
 const paths = await loadPagePaths();
 const pages: WrittenPage[] = [];
 
-for (const id of AUTHOR_PAGE_IDS) {
-  const input = inputs.find((item) => item.profile.id === id);
-  if (input === undefined) throw new Error(`data/textbase 里没有 ${id}，无法出词人页`);
+for (const input of inputs) {
   const data = buildAuthorPage(input, RHYTHMIC_SPECS);
-  const summary = `已编年 ${data.dated.length} / 未编年 ${data.undated.length}；compiled 匹配 ${data.matchedCount}、未匹配 ${data.unmatchedCount}`;
-  pages.push(await writePage(`author/${id}`, ssr.renderAuthorPage(data, paths), summary));
+  const summary = `已编年 ${data.dated.length} / 只系地待年 ${data.placedUndated.length} / 未编年 ${data.undated.length}；compiled 匹配 ${data.matchedCount}、未匹配 ${data.unmatchedCount}`;
+  pages.push(await writePage(`author/${data.id}`, ssr.renderAuthorPage(data, paths), summary));
 }
 
 for (const spec of RHYTHMIC_SPECS) {

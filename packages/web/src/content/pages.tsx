@@ -102,7 +102,7 @@ export function AuthorPage({ data, paths }: { data: AuthorPageData; paths: PageP
             已编年<span className="content__count">{data.dated.length} 首</span>
           </h2>
           {data.dated.length === 0 ? (
-            <p className="content__note">尚未有作品完成编年系地。</p>
+            <p className="content__note">尚无作品完成编年系地。</p>
           ) : (
             <EntryList entries={data.dated} />
           )}
@@ -110,10 +110,18 @@ export function AuthorPage({ data, paths }: { data: AuthorPageData; paths: PageP
 
         <section className="content__section">
           <h2 className="content__heading">
+            只系地待年<span className="content__count">{data.placedUndated.length} 首</span>
+          </h2>
+          <p className="content__note">已知作于何地、创作年份待考，标「年期不详」；只进十年及以上粒度的图层，不标单年。</p>
+          {data.placedUndated.length === 0 ? <p className="content__note">无。</p> : <EntryList entries={data.placedUndated} />}
+        </section>
+
+        <section className="content__section">
+          <h2 className="content__heading">
             未编年<span className="content__count">{data.undated.length} 首</span>
           </h2>
-          <p className="content__note">未编年作品不显示年份、不投影到地图，按词牌排序。</p>
-          <EntryList entries={data.undated} />
+          <p className="content__note">未编年、不投影到地图：不显示年份，按词牌排序。</p>
+          {data.undated.length === 0 ? <p className="content__note">无。</p> : <EntryList entries={data.undated} />}
         </section>
 
         <Foot sources={data.source} />

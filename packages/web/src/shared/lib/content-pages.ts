@@ -34,7 +34,7 @@ export interface PagePaths {
   cssHref: string;
 }
 
-/** 词人页头部所需的最少信息；`data/compiled/authors.json` 暂只有苏轼一家 */
+/** 词人页头部所需的最少信息；18 家只有文本层，除 id 与 name 外都缺 */
 export interface AuthorProfile {
   id: string;
   name: string;
@@ -43,6 +43,14 @@ export interface AuthorProfile {
   bio_short?: string;
   source?: string[];
 }
+
+/**
+ * 作品的三种状态（docs/db/schema.md §5）：三栏各取其一，不合并。
+ * - 已编年：`year` 存在 → 按年排序，投影到地图；
+ * - 只系地待年：有 `stop` 无 `year` → 标「年期不详」，只进十年及以上粒度视图；
+ * - 未编年：无 `stop` → 不显示年份、不投影到地图，按词牌排序。
+ */
+export type WorkState = "dated" | "placedUndated" | "undated";
 
 /** 已编年 / 未编年共用的条目形状：组件不再关心数据来自哪一侧 */
 export interface ContentEntry {
@@ -53,7 +61,7 @@ export interface ContentEntry {
   preface?: string;
   text: string;
   year?: number;
-  /** 已编年但年份待考（compiled 侧 `precision = uncertain`） */
+  /** 已系地但年份待考：显示「年期不详」 */
   yearUnknown?: boolean;
 }
 
@@ -74,9 +82,11 @@ export interface AuthorPageData {
   source?: string[];
   /** 已编年，按年排序；缺年的排在最后 */
   dated: ContentEntry[];
+  /** 只系地待年，按词牌排序 */
+  placedUndated: ContentEntry[];
   /** 未编年，按词牌排序 */
   undated: ContentEntry[];
-  /** 苏轼页的合并率（T9 决定合并规则是否更换的依据） */
+  /** 合并率（compiled 与 textbase 逐字相等命中的比例），构建日志用 */
   matchedCount: number;
   unmatchedCount: number;
 }
@@ -95,11 +105,22 @@ export interface RhythmicPageData {
   groups: RhythmicGroup[];
 }
 
+/**
+ * 一首作品的来路：编译层的编年字段 + textbase 侧同文条目（取底本原字与正文）。
+ * 三栏共用这一种形状，谁有哪一侧由数据决定。
+ */
+export interface MergedEntry {
+  work?: Work;
+  textbase?: TextbaseWork;
+}
+
 export interface MergedWorks {
-  /** compiled 侧全部作品（不论是否在 textbase 里找到同文），带上被消耗的 textbase 条目 */
-  dated: { work: Work; source?: TextbaseWork }[];
-  /** textbase 侧未被消耗的条目——即「未编年」 */
-  undated: TextbaseWork[];
+  /** 三态之一：已编年 */
+  dated: MergedEntry[];
+  /** 三态之二：只系地待年 */
+  placedUndated: MergedEntry[];
+  /** 三态之三：未编年（编译层没系地的作品 + textbase 未被消耗的条目） */
+  undated: MergedEntry[];
   matchedCount: number;
   unmatchedCount: number;
 }
@@ -109,10 +130,17 @@ function findSpec(rhythmic: string, specs: RhythmicSpec[]): RhythmicSpec | undef
   return specs.find((spec) => spec.raw === rhythmic || spec.name === rhythmic);
 }
 
+/** 作品三态（schema §5）：由 `year` / `stop` 推导，不另设字段 */
+export function workState(work: Work): WorkState {
+  if (work.year !== undefined) return "dated";
+  if (work.stop !== undefined) return "placedUndated";
+  return "undated";
+}
+
 /**
- * 合并 compiled 与 textbase，口径为本卡临时约定（T9 再定稿）：
+ * 合并 compiled 与 textbase：
  * 同一 author 下，`work.text` 与某条 textbase 正文**逐字相等**即视为同一首——
- * compiled 侧进「已编年」，textbase 侧被消耗、不再重复列。
+ * 两边合成一条，textbase 侧被消耗、不再重复列（实测四家 110/110 全部命中）。
  * 同文多首按出现次数一对一消耗，不猜篇名、不求模糊匹配。
  */
 export function mergeAuthorWorks(input: AuthorInput): MergedWorks {
@@ -121,50 +149,53 @@ export function mergeAuthorWorks(input: AuthorInput): MergedWorks {
   const pool = input.textbase;
   const consumed = new Set<number>();
 
-  const dated = compiled
-    .map((work) => {
-      const index = pool.findIndex((candidate, i) => !consumed.has(i) && candidate.text === work.text);
-      if (index < 0) return { work };
-      consumed.add(index);
-      return { work, source: pool[index] };
-    })
+  const merged: MergedEntry[] = compiled.map((work) => {
+    const index = pool.findIndex((candidate, i) => !consumed.has(i) && candidate.text === work.text);
+    if (index < 0) return { work };
+    consumed.add(index);
+    return { work, textbase: pool[index] };
+  });
+
+  const dated = merged
+    .filter((entry) => entry.work !== undefined && workState(entry.work) === "dated")
     .sort((a, b) => {
-      const left = a.work.year ?? Number.MAX_SAFE_INTEGER;
-      const right = b.work.year ?? Number.MAX_SAFE_INTEGER;
-      return left - right || a.work.id.localeCompare(b.work.id);
+      const left = a.work?.year ?? Number.MAX_SAFE_INTEGER;
+      const right = b.work?.year ?? Number.MAX_SAFE_INTEGER;
+      return left - right || (a.work?.id ?? "").localeCompare(b.work?.id ?? "");
     });
+  const placedUndated = merged.filter((entry) => entry.work !== undefined && workState(entry.work) === "placedUndated");
+  const undated: MergedEntry[] = [
+    ...merged.filter((entry) => entry.work !== undefined && workState(entry.work) === "undated"),
+    ...pool.filter((_, index) => !consumed.has(index)).map((textbase) => ({ textbase })),
+  ];
 
-  const undated = pool.filter((_, index) => !consumed.has(index));
-  const matchedCount = dated.filter((item) => item.source !== undefined).length;
-
-  return { dated, undated, matchedCount, unmatchedCount: dated.length - matchedCount };
+  const matchedCount = merged.filter((entry) => entry.textbase !== undefined).length;
+  return { dated, placedUndated, undated, matchedCount, unmatchedCount: merged.length - matchedCount };
 }
 
-function datedEntry(work: Work, source: TextbaseWork | undefined, specs: RhythmicSpec[]): ContentEntry {
-  const spec = findSpec(work.rhythmic, specs);
-  const rhythmic = spec?.name ?? work.rhythmic;
-  // 底本原字优先取 textbase 侧（compiled 侧只存简体规范名，没有原字）
-  const raw = source?.rhythmic;
+/** 底本原字：textbase 侧优先（编译层只存规范名 + 可选的 rhythmic_raw） */
+function rawRhythmic(entry: MergedEntry): string | undefined {
+  return entry.textbase?.rhythmic ?? entry.work?.rhythmic_raw;
+}
+
+function toContentEntry(entry: MergedEntry, specs: RhythmicSpec[]): ContentEntry {
+  const work = entry.work;
+  const raw = rawRhythmic(entry);
+  const declared = work?.rhythmic ?? raw;
+  const spec = declared === undefined ? undefined : findSpec(declared, specs);
+  const rhythmic = spec?.name ?? declared ?? "";
   return {
     rhythmic,
     rhythmicRaw: raw !== undefined && raw !== rhythmic ? raw : undefined,
-    preface: work.preface,
-    text: work.text,
-    year: work.year,
-    yearUnknown: work.year === undefined,
+    preface: work?.preface ?? entry.textbase?.preface,
+    text: work?.text ?? entry.textbase?.text ?? "",
+    year: work?.year,
+    yearUnknown: work !== undefined && workState(work) === "placedUndated",
   };
 }
 
-function undatedEntry(work: TextbaseWork, specs: RhythmicSpec[]): ContentEntry {
-  const spec = findSpec(work.rhythmic, specs);
-  const rhythmic = spec?.name ?? work.rhythmic;
-  return {
-    rhythmic,
-    rhythmicRaw: rhythmic !== work.rhythmic ? work.rhythmic : undefined,
-    preface: work.preface,
-    text: work.text,
-  };
-}
+const byRhythmic = (left: ContentEntry, right: ContentEntry): number =>
+  left.rhythmic.localeCompare(right.rhythmic, "zh-Hans-CN");
 
 export function buildAuthorPage(input: AuthorInput, specs: RhythmicSpec[]): AuthorPageData {
   const merged = mergeAuthorWorks(input);
@@ -175,21 +206,22 @@ export function buildAuthorPage(input: AuthorInput, specs: RhythmicSpec[]): Auth
     death: input.profile.death,
     bio_short: input.profile.bio_short,
     source: input.profile.source,
-    dated: merged.dated.map((item) => datedEntry(item.work, item.source, specs)),
-    undated: merged.undated
-      .map((work) => undatedEntry(work, specs))
-      .sort((a, b) => a.rhythmic.localeCompare(b.rhythmic, "zh-Hans-CN")),
+    dated: merged.dated.map((entry) => toContentEntry(entry, specs)),
+    placedUndated: merged.placedUndated.map((entry) => toContentEntry(entry, specs)).sort(byRhythmic),
+    undated: merged.undated.map((entry) => toContentEntry(entry, specs)).sort(byRhythmic),
     matchedCount: merged.matchedCount,
     unmatchedCount: merged.unmatchedCount,
   };
 }
 
-/** 词牌页：跨作者列出该词牌下的全部作品，按作者分组、组内先已编年后未编年 */
+/** 词牌页：跨作者列出该词牌下的全部作品，按作者分组、组内先已编年，再只系地待年，最后未编年 */
 export function buildRhythmicPage(spec: RhythmicSpec, inputs: AuthorInput[]): RhythmicPageData {
   const groups: RhythmicGroup[] = [];
   for (const input of inputs) {
     const page = buildAuthorPage(input, [spec]);
-    const entries = [...page.dated, ...page.undated].filter((entry) => entry.rhythmic === spec.name);
+    const entries = [...page.dated, ...page.placedUndated, ...page.undated].filter(
+      (entry) => entry.rhythmic === spec.name,
+    );
     if (entries.length > 0) {
       groups.push({ authorId: page.id, authorName: page.name, entries });
     }

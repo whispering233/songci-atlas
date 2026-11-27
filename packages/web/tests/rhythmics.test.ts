@@ -142,8 +142,10 @@ describe("rhythmics.json 计数", () => {
         textbase: textbases.get(name) ?? [],
       };
       const merged = mergeAuthorWorks(input);
-      for (const item of merged.dated) bump(item.work.rhythmic);
-      for (const item of merged.undated) bump(item.rhythmic);
+      for (const item of [...merged.dated, ...merged.placedUndated, ...merged.undated]) {
+        const raw = item.work?.rhythmic ?? item.textbase?.rhythmic;
+        if (raw !== undefined) bump(raw);
+      }
     }
     return counts;
   };

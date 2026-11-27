@@ -141,21 +141,27 @@ for (const name of textbaseFiles) {
   };
   const merged = mergeAuthorWorks(input);
 
-  // 已编年 / 只系地待年：作品计入编译层声明的规范名（`rhythmic`），
+  // 三态作品都算一次：有编译层作品的计入它声明的规范名（`rhythmic`），
   // 底本原字与 textbase 侧写法只在能归进同一个词牌时并入 `raw`（schema §4：两者是同一首词的两个写法）
-  for (const item of merged.dated) {
-    const key = cover(item.work.rhythmic, `works.json ${item.work.id} rhythmic`);
-    bump(key, item.work.rhythmic);
+  for (const item of [...merged.dated, ...merged.placedUndated, ...merged.undated]) {
+    const work = item.work;
+    if (work === undefined) {
+      const raw = item.textbase?.rhythmic;
+      if (raw === undefined) continue;
+      bump(cover(raw, `textbase ${name}`), raw);
+      continue;
+    }
+    const key = cover(work.rhythmic, `works.json ${work.id} rhythmic`);
+    bump(key, work.rhythmic);
     for (const [other, where] of [
-      [item.work.rhythmic_raw, `works.json ${item.work.id} rhythmic_raw`],
-      [item.source?.rhythmic, `textbase ${name}`],
+      [work.rhythmic_raw, `works.json ${work.id} rhythmic_raw`],
+      [item.textbase?.rhythmic, `textbase ${name}`],
     ] as const) {
       if (other === undefined) continue;
       if (cover(other, where) === key) addRaw(key, other);
-      else inconsistent.add(`${item.work.id}：规范名「${item.work.rhythmic}」与底本原字「${other}」归不进同一个词牌`);
+      else inconsistent.add(`${work.id}：规范名「${work.rhythmic}」与底本原字「${other}」归不进同一个词牌`);
     }
   }
-  for (const item of merged.undated) bump(cover(item.rhythmic, `textbase ${name}`), item.rhythmic);
 }
 
 // 编译层自己的两个字段也要能落到条目里（rhythmic 是简体规范名、rhythmic_raw 是底本原字）
