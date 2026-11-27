@@ -47,7 +47,6 @@ const fitView = (map: L.Map) => map.fitBounds(SONG_VIEW, { animate: false, paddi
 export default function MapCanvas({ stops, state, authorName, selectedId, onSelect, onSelectPlace }: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
-  const overlayRef = useRef<L.LayerGroup | null>(null);
   const onSelectRef = useRef(onSelect);
   onSelectRef.current = onSelect;
   const onSelectPlaceRef = useRef(onSelectPlace);
@@ -92,7 +91,6 @@ export default function MapCanvas({ stops, state, authorName, selectedId, onSele
     });
 
     const overlay = L.layerGroup().addTo(map);
-    overlayRef.current = overlay;
 
     void (async () => {
       const [riverFile, lakeFile, territory] = await Promise.all([
@@ -143,7 +141,6 @@ export default function MapCanvas({ stops, state, authorName, selectedId, onSele
       observer.disconnect();
       map.remove();
       mapRef.current = null;
-      overlayRef.current = null;
     };
   }, []);
 

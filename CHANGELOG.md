@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [v0.0.1] - 2026-11-27
+
 ### Added
 
 - 工程骨架：pnpm workspace、TypeScript strict、Vite、React、Tailwind、ESLint 分层依赖规则、CI / 部署 / 发布三条工作流。

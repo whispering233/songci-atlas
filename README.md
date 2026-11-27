@@ -33,9 +33,10 @@ packages/web/    唯一应用包（页面、组件、烘焙与校验脚本）
 
 ```bash
 pnpm install
-pnpm -F web dev          # 开发服务器（自动同步编译数据）
-pnpm -F web build        # 产物
-pnpm typecheck && pnpm lint && pnpm test && pnpm validate:data
+pnpm -F web dev          # 开发服务器（predev 自动同步编译数据）
+pnpm -F web build        # 产物（tsc + vite）
+pnpm -F web preview      # 本地预览产物
+pnpm typecheck && pnpm lint && pnpm test && pnpm validate:data   # 检查链
 ```
 
 底图资产已入库；需要重新烘焙时执行 `pnpm -F web bake:map`（会联网取地形瓦片与 Natural Earth 数据）。
@@ -44,11 +45,14 @@ pnpm typecheck && pnpm lint && pnpm test && pnpm validate:data
 
 - 词作底本：四库全书本词集（Kanripo 数字化，CC BY-SA 4.0），正文不改字；
 - 地形：Terrarium DEM；水系与海岸线：Natural Earth 1:10m（公有领域）；
-- 坐标核对：现代地名库（仅用于核对，不入库）；
+- 地名坐标：GeoNames CN 地名库（CC BY 4.0），逐条写进 `coord_source`；建置沿革一律回《宋史·地理志》；
 - 每条记录自带 `source`，写原典而不写数据库名。
 
 逐层来源、许可与禁止项见 [`docs/reference/data/00-index.md`](docs/reference/data/00-index.md) 与 [`docs/reference/data/forbidden.md`](docs/reference/data/forbidden.md)。
 
-## 状态
+## 文档与状态
 
-首版开发中：地图主干已通，尚待补地名与站点、作品卡与关于页、正式部署。版本变更见 [`CHANGELOG.md`](CHANGELOG.md)，未排期事项见 [`docs/design/backlog.md`](docs/design/backlog.md)。
+- 文档入口：[`docs/docs-map.md`](docs/docs-map.md)（设计、API、数据模型、参考资料、调研、UI 六类）
+- 版本变更：[`CHANGELOG.md`](CHANGELOG.md)；未排期事项：[`docs/design/backlog.md`](docs/design/backlog.md)
+
+**v0.0.1（2026-11-27）**：苏轼 13 站 / 20 首的编年系地图已上线；全站检索、专题页、多作者同看、图片导出留待后续。
