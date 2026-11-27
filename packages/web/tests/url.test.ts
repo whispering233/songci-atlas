@@ -30,6 +30,9 @@ describe("URL 协议（docs/api/url-protocol.md）", () => {
     expect(parseState("?stop=3").stop).toBeUndefined();
     expect(parseState("?author=sushi&stop=3").stop).toBe(3);
     expect(parseState("?author=sushi&stop=0").stop).toBeUndefined();
+    // 跨作者视图不产生 ?stop（url-protocol.md §2），序列化也不得凭空补上
+    expect(parseState("?year=1186&stop=3").stop).toBeUndefined();
+    expect(serializeState({ year: 1082, granularity: "all", stop: 3 })).toBe("");
   });
 
   it("序列化只写非默认值，且可回环", () => {

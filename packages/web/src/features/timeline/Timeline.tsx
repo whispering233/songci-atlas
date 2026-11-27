@@ -4,12 +4,14 @@ import { YEAR_MAX, YEAR_MIN, type AtlasState, type Granularity } from "@/shared/
 const GRAIN_LABELS: { value: Granularity; label: string; hint: string }[] = [
   { value: "year", label: "年", hint: "只看这一年所在的站点" },
   { value: "decade", label: "十年", hint: "按十年为单位聚合" },
-  { value: "all", label: "全宋", hint: "摊开该作者所有站点" },
+  { value: "all", label: "全宋", hint: "摊开当前视图的全部站点" },
 ];
 
 interface Props {
   state: AtlasState;
+  /** 当前视图的站点数：跨作者时是全局可见站点数，作者模式下是该作者的站点数 */
   stopCount: number;
+  /** 当前视图的作品数，口径与 stopCount 一致 */
   workCount: number;
   onChange: (patch: Partial<AtlasState>) => void;
 }

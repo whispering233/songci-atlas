@@ -3,8 +3,9 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import styles from "./MapCanvas.module.css";
 import { IMAGE_BOUNDS, SONG_VIEW, TERRAIN_FILE, TERRAIN_FILE_LO } from "./projection";
-import { countWorks, stopYearLabel, type PlotStop } from "@/shared/lib/timeline";
+import { clusterYearLabel, type PlaceCluster, type PlotStop } from "@/shared/lib/timeline";
 import type { AtlasState } from "@/shared/lib/url";
+import type { StopKind } from "@/shared/types/data";
 
 /** 平铺坐标数组 [lon,lat,lon,lat,…] → Leaflet 需要的 [lat,lon] 序列 */
 const toLatLngs = (flat: number[]): L.LatLngTuple[] => {
@@ -28,12 +29,16 @@ interface LakeFile {
 }
 
 interface Props {
-  stops: PlotStop[];
+  /** 一地一标记：已按地名聚合的可见站点（D15） */
+  clusters: PlaceCluster[];
+  /** 单人模式的轨迹序列；跨作者视图传空数组，此时图上不存在折线（D14、20-map.md §5） */
+  trajectory: PlotStop[];
   state: AtlasState;
-  authorName: string;
-  /** 选中的站点 id（序号是作者全量站序，不随粒度过滤变化） */
-  selectedId?: string;
-  onSelect: (ordinal: number) => void;
+  authorName?: string;
+  selectedStopId?: string;
+  selectedPlaceId?: string;
+  /** 点聚合标记：由 App 决定写 ?stop 还是 ?place（url-protocol.md §2） */
+  onSelectCluster: (cluster: PlaceCluster) => void;
   /** 点地名注记：反查该地全部作品（跨作者，20-map.md §5） */
   onSelectPlace: (placeId: string) => void;
 }
@@ -41,14 +46,32 @@ interface Props {
 /** 注记避让的最小间距（CSS 像素） */
 const LABEL_GAP = 46;
 
+/** 标记样式按 stops.kind 区分，不按作者分色（D15）：贬所最重，途经最轻 */
+const KIND_STYLE: Record<StopKind, { weight: number; fillOpacity: number; dashArray?: string }> = {
+  贬所: { weight: 2.2, fillOpacity: 0.95 },
+  任所: { weight: 1.6, fillOpacity: 0.8 },
+  居所: { weight: 1.1, fillOpacity: 0.55 },
+  游历: { weight: 1.1, fillOpacity: 0.34 },
+  途经: { weight: 1, fillOpacity: 0.14, dashArray: "2 3" },
+};
+
 /** 视野：整幅宋境（含海南）按容器比例装入，四边留 16px 供描边呼吸 */
 const fitView = (map: L.Map) => map.fitBounds(SONG_VIEW, { animate: false, padding: [16, 16] });
 
-export default function MapCanvas({ stops, state, authorName, selectedId, onSelect, onSelectPlace }: Props) {
+export default function MapCanvas({
+  clusters,
+  trajectory,
+  state,
+  authorName,
+  selectedStopId,
+  selectedPlaceId,
+  onSelectCluster,
+  onSelectPlace,
+}: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
-  const onSelectRef = useRef(onSelect);
-  onSelectRef.current = onSelect;
+  const onSelectClusterRef = useRef(onSelectCluster);
+  onSelectClusterRef.current = onSelectCluster;
   const onSelectPlaceRef = useRef(onSelectPlace);
   onSelectPlaceRef.current = onSelectPlace;
 
@@ -144,7 +167,7 @@ export default function MapCanvas({ stops, state, authorName, selectedId, onSele
     };
   }, []);
 
-  // 站点、轨迹、注记随状态重建（量级：十位，无需增量 diff）
+  // 聚合标记、轨迹、注记随状态重建（量级：十位，无需增量 diff）
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -154,55 +177,60 @@ export default function MapCanvas({ stops, state, authorName, selectedId, onSele
     const cinnabar = host ? getComputedStyle(host).getPropertyValue("--color-cinnabar").trim() : "#9d2b1f";
 
     const group = L.layerGroup().addTo(map);
-    const points = stops.map((stop) => L.latLng(stop.lat, stop.lon));
 
-    if (points.length > 1) {
-      L.polyline(points, {
-        color: cinnabar,
-        weight: 1.1,
-        opacity: 0.4,
-        dashArray: "3 5",
-        interactive: false,
-      }).addTo(group);
+    // 折线只属于单人：跨作者视图 trajectory 为空，图上一条轨迹都不存在（D14）
+    if (trajectory.length > 1) {
+      L.polyline(
+        trajectory.map((stop) => L.latLng(stop.lat, stop.lon)),
+        { color: cinnabar, weight: 1.1, opacity: 0.4, dashArray: "3 5", interactive: false },
+      ).addTo(group);
     }
 
-    stops.forEach((stop, index) => {
-      const selected = selectedId !== undefined && stop.id === selectedId;
-      const marker = L.circleMarker([stop.lat, stop.lon], {
-        radius: selected ? 6.5 : stop.works.length > 0 ? 4.5 : 3,
+    for (const cluster of clusters) {
+      const selected =
+        cluster.place === selectedPlaceId ||
+        (selectedStopId !== undefined && cluster.stops.some((stop) => stop.id === selectedStopId));
+      const style = KIND_STYLE[cluster.kind];
+      const works = cluster.works.length;
+      const marker = L.circleMarker([cluster.lat, cluster.lon], {
+        radius: selected ? 7 : works > 0 ? Math.min(6, 4 + Math.log2(works)) : 3,
         color: ink,
-        weight: 1,
+        weight: selected ? 2.4 : style.weight,
+        dashArray: style.dashArray,
         fillColor: cinnabar,
-        fillOpacity: stop.works.length > 0 ? 0.9 : 0.35,
+        // 空站（当前年段内无作品）仍要出现在图上，只是画成空心
+        fillOpacity: works > 0 ? style.fillOpacity : 0.12,
       }).addTo(group);
-      const years = stopYearLabel(stop, state);
-      marker.bindTooltip(`${stop.song}\u3000${years}\u3000${stop.works.length} 首`, { direction: "top", offset: [0, -6] });
-      marker.on("click", () => onSelectRef.current(index + 1));
-    });
+      marker.bindTooltip(`${cluster.song}\u3000${cluster.kind}\u3000此地 ${cluster.authors.length} 人 · ${works} 首`, {
+        direction: "top",
+        offset: [0, -6],
+      });
+      // 作者模式下点标记 = 定位该作者在此地的站（写 ?stop）；跨作者视图写 ?place（url-protocol.md §2）
+      marker.on("click", () => onSelectClusterRef.current(cluster));
+    }
 
     // 注记避让：作品多的先占位；与已放置注记过近的直接不画（比叠字好看）
     const placed: L.Point[] = [];
-    const ranked = [...stops].sort((a, b) => countWorks([b]) - countWorks([a]));
-    for (const stop of ranked) {
-      const point = map.latLngToContainerPoint([stop.lat, stop.lon]);
+    for (const cluster of clusters) {
+      const point = map.latLngToContainerPoint([cluster.lat, cluster.lon]);
       if (placed.some((other) => other.distanceTo(point) < LABEL_GAP)) continue;
       placed.push(point);
-      const years = stopYearLabel(stop, state);
-      const label = L.marker([stop.lat, stop.lon], {
-        title: `${stop.song}：反查此地全部作品`,
+      const years = clusterYearLabel(cluster, state);
+      const label = L.marker([cluster.lat, cluster.lon], {
+        title: `${cluster.song}：反查此地全部作品`,
         icon: L.divIcon({
           className: styles.labelAnchor,
-          html: `<span class="${styles.label}">${stop.song}</span><span class="${styles.labelYear}">${years}</span>`,
+          html: `<span class="${styles.label}">${cluster.song}</span><span class="${styles.labelYear}">${years}</span>`,
           iconSize: [0, 0],
         }),
       }).addTo(group);
-      label.on("click", () => onSelectPlaceRef.current(stop.place));
+      label.on("click", () => onSelectPlaceRef.current(cluster.place));
     }
 
     return () => {
       group.remove();
     };
-  }, [stops, state.granularity, state.year, authorName, selectedId]);
+  }, [clusters, trajectory, state, selectedStopId, selectedPlaceId]);
 
-  return <div ref={hostRef} className={styles.map} aria-label={`${authorName}创作轨迹地图`} />;
+  return <div ref={hostRef} className={styles.map} aria-label={authorName ? `${authorName}创作轨迹地图` : "宋代词人分布地图"} />;
 }
