@@ -58,6 +58,7 @@ typecheck → lint → unit test → validate-data → build
 | 项 | 配置 |
 | :--- | :--- |
 | 平台 | **GitHub Pages**（项目站点，挂在 `/<repo>/` 下；Cloudflare Pages 待稳定后再评估） |
+| 线上地址 | <https://whispering233.github.io/songci-atlas/> |
 | 模式 | Actions 构建 → `upload-pages-artifact` → `deploy-pages`；仓库 Settings → Pages 的 Source 选 **GitHub Actions** |
 | secrets | 无。`deploy` 用仓库自带 `GITHUB_TOKEN` 与 `pages` / `id-token` 权限；不需要任何仓库变量 |
 | 路径 | 构建用相对 base（`base: "./"`），资源与数据一律相对路径，换挂载路径不用改配置 |
