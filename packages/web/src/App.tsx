@@ -4,9 +4,12 @@ import MapCanvas from "@/features/map/MapCanvas";
 import Timeline from "@/features/timeline/Timeline";
 import WorkRow from "@/features/work/WorkRow";
 import { loadDataset } from "@/shared/lib/load";
-import { countWorks, plotStops, stopYearLabel } from "@/shared/lib/timeline";
+import { buildMapView, placeWorkGroups, plotStops, stopYearLabel, type MapView, type PlaceCluster } from "@/shared/lib/timeline";
 import { parseState, serializeState, type AtlasState } from "@/shared/lib/url";
 import type { Dataset } from "@/shared/types/data";
+
+/** 数据未到时地图层的空输入 */
+const NO_VIEW: MapView = { stops: [], clusters: [], trajectory: [], stopCount: 0, workCount: 0 };
 
 export default function App() {
   const [state, setState] = useState<AtlasState>(() => parseState(window.location.search));
@@ -31,13 +34,11 @@ export default function App() {
     return () => window.removeEventListener("popstate", onPop);
   }, []);
 
-  const update = useCallback((patch: Partial<AtlasState>, fallbackAuthor?: string) => {
+  const update = useCallback((patch: Partial<AtlasState>) => {
     setState((prev) => {
       // 在「全宋」下拖动时间轴 = 表示要看时段，自动落到十年粒度（再点「全宋」可退回）
       const next = { ...prev, ...patch };
       if (patch.year !== undefined && prev.granularity === "all") next.granularity = "decade";
-      // 站点序号以作者为前提（url-protocol.md §2），点站时把作者一并写进链接
-      if (patch.stop !== undefined && !next.author) next.author = fallbackAuthor;
       // 点地名注记 = 进地名反查模式，与作者模式互斥（url-protocol.md §2）
       if (patch.place !== undefined) {
         delete next.author;
@@ -49,10 +50,12 @@ export default function App() {
     });
   }, []);
 
-  const authorId = state.author ?? dataset?.authors[0]?.id;
-  const author = dataset?.authors.find((item) => item.id === authorId);
-  const stops = useMemo(
-    () => (dataset && authorId ? plotStops(dataset, authorId, state) : []),
+  // 无参 = 跨作者分布（D14）：author 缺席时不回退到首位作者；?author= 才收窄到单人
+  const author = state.author ? dataset?.authors.find((item) => item.id === state.author) : undefined;
+  const authorId = author?.id;
+  // 站点、聚合标记、轨迹、时间轴计数同源算一次；跨作者视图 trajectory 为空
+  const view = useMemo(
+    () => (dataset ? buildMapView(dataset, authorId, state) : NO_VIEW),
     [dataset, authorId, state],
   );
   // 站序按该作者全部站点（按年排序）编号，与当前粒度无关，链接才不会指向别的站
@@ -61,23 +64,30 @@ export default function App() {
     [dataset, authorId, state],
   );
   const selected = state.stop ? allStops[state.stop - 1] : undefined;
+  /** 点聚合标记：作者模式点自己的站写 ?stop，跨作者视图写 ?place（url-protocol.md §2） */
+  const selectCluster = (cluster: PlaceCluster) => {
+    const stop = authorId ? cluster.stops.find((item) => item.author === authorId) : undefined;
+    const ordinal = stop ? allStops.findIndex((item) => item.id === stop.id) + 1 : 0;
+    // 不往 patch 里带 author：update 见到 author 会丢弃刚写下的 stop
+    if (ordinal > 0) update({ stop: ordinal });
+    else update({ place: cluster.place });
+  };
   // 地名反查：author 与 place 同时出现时 author 优先，place 不生效（url-protocol.md §2）
   const place = useMemo(
     () => (dataset && state.place ? dataset.places.find((item) => item.id === state.place) : undefined),
     [dataset, state.place],
   );
-  const placeMode = Boolean(place) && !state.author;
+  const placeMode = Boolean(place) && !author;
   // 年粒度且没选站点/地名：右栏改为当年作品列表
   const yearMode = state.granularity === "year" && !placeMode && !selected;
-  const placeWorks = useMemo(() => {
-    if (!dataset || !place || !placeMode) return [];
-    const stopIds = new Set(dataset.stops.filter((stop) => stop.place === place.id).map((stop) => stop.id));
-    // 年粒度下只看该年（url-protocol.md §2「year + place」）
-    const year = state.granularity === "year" ? state.year : undefined;
-    return dataset.works
-      .filter((work) => work.stop !== undefined && stopIds.has(work.stop) && (year === undefined || work.year === year))
-      .sort((a, b) => (a.year ?? 0) - (b.year ?? 0));
-  }, [dataset, place, placeMode, state.granularity, state.year]);
+  /** 地名反查面板：按作者分组列作品（D15）；年 / 十年粒度只看该年段 */
+  const placeGroups = useMemo(
+    () => (dataset && place && placeMode ? placeWorkGroups(dataset, place.id, state) : []),
+    [dataset, place, placeMode, state],
+  );
+  const placeWorks = placeGroups.reduce((sum, group) => sum + group.works.length, 0);
+  // 空态用「当前共 N 站 / M 首」：N 是该地当前视图可见的站点数
+  const placeStops = view.clusters.find((cluster) => cluster.place === state.place)?.stops.length ?? 0;
   const authorName = (id: string) => dataset?.authors.find((item) => item.id === id)?.name ?? id;
   const stopsById = useMemo(() => new Map(dataset?.stops.map((stop) => [stop.id, stop])), [dataset]);
   const placesById = useMemo(() => new Map(dataset?.places.map((item) => [item.id, item])), [dataset]);
@@ -107,7 +117,11 @@ export default function App() {
       <header className={styles.masthead}>
         <h1 className={styles.title}>宋词舆图</h1>
         <p className={styles.subtitle}>
-          {author ? `${author.name}\u3000${author.bio_short ?? ""}` : "拖动时间轴，看某个年代散落在宋境上的词。"}
+          {author
+            ? `${author.name}\u3000${author.bio_short ?? ""}`
+            : state.author
+              ? `未收录该词人：${state.author}`
+              : "拖动时间轴，看某个年代散落在宋境上的词。"}
         </p>
         <a className={styles.link} href="about.html">
           数据出处与许可
@@ -120,11 +134,13 @@ export default function App() {
             <p className={styles.notice}>数据读取失败：{error}</p>
           ) : dataset ? (
             <MapCanvas
-              stops={stops}
+              clusters={view.clusters}
+              trajectory={view.trajectory}
               state={state}
-              authorName={author?.name ?? ""}
-              selectedId={selected?.id}
-              onSelect={(ordinal) => update({ stop: ordinal }, authorId)}
+              authorName={author?.name}
+              selectedStopId={author ? selected?.id : undefined}
+              selectedPlaceId={placeMode ? state.place : undefined}
+              onSelectCluster={selectCluster}
               onSelectPlace={(placeId) => update({ place: placeId })}
             />
           ) : (
@@ -139,23 +155,35 @@ export default function App() {
                 {place.song}
                 <span className={styles.panelYear}>{place.modern}</span>
               </h2>
-              <p className={styles.panelNote}>
-                {placeWorks.length === 0
-                  ? "此地暂无系地作品。"
-                  : `${state.granularity === "year" ? `${state.year} 年` : "此地"}收录 ${placeWorks.length} 首`}
-              </p>
-              {placeWorks.length > 0 && (
-                <ul className={styles.workList}>
-                  {placeWorks.map((work) => (
-                    <WorkRow
-                      key={work.id}
-                      work={work}
-                      context={workContext(work)}
-                      open={openWork === work.id}
-                      onToggle={() => toggleWork(work.id)}
-                    />
-                  ))}
-                </ul>
+              {placeWorks === 0 ? (
+                // 该年段此地无作品：仍报出可见站点数与作品数（20-map.md §5）
+                <p className={styles.panelNote}>
+                  当前共 {placeStops} 站 / {placeWorks} 首
+                </p>
+              ) : (
+                placeGroups.map((group) => (
+                  <section key={group.author} className={styles.group}>
+                    <h3 className={styles.groupTitle}>
+                      {authorName(group.author)}
+                      <span className={styles.panelYear}>{group.works.length} 首</span>
+                    </h3>
+                    <ul className={styles.workList}>
+                      {group.works.length === 0 ? (
+                        <li className={styles.panelNote}>此地暂无系地作品。</li>
+                      ) : (
+                        group.works.map((work) => (
+                          <WorkRow
+                            key={work.id}
+                            work={work}
+                            context={workContext(work)}
+                            open={openWork === work.id}
+                            onToggle={() => toggleWork(work.id)}
+                          />
+                        ))
+                      )}
+                    </ul>
+                  </section>
+                ))
               )}
             </>
           ) : selected ? (
@@ -209,12 +237,7 @@ export default function App() {
         </aside>
       </main>
 
-      <Timeline
-        state={state}
-        stopCount={stops.length}
-        workCount={countWorks(stops)}
-        onChange={update}
-      />
+      <Timeline state={state} stopCount={view.stopCount} workCount={view.workCount} onChange={update} />
     </div>
   );
 }
