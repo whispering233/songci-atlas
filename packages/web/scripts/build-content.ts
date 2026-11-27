@@ -13,6 +13,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { gzipSync } from "node:zlib";
 import { AUTHOR_NAMES } from "@/content/author-names";
 import { RHYTHMIC_SPECS } from "@/content/rhythmic-specs";
+import { TEXTBASE_TO_AUTHOR } from "./textbase-authors";
 import {
   buildAuthorPage,
   buildRhythmicPage,
@@ -31,11 +32,6 @@ const ssrRoot = join(webRoot, "dist-ssr");
 
 /** 本卡只做 3 家词人页；T9 铺满 22 家（此处用 authors.id） */
 const AUTHOR_PAGE_IDS = ["sushi", "jiangkui", "liqingzhao"];
-/**
- * textbase 文件名 → authors.id。两套命名不同源：`baishi` 是《白石道人歌曲》的书名键，
- * 人物 id 是 `jiangkui`；《稼軒詞》同理（`jiaxuan` → `xinqiji`）。其余家目前两套同名。
- */
-const TEXTBASE_TO_AUTHOR: Record<string, string> = { baishi: "jiangkui", jiaxuan: "xinqiji" };
 /** 内容页都在两层目录下（`author/<id>/`、`rhythmic/<slug>/`），回链前缀固定两级 */
 const ROOT_PREFIX = "../../";
 /** 内容页样式表的 manifest 键：与 vite.config.ts 的 input 源文件一一对应 */
