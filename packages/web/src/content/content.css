@@ -1,0 +1,158 @@
+/* 内容页专用样式（词人页 / 词牌页）。
+   这些页面零客户端 JS，样式只由 HTML 里的 <link> 引入：因此用普通类名而不是 CSS Modules——
+   SSR 产物与客户端产物不会各算一套哈希，类名与样式表天然对齐。
+   首两行与 styles/global.css 一致：tokens.css 里的 `@theme` 只在 Tailwind 入口下被编译成
+   `:root` 变量，少了 `@import "tailwindcss"` 这行，`var(--color-*)` 会全部落空。 */
+@import "tailwindcss";
+@import "../shared/styles/tokens.css";
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+}
+
+.content {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: var(--spacing-6) var(--spacing-4);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+.content__head {
+  border-bottom: 1px solid var(--color-ink-faint);
+  padding-bottom: var(--spacing-4);
+  margin-bottom: var(--spacing-5);
+}
+
+.content__title {
+  margin: 0;
+  font-size: var(--text-title);
+  font-weight: normal;
+  letter-spacing: 0.12em;
+}
+
+.content__life {
+  margin: var(--spacing-2) 0 0;
+  color: var(--color-ink-soft);
+  font-size: var(--text-note);
+  letter-spacing: 0.04em;
+}
+
+.content__bio {
+  margin: var(--spacing-3) 0 0;
+  line-height: var(--leading-body);
+}
+
+.content__nav {
+  display: flex;
+  gap: var(--spacing-4);
+  margin-top: var(--spacing-3);
+  font-size: var(--text-note);
+}
+
+.content__nav a {
+  color: var(--color-cinnabar);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.content__nav a:hover,
+.content__nav a:focus-visible {
+  border-bottom-color: var(--color-cinnabar);
+}
+
+.content__section {
+  margin-top: var(--spacing-5);
+}
+
+.content__heading {
+  margin: 0 0 var(--spacing-2);
+  font-size: var(--text-heading);
+  font-weight: normal;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid var(--color-paper-deep);
+  padding-bottom: var(--spacing-2);
+}
+
+.content__count {
+  margin-left: var(--spacing-2);
+  color: var(--color-ink-soft);
+  font-size: var(--text-note);
+  letter-spacing: 0;
+}
+
+.content__note {
+  margin: 0 0 var(--spacing-3);
+  color: var(--color-ink-soft);
+  font-size: var(--text-note);
+  line-height: var(--leading-ui);
+}
+
+.content__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.content__entry {
+  border-bottom: 1px solid var(--color-paper-deep);
+}
+
+.content__summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--spacing-2);
+  padding: var(--spacing-2) 0;
+  cursor: pointer;
+  font-size: var(--text-body);
+}
+
+.content__summary::marker {
+  color: var(--color-ink-soft);
+}
+
+.content__year {
+  color: var(--color-ink-soft);
+  font-size: var(--text-note);
+  font-variant-numeric: tabular-nums;
+}
+
+.content__rhythmic {
+  letter-spacing: 0.04em;
+}
+
+.content__preface {
+  color: var(--color-ink-soft);
+  font-size: var(--text-note);
+}
+
+.content__verse {
+  padding: 0 0 var(--spacing-3) var(--spacing-4);
+}
+
+.content__line {
+  margin: 0;
+  line-height: var(--leading-body);
+}
+
+.content__raw {
+  margin: 0 0 var(--spacing-2) var(--spacing-4);
+  color: var(--color-ink-soft);
+  font-size: var(--text-note);
+}
+
+.content__foot {
+  margin-top: var(--spacing-6);
+  border-top: 1px solid var(--color-ink-faint);
+  padding-top: var(--spacing-3);
+  color: var(--color-ink-soft);
+  font-size: var(--text-note);
+  line-height: var(--leading-ui);
+}
+
+.content__foot p {
+  margin: 0 0 var(--spacing-2);
+}

@@ -7,6 +7,7 @@
 ### Added
 
 - 数据校验收紧：`places.road` 须等于某条 `admin = 路` 的路名、同作者同地站点年段不得重叠、`works.reviewed` 须为布尔、`works.stop` 改为可选（未系地作品须无 `year` 且 `precision = uncertain`）；已知缺项记入 `data/known-gaps.json`，基线内缺项报警告，基线项失效亦报警告。
+- 内容页构建支线（spike）：两段构建（客户端段另出一份内容页样式表，`--ssr` 段出渲染入口）后由 Node `renderToStaticMarkup` 落地 3 个词人页（苏轼 / 姜夔 / 李清照）与 5 个词牌页；正文全在首屏 HTML 里，页面零客户端 JS，资源一律相对路径，可挂 `/songci-atlas/` 子路径。
 
 ## [v0.0.1] - 2026-11-27
 
