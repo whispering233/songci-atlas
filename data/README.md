@@ -15,7 +15,7 @@ data/
 1. `compiled/` 下的四个 JSON 是**唯一进入站点的数据**：
    - `authors.json` / `places.json` / `stops.json` / `works.json`
    - 字段口径见 `docs/db/schema.md`，类型见 `packages/web/src/shared/types/data.ts`
-2. `textbase/` 由 `packages/web/scripts/import-kanripo.ts` 从 Kanripo 克隆目录生成，**未经人工校对，不得直接进产物**；只有被 T5 组装进 `compiled/works.json` 后才发布。其中 `normalize-map.json` 是检索用异体字归一表——**词句本身不改写**。
+2. `textbase/` 由 `packages/web/scripts/import-kanripo.ts` 从 Kanripo 克隆目录生成，未经人工逐字校勘；组装进 `compiled/works.json` 后可发布，但**必须三件齐备**：逐首带底本卷次、作品 `reviewed` 为 `false`、内容页常驻“未经校勘”声明。校勘完成后逐条回填 `reviewed: true`，不设“全校勘才能发布”的闸门（口径见 `docs/design/10-data.md` §3）。其中 `normalize-map.json` 是检索用异体字归一表——**词句本身不改写**。
 3. `cbdb/` 只放构建期的中间文件，**不得引用其在产物中作出处**；这层可整个删除而不影响站点。
 4. 任何一次提交前都要跑校验：
 

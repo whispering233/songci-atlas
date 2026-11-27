@@ -51,20 +51,34 @@
 | :--- | :--- | :--- | :--- | :--- |
 | `id` | 是 | string | — | 稳定标识 |
 | `author` | 是 | string | 引用 `authors.id` | 冗余存储，便于独立检索 |
-| `stop` | 是 | string | 引用 `stops.id` | 一首作品只属一个站点 |
-| `rhythmic` | 是 | string | — | 词牌名 |
+| `stop` | 否 | string | 引用 `stops.id` | **缺失 = 尚未系地**（见 §5 作品三态）；一首作品只属一个站点 |
+| `rhythmic` | 是 | string | — | 词牌名，**简体规范名**；索引、排序、slug 均用它 |
+| `rhythmic_raw` | 否 | string | — | 底本原字（如《鷓鴣天》）；与 `rhythmic` 不同时页面注明“底本作…” |
 | `mode` | 否 | string | 已知宫调（如中吕宫 / 越调 / 大石） | 宫调；四库本常写在词牌后，**不得混入 `preface`** |
 | `preface` | 否 | string | — | 小序；四库本需人工切分，**不得含校记与宫调** |
 | `text` | 是 | string | — | 正文，分片存于 `paragraphs` |
 | `year` | 否 | int | 960–1279 | 可比站点的 `from` 更精确 |
 | `precision` | 是 | string | `year` / `month` / `uncertain` | 仅作品可到月；`uncertain` 时 `year` 须留空 |
-| `source` | 是 | string[] | — | 底本（书 + 卷）与编年依据 |
+| `source` | 是 | string[] | — | 底本（书 + 卷）与编年依据；须能归入“自证年份 / 编年结论 / 组词”三类之一 |
+| `reviewed` | 否 | boolean | 默认 `false` | 是否已与影印本逐字对校；`false` 时内容页须显示“未经校勘” |
 | `note` | 否 | string | — | 编年争议说明 |
 
 ## 5. 约束
 
-- `stops.place` 必须存在于 `places`；`works.stop` 必须存在于 `stops`；
-- `works.year` 若存在，必须落在所属站点的 `[from, to]` 区间内；
+**作品三态**（由字段推导，不另设字段）：
+
+| 态 | `stop` | `year` | `precision` | 出现在地图 |
+| :--- | :--- | :--- | :--- | :--- |
+| 系年且系地 | 有 | 有 | `year` / `month` | 是 |
+| 只系地不定年 | 有 | 无 | `uncertain` | 十年及以上粒度 |
+| 未系地未系年 | 无 | 无 | `uncertain` | **否**（只出现在词人页「未编年」栏） |
+
+
+- `stops.place` 必须存在于 `places`；`works.stop` 若存在，必须存在于 `stops`；
+- `places.road` 若存在，必须与某个 `admin = 路` 条目的 `song` **相等**（`road` 存宋名如「两浙西路」，不存 id）；
+- 同一 `author` + `place` 的站点年段**不得重叠**（同一地去而复返可另立一站，见 `design/00-master-design.md` D3）；
+- `works.year` 若存在，必须落在所属站点的 `[from, to]` 区间内，且 **`works.stop` 必须存在**；
+- `works.stop` 缺失时，`works.year` 必须缺失且 `precision` 必须为 `uncertain`（未系地不存在精确年份）；
 - `precision = uncertain` 的站点与作品不得出现在"年"粒度视图中；
 - `works.year` 若存在，`works.precision` 不得为 `uncertain`；`precision` 为 `year` 或 `month` 时 `year` 必填；
 - 站点 `precision` 只取 `year` / `uncertain`（月粒度只对作品有意义）；
@@ -80,6 +94,8 @@
 | 作者 → 站点序列（按 `from` 排序） | 轨迹与步进 |
 | 地点 → 站点 → 作品 | 地名反查 |
 | 作者 → 作品 | 作者页作品列表 |
+| 地名 → 站点（聚合） | 一地一标记：此地 N 人 · M 首 |
+| 词牌 → 作品（跨作者） | 词牌索引与词牌页 |
 
 ## 7. 示例
 
