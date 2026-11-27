@@ -631,6 +631,24 @@
     ]
   },
   {
+    "id": "dengzhou",
+    "song": "登州",
+    "aliases": [
+      "蓬莱"
+    ],
+    "modern": "山东蓬莱",
+    "lon": 120.76,
+    "lat": 37.81,
+    "admin": "州",
+    "road": "京东东路",
+    "coord_source": [
+      "GeoNames CN 地名库：Dengzhou（PPLA3，山东，id 1812988）"
+    ],
+    "source": [
+      "《宋史》卷85 地理志一 京东东路·登州"
+    ]
+  },
+  {
     "id": "fengxiangfu",
     "song": "凤翔府",
     "aliases": [
@@ -1132,6 +1150,25 @@
     ],
     "source": [
       "《宋史》卷88 地理志四 两浙西路·常州"
+    ]
+  },
+  {
+    "id": "wuxixian",
+    "song": "无锡县",
+    "aliases": [
+      "无锡",
+      "梁溪"
+    ],
+    "modern": "江苏无锡",
+    "lon": 120.29,
+    "lat": 31.57,
+    "admin": "县",
+    "road": "两浙西路",
+    "coord_source": [
+      "GeoNames CN 地名库：Wuxi（PPLA2，江苏，id 1790923）"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四 两浙西路·常州（领无锡县）"
     ]
   },
   {
