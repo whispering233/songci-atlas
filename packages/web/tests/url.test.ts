@@ -51,6 +51,23 @@ describe("URL 协议（docs/api/url-protocol.md）", () => {
     expect(parseState("?author=sushi&place=huangzhou")).toEqual({ year: DEFAULT_YEAR, granularity: "all", author: "sushi", place: "huangzhou" });
   });
 
+  it("span 只收窄时间轴：越界夹取、格式错或倒序则忽略", () => {
+    expect(parseState("?span=1080-1101").span).toEqual({ from: 1080, to: 1101 });
+    expect(parseState("?span=abc").span).toBeUndefined();
+    expect(parseState("?span=1080").span).toBeUndefined();
+    expect(parseState("?span=1101-1080").span).toBeUndefined();
+    expect(parseState("?span=100-2000").span).toEqual({ from: 960, to: 1279 });
+    // 顺序：… → stop → span
+    expect(
+      serializeState({ year: 1085, granularity: "year", author: "sushi", place: "huangzhou", stop: 3, span: { from: 1080, to: 1085 } }),
+    ).toBe("?year=1085&granularity=year&author=sushi&place=huangzhou&stop=3&span=1080-1085");
+    expect(parseState(serializeState({ year: 1085, granularity: "all", span: { from: 1080, to: 1085 } }))).toEqual({
+      year: 1085,
+      granularity: "all",
+      span: { from: 1080, to: 1085 },
+    });
+  });
+
   it("年粒度不含 uncertain 站点，十年粒度按区间相交判定", () => {
     const uncertain = stop({ precision: "uncertain" });
     expect(isStopVisible(uncertain, { year: 1082, granularity: "year" })).toBe(false);

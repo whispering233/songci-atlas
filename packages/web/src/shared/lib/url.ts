@@ -8,6 +8,8 @@ export interface AtlasState {
   author?: string;
   place?: string;
   stop?: number;
+  /** 时间轴可见区间（url-protocol.md §1），只约束滑杆范围，不改 year */
+  span?: { from: number; to: number };
 }
 
 /** 首屏默认年：苏轼黄州段（数据密度峰值），待全量数据后再按站点数排序选 */
@@ -19,6 +21,16 @@ export const YEAR_MAX = 1279;
 const GRANULARITIES: Granularity[] = ["year", "decade", "all"];
 
 const clampYear = (value: number) => Math.min(YEAR_MAX, Math.max(YEAR_MIN, Math.round(value)));
+
+/** `span=from-to`：两端夹到 960–1279；格式错或倒序时整条忽略（url-protocol.md §3） */
+function parseSpan(raw: string | null): { from: number; to: number } | undefined {
+  if (!raw) return undefined;
+  const [rawFrom, rawTo] = raw.split("-").map((part) => Number(part.trim()));
+  if (!Number.isInteger(rawFrom) || !Number.isInteger(rawTo)) return undefined;
+  const from = clampYear(rawFrom);
+  const to = clampYear(rawTo);
+  return from <= to ? { from, to } : undefined;
+}
 
 /** 解析查询串。任何非法值都降级到默认，不抛异常、不白屏（api/url-protocol.md §3） */
 export function parseState(search: string): AtlasState {
@@ -32,16 +44,18 @@ export function parseState(search: string): AtlasState {
   const author = params.get("author")?.trim() || undefined;
   const place = params.get("place")?.trim() || undefined;
   const rawStop = Number(params.get("stop"));
+  const span = parseSpan(params.get("span"));
 
   const state: AtlasState = { year, granularity };
   if (author) state.author = author;
   // author 与 place 同时出现时 author 优先（url-protocol.md §2），place 留给界面做提示
   if (place) state.place = place;
   if (author && Number.isInteger(rawStop) && rawStop >= 1) state.stop = rawStop;
+  if (span) state.span = span;
   return state;
 }
 
-/** 序列化：只写非默认值，保持链接短；顺序固定 year → granularity → author → place → stop */
+/** 序列化：只写非默认值，保持链接短；顺序固定 year → granularity → author → place → stop → span */
 export function serializeState(state: AtlasState): string {
   const parts: string[] = [];
   if (state.year !== DEFAULT_YEAR) parts.push(`year=${state.year}`);
@@ -49,6 +63,7 @@ export function serializeState(state: AtlasState): string {
   if (state.author) parts.push(`author=${state.author}`);
   if (state.place) parts.push(`place=${state.place}`);
   if (state.author && state.stop) parts.push(`stop=${state.stop}`);
+  if (state.span) parts.push(`span=${state.span.from}-${state.span.to}`);
   return parts.length === 0 ? "" : `?${parts.join("&")}`;
 }
 

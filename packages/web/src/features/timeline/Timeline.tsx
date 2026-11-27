@@ -15,6 +15,10 @@ interface Props {
 }
 
 export default function Timeline({ state, stopCount, workCount, onChange }: Props) {
+  // span 只收窄滑杆范围，不改当前年份（docs/api/url-protocol.md §2）
+  const min = state.span?.from ?? YEAR_MIN;
+  const max = state.span?.to ?? YEAR_MAX;
+  const value = Math.min(Math.max(state.year, min), max);
   return (
     <section className={styles.bar} aria-label="时间轴">
       <div className={styles.grain} role="group" aria-label="时间粒度">
@@ -36,19 +40,28 @@ export default function Timeline({ state, stopCount, workCount, onChange }: Prop
         <input
           className={styles.range}
           type="range"
-          min={YEAR_MIN}
-          max={YEAR_MAX}
+          min={min}
+          max={max}
           step={1}
-          value={state.year}
+          value={value}
           aria-label="年代"
           onChange={(event) => onChange({ year: Number(event.target.value) })}
         />
         <div className={styles.ticks} aria-hidden="true">
-          <span>960</span>
-          <span>1060</span>
-          <span>1127</span>
-          <span>1180</span>
-          <span>1279</span>
+          {state.span ? (
+            <>
+              <span>{state.span.from}</span>
+              <span>{state.span.to}</span>
+            </>
+          ) : (
+            <>
+              <span>960</span>
+              <span>1060</span>
+              <span>1127</span>
+              <span>1180</span>
+              <span>1279</span>
+            </>
+          )}
         </div>
       </div>
 
