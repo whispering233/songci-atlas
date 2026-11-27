@@ -42,7 +42,7 @@ const ssrRoot = join(webRoot, "dist-ssr");
 const ROOT_PREFIX = "../../";
 /** 词牌索引页在 `rhythmic/`，从两层深的页面回它要多带一段目录 */
 const RHYTHMIC_INDEX_FROM_PAGE = `${ROOT_PREFIX}rhythmic/`;
-/** 词牌索引页本身只有一层深（`rhythmic/index.html`） */
+/** 索引页本身只有一层深（`rhythmic/index.html`、`author/index.html`） */
 const INDEX_PAGE_PREFIX = "../";
 /** 内容页样式表的 manifest 键：与 vite.config.ts 的 input 源文件一一对应 */
 const CONTENT_CSS_SOURCE = "src/content/content.css";

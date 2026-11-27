@@ -9,7 +9,7 @@
 | [`design/00-master-design.md`](design/00-master-design.md) | 定位、需求、数据口径、D1–D12 决策记录、风险 |
 | [`design/10-data.md`](design/10-data.md) | 数据分层、实体关系、精度与出处规则、校对流程 |
 | [`design/20-map.md`](design/20-map.md) | 底图分层、视觉资产、时空联动、交互与注记、移动端 |
-| [`design/30-content-pages.md`](design/30-content-pages.md) | 词人页与词牌索引：页面清单、零 JS 渲染、与地图页边界、验收 |
+| [`design/30-content-pages.md`](design/30-content-pages.md) | 内容页（词人 / 词牌 / 索引）、零 JS 渲染、全站导航与发现路径、验收 |
 | [`design/architecture.md`](design/architecture.md) | 技术栈、分包方案、包依赖链、三条分层铁律 |
 | [`design/backlog.md`](design/backlog.md) | 未排期项（内容 / 功能 / 工程待办）与明确不做项 |
 | [`design/build.md`](design/build.md) | 环境、命令、检查链（含测试流程）、构建产物、部署与发布检查单 |
