@@ -57,11 +57,12 @@ typecheck → lint → unit test → validate-data → build
 
 | 项 | 配置 |
 | :--- | :--- |
-| 平台 | Cloudflare Pages |
-| 模式 | **Direct Upload**（关闭 Git 集成），由 GitHub Actions 上传产物 |
-| secrets | `CF_API_TOKEN`、`CF_ACCOUNT_ID`；仓库变量 `CF_PAGES_PROJECT`（Pages 项目名） |
-| 发布触发 | 主分支 push |
-| 回滚 | 重新发布上一个 commit 的产物；不使用平台侧回滚 |
+| 平台 | **GitHub Pages**（项目站点，挂在 `/<repo>/` 下；Cloudflare Pages 待稳定后再评估） |
+| 模式 | Actions 构建 → `upload-pages-artifact` → `deploy-pages`；仓库 Settings → Pages 的 Source 选 **GitHub Actions** |
+| secrets | 无。`deploy` 用仓库自带 `GITHUB_TOKEN` 与 `pages` / `id-token` 权限；不需要任何仓库变量 |
+| 路径 | 构建用相对 base（`base: "./"`），资源与数据一律相对路径，换挂载路径不用改配置 |
+| 发布触发 | 主分支 push 或手动 `workflow_dispatch` |
+| 回滚 | 对上一个 commit 重跑 `deploy` 工作流 |
 
 ## 6. 工作流
 

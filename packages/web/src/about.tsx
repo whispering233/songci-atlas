@@ -142,7 +142,7 @@ export default function About() {
       </p>
 
       <p className={styles.footer}>
-        <a className={styles.link} href="/">
+        <a className={styles.link} href="./">
           返回舆图
         </a>
       </p>

@@ -6,6 +6,8 @@ import { fileURLToPath, URL } from "node:url";
 const entry = (name: string) => fileURLToPath(new URL(name, import.meta.url));
 
 export default defineConfig({
+  // 相对 base：GitHub Pages 项目站点挂在 /<repo>/ 下，根路径与子路径都能跑
+  base: "./",
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: { "@": entry("./src") },

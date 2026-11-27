@@ -109,7 +109,7 @@ export default function App() {
         <p className={styles.subtitle}>
           {author ? `${author.name}\u3000${author.bio_short ?? ""}` : "拖动时间轴，看某个年代散落在宋境上的词。"}
         </p>
-        <a className={styles.link} href="/about.html">
+        <a className={styles.link} href="about.html">
           数据出处与许可
         </a>
       </header>

@@ -14,7 +14,8 @@ const toLatLngs = (flat: number[]): L.LatLngTuple[] => {
 };
 
 const fetchJson = async <T,>(name: string, fallback: T): Promise<T> => {
-  const response = await fetch(`/assets/${name}`);
+  // 相对路径：页面挂在哪一级目录都能取到同级的 assets/
+  const response = await fetch(`assets/${name}`);
   if (!response.ok) return fallback;
   return (await response.json()) as T;
 };
@@ -75,7 +76,7 @@ export default function MapCanvas({ stops, state, authorName, selectedId, onSele
     const ink = token("--color-ink");
     const land = token("--color-land");
 
-    L.imageOverlay("/assets/terrain-1792.webp", IMAGE_BOUNDS, {
+    L.imageOverlay("assets/terrain-1792.webp", IMAGE_BOUNDS, {
       className: styles.terrain,
       interactive: false,
     }).addTo(map);

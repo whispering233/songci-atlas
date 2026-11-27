@@ -12,7 +12,7 @@
 | 地图 | Leaflet（自托管，不用 CDN） | 数据量小；纸感、墨线、竖排文字恰是 DOM 层强项 |
 | 测试 | vitest | 与 Vite 同源，零额外配置摩擦 |
 | 校验 | 自写数据校验脚本 + ESLint | 数据错误是本项目主要 bug 来源 |
-| 托管 | Cloudflare Pages（Direct Upload） | 纯静态、全球 CDN、无运行时 |
+| 托管 | GitHub Pages（Actions 发布）；Cloudflare 待稳定后评估 | 纯静态、零额外账号；无 CDN 调优与平台侧回滚 |
 
 **不做的事**：不引入服务端、不引入数据库、不引入 SSR 框架、不引入组件库、不使用地图 CDN。
 

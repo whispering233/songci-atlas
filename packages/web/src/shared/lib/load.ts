@@ -1,7 +1,7 @@
 import type { Dataset } from "@/shared/types/data";
 
 /** 并行取三份数据；缺失文件当作空集合（与校验脚本一致） */
-export async function loadDataset(base = "/data"): Promise<Dataset> {
+export async function loadDataset(base = "data"): Promise<Dataset> {
   const read = async <T>(name: string, fallback: T): Promise<T> => {
     const response = await fetch(`${base}/${name}`);
     if (!response.ok) {
