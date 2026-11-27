@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && vite build -c vite.content.config.ts && tsx scripts/build-content.ts",
     "preview": "vite preview",
     "test": "vitest run --passWithNoTests",
     "validate:data": "tsx scripts/validate-data.ts",
     "bake:map": "tsx scripts/bake/bake.ts",
+    "build:content": "tsx scripts/build-content.ts",
     "sync:data": "tsx scripts/sync-data.ts",
     "predev": "tsx scripts/sync-data.ts",
     "prebuild": "tsx scripts/sync-data.ts"
