@@ -12,7 +12,8 @@ export interface AtlasState {
   span?: { from: number; to: number };
 }
 
-/** 首屏默认年：苏轼黄州段（数据密度峰值），待全量数据后再按站点数排序选 */
+// 首屏默认年：苏轼黄州段（元丰五年，赤壁怀古那组），作为叙事起点。
+// 默认粒度是「全宋」，首屏本来就不会空，这个年份只决定滑杆初始位置与年视图的落点。
 export const DEFAULT_YEAR = 1082;
 /** 首屏默认粒度取「全宋」：稀疏数据下按年切片只剩一个点，看不到轨迹 */
 export const DEFAULT_GRANULARITY: Granularity = "all";
