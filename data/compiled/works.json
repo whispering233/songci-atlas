@@ -348,5 +348,255 @@
       "《東坡詞》四庫本 KR4j0005 卷1",
       "编年：通行系年（邹同庆、王宗堂《苏轼词编年校注》一系），待与原本核对"
     ]
+  },
+  {
+    "id": "liqingzhao-nc-01",
+    "author": "liqingzhao",
+    "rhythmic": "凤凰台上忆吹箫",
+    "rhythmic_raw": "鳳凰臺上憶吹簫",
+    "preface": "閨情",
+    "text": "香冷金猊被翻紅浪起来慵自梳頭任寶奩塵滿日上簾鈎生怕離懐别苦多少事欲説還休新来痩非干病酒不是悲秋　休休這回去也千萬遍陽闗也則難留念武陵人逺煙鎖秦樓惟有樓前流水應念我終日凝眸凝眸處從今又添一段新愁",
+    "precision": "uncertain",
+    "source": [
+      "《漱玉詞》四庫本 KR4j0027 卷1",
+      "未编年：底本无小序年月，通行辑本亦无自证年份，故不系年、不系地"
+    ],
+    "reviewed": false,
+    "note": "未编年：通行系于北宋末夫妇别离时，然无小序或旁证可定年，诸家系年不一，故不系年、不系地"
+  },
+  {
+    "id": "liqingzhao-nc-02",
+    "author": "liqingzhao",
+    "rhythmic": "声声慢",
+    "rhythmic_raw": "聲聲慢",
+    "preface": "秋情",
+    "text": "㝷㝷覓覓冷冷清清凄凄慘慘戚戚乍煖還寒時候最難將息三杯兩盞淡酒怎敵他曉来風急雁過也正傷心却是舊時相識　滿地黄花堆積憔悴損如今有誰堪摘守着牕兒獨自怎生得黒梧桐更兼細雨到黄昏㸃㸃滴滴這次第怎一箇愁字了得",
+    "precision": "uncertain",
+    "source": [
+      "《漱玉詞》四庫本 KR4j0027 卷1",
+      "未编年：底本无小序年月，通行辑本亦无自证年份，故不系年、不系地"
+    ],
+    "reviewed": false,
+    "note": "未编年：系年聚讼，有南渡后（建炎、绍兴间）与北宋末两说；无自证年份，不系地不定年"
+  },
+  {
+    "id": "liqingzhao-nc-03",
+    "author": "liqingzhao",
+    "rhythmic": "壶中天慢",
+    "rhythmic_raw": "壺中天慢",
+    "preface": "春情",
+    "text": "蕭條庭院又斜風細雨重門須閉寵柳嬌花寒食近種種惱人天氣險韻詩成扶頭酒醒别是閒滋味征鴻過盡萬千心事難寄　樓上㡬日春寒簾垂四面玉欄杆慵倚被冷香銷新夢覺不許愁人不起清露晨流新桐初引多少遊春意日髙煙斂更看今日晴未",
+    "precision": "uncertain",
+    "source": [
+      "《漱玉詞》四庫本 KR4j0027 卷1",
+      "未编年：底本无小序年月，通行辑本亦无自证年份，故不系年、不系地"
+    ],
+    "reviewed": false,
+    "note": "未编年：或系建炎三年江宁，或系北宋末汴京，两说并存；不系地不定年"
+  },
+  {
+    "id": "liqingzhao-nc-04",
+    "author": "liqingzhao",
+    "rhythmic": "渔家傲",
+    "rhythmic_raw": "漁家傲",
+    "preface": "記夢",
+    "text": "天接雲濤連曉霧星河欲轉千帆舞彷彿夢魂歸帝所聞天語殷勤問我歸何處　我報路長嗟日暮學詩謾有驚人句九萬里風鵬正舉風休住蓬舟吹取三山去",
+    "precision": "uncertain",
+    "source": [
+      "《漱玉詞》四庫本 KR4j0027 卷1",
+      "未编年：底本无小序年月，通行辑本亦无自证年份，故不系年、不系地"
+    ],
+    "reviewed": false,
+    "note": "未编年：或据「天接云涛」系建炎四年海上舟中，或系青州屏居时，两说并存；不系地不定年"
+  },
+  {
+    "id": "liqingzhao-nc-05",
+    "author": "liqingzhao",
+    "rhythmic": "一剪梅",
+    "preface": "别愁",
+    "text": "紅藕香殘玉簟秋輕解羅裳獨上蘭舟雲中誰寄錦書來鴈字回時月滿西樓花自飄零水自流一種相思兩處閑愁此情無計可消除才下眉頭却上心頭",
+    "precision": "uncertain",
+    "source": [
+      "《漱玉詞》四庫本 KR4j0027 卷1",
+      "未编年：底本无小序年月，通行辑本亦无自证年份，故不系年、不系地"
+    ],
+    "reviewed": false,
+    "note": "未编年：通行系于早年夫妇别离时，年份无确证；不系地不定年"
+  },
+  {
+    "id": "liqingzhao-nc-06",
+    "author": "liqingzhao",
+    "rhythmic": "如梦令",
+    "rhythmic_raw": "如夢令",
+    "preface": "酒興",
+    "text": "常記溪亭日暮沈醉不知歸路興盡晚回舟誤入藕花深處爭渡爭渡驚起一行鷗鷺",
+    "precision": "uncertain",
+    "source": [
+      "《漱玉詞》四庫本 KR4j0027 卷1",
+      "未编年：底本无小序年月，通行辑本亦无自证年份，故不系年、不系地"
+    ],
+    "reviewed": false,
+    "note": "未编年：写少女游赏，通行系于婚前；「溪亭」所在亦有异说，年不可考；不系地不定年"
+  },
+  {
+    "id": "liqingzhao-nc-07",
+    "author": "liqingzhao",
+    "rhythmic": "如梦令",
+    "rhythmic_raw": "如夢令",
+    "text": "昨夜雨踈風驟濃睡不消殘酒試問巻簾人却道海棠依舊知否知否應是綠肥紅瘦",
+    "precision": "uncertain",
+    "source": [
+      "《漱玉詞》四庫本 KR4j0027 卷1",
+      "未编年：底本无小序年月，通行辑本亦无自证年份，故不系年、不系地"
+    ],
+    "reviewed": false,
+    "note": "未编年：通行系于早年汴京，年不可考；不系地不定年"
+  },
+  {
+    "id": "liqingzhao-nc-08",
+    "author": "liqingzhao",
+    "rhythmic": "醉花阴",
+    "rhythmic_raw": "醉花隂",
+    "preface": "九日",
+    "text": "薄霧濃雲愁永晝瑞腦銷金獸時節又重陽玉枕紗厨半夜凉初透　東籬把酒黄昏後有暗香盈䄂莫道不消魂簾巻西風人似黄花瘦",
+    "precision": "uncertain",
+    "source": [
+      "《漱玉詞》四庫本 KR4j0027 卷1",
+      "未编年：底本无小序年月，通行辑本亦无自证年份，故不系年、不系地"
+    ],
+    "reviewed": false,
+    "note": "未编年：系年存异说，有崇宁间、大观二年、宣和二年数说；不系地不定年"
+  },
+  {
+    "id": "liqingzhao-nc-09",
+    "author": "liqingzhao",
+    "rhythmic": "怨王孙",
+    "rhythmic_raw": "怨王孫",
+    "preface": "春暮",
+    "text": "夢斷漏悄愁濃酒惱寳枕生寒翠屏向曉門外誰掃殘紅夜來風　玉簫聲斷人何處春又去忍把歸期負此情此恨此際擬託行雲問東君",
+    "precision": "uncertain",
+    "source": [
+      "《漱玉詞》四庫本 KR4j0027 卷1",
+      "未编年：底本无小序年月，通行辑本亦无自证年份，故不系年、不系地"
+    ],
+    "reviewed": false,
+    "note": "未编年：年不可考；二首《怨王孙》有辑本疑非李清照作，底本既收，存而不系年"
+  },
+  {
+    "id": "liqingzhao-nc-10",
+    "author": "liqingzhao",
+    "rhythmic": "怨王孙",
+    "rhythmic_raw": "怨王孫",
+    "stop": "liqingzhao-kaifeng-1101",
+    "preface": "春暮",
+    "text": "帝里春晚重門深院草綠堦前暮天雁斷樓上遠信誰傳恨綿綿　多情自是多沾惹難𢬵捨又是寒食也鞦韆巷陌人靜皎月初斜浸梨花",
+    "precision": "uncertain",
+    "source": [
+      "《漱玉詞》四庫本 KR4j0027 卷1",
+      "系地：词中「帝里」指汴京（内证）；年不可考"
+    ],
+    "reviewed": false,
+    "note": "只系地不定年：词中「帝里」指汴京，为系地内证；具体年份不可考，归属亦有异说"
+  },
+  {
+    "id": "liqingzhao-nc-11",
+    "author": "liqingzhao",
+    "rhythmic": "蝶恋花",
+    "rhythmic_raw": "蝶戀花",
+    "preface": "離情",
+    "text": "暖雨和風初破凍柳潤梅輕巳覺春心動酒意詩情誰與共淚融殘粉花鈿重　乍試夾衣金縷縫山枕欹斜枕損釵頭鳳獨抱濃愁無好夢夜䦨猶剪燈花弄",
+    "precision": "uncertain",
+    "source": [
+      "《漱玉詞》四庫本 KR4j0027 卷1",
+      "未编年：底本无小序年月，通行辑本亦无自证年份，故不系年、不系地"
+    ],
+    "reviewed": false,
+    "note": "未编年：通行系于早年夫妇别离时，年份无确证；不系地不定年"
+  },
+  {
+    "id": "liqingzhao-nc-12",
+    "author": "liqingzhao",
+    "rhythmic": "浣溪沙",
+    "preface": "春暮",
+    "text": "樓上晴天碧四垂樓前芳草接天涯勸君莫上最髙梯　新笋看成堂下竹落花都上燕巢泥忍聽林表杜䳌啼",
+    "precision": "uncertain",
+    "source": [
+      "《漱玉詞》四庫本 KR4j0027 卷1",
+      "未编年：底本无小序年月，通行辑本亦无自证年份，故不系年、不系地"
+    ],
+    "reviewed": false,
+    "note": "未编年：地与时均无内证；不系地不定年"
+  },
+  {
+    "id": "liqingzhao-nc-13",
+    "author": "liqingzhao",
+    "rhythmic": "浣溪沙",
+    "text": "髻子傷春懶更梳晚風庭院落梅初淡雲來徃月疎疎　玉鴨薰爐閑瑞腦朱櫻斗帳掩流蘇通犀還解辟寒無",
+    "precision": "uncertain",
+    "source": [
+      "《漱玉詞》四庫本 KR4j0027 卷1",
+      "未编年：底本无小序年月，通行辑本亦无自证年份，故不系年、不系地"
+    ],
+    "reviewed": false,
+    "note": "未编年：地与时均无内证；不系地不定年"
+  },
+  {
+    "id": "liqingzhao-nc-14",
+    "author": "liqingzhao",
+    "rhythmic": "浣溪沙",
+    "text": "繡面芙蓉一笑開斜飛寳鴨襯香腮眼波纔動被人猜　一面風情深有韻半牋嬌恨寄幽懐月移花影約重來",
+    "precision": "uncertain",
+    "source": [
+      "《漱玉詞》四庫本 KR4j0027 卷1",
+      "未编年：底本无小序年月，通行辑本亦无自证年份，故不系年、不系地"
+    ],
+    "reviewed": false,
+    "note": "未编年：有辑本疑非李清照作，系年亦无考；不系地不定年"
+  },
+  {
+    "id": "liqingzhao-1135-15",
+    "author": "liqingzhao",
+    "rhythmic": "武陵春",
+    "stop": "liqingzhao-wuzhou-1134",
+    "preface": "春晚",
+    "text": "風住塵香花巳盡日晚倦梳頭物是人非事事休欲語淚先流　聞説雙溪春尚好也擬泛輕舟只恐雙溪舴艋舟載不動許多愁",
+    "year": 1135,
+    "precision": "year",
+    "source": [
+      "《漱玉詞》四庫本 KR4j0027 卷1",
+      "系地：词中「双溪」在婺州金华（内证）",
+      "编年：通行系年（王仲闻《李清照集校注》一系），绍兴五年避地金华作"
+    ],
+    "reviewed": false,
+    "note": "系地据词中「双溪」在婺州金华；系年取通行说（绍兴五年避地金华作），另有系绍兴四年者，相差一年，两说均在婺州站内"
+  },
+  {
+    "id": "liqingzhao-nc-16",
+    "author": "liqingzhao",
+    "rhythmic": "点绛唇",
+    "rhythmic_raw": "㸃絳唇",
+    "preface": "閨思",
+    "text": "寂莫深閨柔腸一寸愁千縷惜春春去㡬㸃催花雨倚遍䦨干秪是無情緒人何處連天芳草望斷歸來路",
+    "precision": "uncertain",
+    "source": [
+      "《漱玉詞》四庫本 KR4j0027 卷1",
+      "未编年：底本无小序年月，通行辑本亦无自证年份，故不系年、不系地"
+    ],
+    "reviewed": false,
+    "note": "未编年：或系早年，或系南渡后，系年存异说；不系地不定年"
+  },
+  {
+    "id": "liqingzhao-nc-17",
+    "author": "liqingzhao",
+    "rhythmic": "雨中花",
+    "preface": "閨情",
+    "text": "素約小腰身不奈傷春疎梅影下晩粧新裊裊娉婷何様似一縷輕雲　歌巧動朱唇字字嬌嗔桃花深徑一通津悵望瑤臺清夜月還送歸輪",
+    "precision": "uncertain",
+    "source": [
+      "《漱玉詞》四庫本 KR4j0027 卷1",
+      "未编年：底本无小序年月，通行辑本亦无自证年份，故不系年、不系地"
+    ],
+    "reviewed": false,
+    "note": "未编年：有辑本疑非李清照作；系年无考，不系地不定年"
   }
 ]

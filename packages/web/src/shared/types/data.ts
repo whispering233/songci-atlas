@@ -78,6 +78,8 @@ export interface Work {
   /** 缺失 = 未系地（schema §5 作品三态）；未系地时 year 须缺失、precision 须为 uncertain */
   stop?: string;
   rhythmic: string;
+  /** 底本原字（如《鷓鴣天》）；与 rhythmic 不同时页面注明「底本作…」 */
+  rhythmic_raw?: string;
   /** 宫调，如「中吕宫」；仅部分词集（如白石）标注，四库本写在词牌之后 */
   mode?: string;
   /** 小序；四库本需人工切分，不含校记与宫调 */

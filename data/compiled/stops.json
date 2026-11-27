@@ -206,5 +206,101 @@
     "source": [
       "《宋史》卷338 苏轼传"
     ]
+  },
+  {
+    "id": "liqingzhao-kaifeng-1101",
+    "place": "kaifengfu",
+    "from": 1101,
+    "to": 1107,
+    "kind": "居所",
+    "note": "建中靖国元年归赵氏，时赵明诚为太学生，家在汴京，夫妇质衣市碑文于相国寺；大观元年赵挺之卒，家属离京；屏居青州自次年起，故止于 1107",
+    "author": "liqingzhao",
+    "precision": "year",
+    "source": [
+      "李清照《金石录后序》"
+    ]
+  },
+  {
+    "id": "liqingzhao-qingzhou-1108",
+    "place": "qingzhou",
+    "from": 1108,
+    "to": 1120,
+    "kind": "居所",
+    "note": "赵挺之卒后屏居青州乡里，《金石录后序》称「屏居乡里十年」（约数）；起止依通行年谱（大观二年至宣和二年），止于赵明诚起知莱州",
+    "author": "liqingzhao",
+    "precision": "year",
+    "source": [
+      "李清照《金石录后序》",
+      "编年：通行年谱（王仲闻《李清照集校注》所附事迹编年一系），待与原本核对"
+    ]
+  },
+  {
+    "id": "liqingzhao-laizhou-1121",
+    "place": "laizhou",
+    "from": 1121,
+    "to": 1123,
+    "kind": "居所",
+    "note": "宣和三年赵明诚知莱州，李清照于是年八月到莱（《感怀》诗序「宣和辛丑八月十日到莱」）；宣和五年赵明诚移知淄州，止年依通行年谱，诸家系年略有出入",
+    "author": "liqingzhao",
+    "precision": "year",
+    "source": [
+      "李清照《感怀》诗序",
+      "编年：通行年谱（王仲闻《李清照集校注》所附事迹编年一系），待与原本核对"
+    ]
+  },
+  {
+    "id": "liqingzhao-jiangning-1128",
+    "place": "jiangningfu",
+    "from": 1128,
+    "to": 1129,
+    "kind": "居所",
+    "note": "建炎二年（1128）居江宁，时赵明诚起复知建康府；三年三月罢任，八月赵明诚卒于建康，此后浮江避兵",
+    "author": "liqingzhao",
+    "precision": "year",
+    "source": [
+      "李清照《金石录后序》"
+    ]
+  },
+  {
+    "id": "liqingzhao-yuezhou_zhe-1130",
+    "place": "yuezhou_zhe",
+    "from": 1130,
+    "to": 1131,
+    "kind": "居所",
+    "note": "建炎三年冬金人南侵，浮海奔行朝后「又之越」，寓会稽土民钟氏舍，藏书五簏被盗即在此；起止依通行年谱",
+    "author": "liqingzhao",
+    "precision": "year",
+    "source": [
+      "李清照《金石录后序》",
+      "编年：通行年谱（王仲闻《李清照集校注》所附事迹编年一系），待与原本核对"
+    ]
+  },
+  {
+    "id": "liqingzhao-hangzhou-1132",
+    "place": "hangzhou",
+    "from": 1132,
+    "to": 1134,
+    "kind": "居所",
+    "note": "《金石录后序》记「壬子，又赴杭」，后序即署绍兴二年；绍兴四年金与伪齐南侵，江浙避兵，遂去临安",
+    "author": "liqingzhao",
+    "precision": "year",
+    "source": [
+      "李清照《金石录后序》",
+      "编年：通行年谱（王仲闻《李清照集校注》所附事迹编年一系），待与原本核对"
+    ]
+  },
+  {
+    "id": "liqingzhao-wuzhou-1134",
+    "place": "wuzhou",
+    "from": 1134,
+    "to": 1135,
+    "kind": "居所",
+    "note": "绍兴四年避地婺州金华；《武陵春》「闻说双溪春尚好」，双溪在金华，为集中可据内证定地之作",
+    "author": "liqingzhao",
+    "precision": "year",
+    "source": [
+      "李清照《武陵春》词",
+      "编年：通行年谱（王仲闻《李清照集校注》所附事迹编年一系），待与原本核对"
+    ]
   }
 ]
