@@ -115,17 +115,44 @@ export default function App() {
   return (
     <div className={styles.shell}>
       <header className={styles.masthead}>
-        <h1 className={styles.title}>宋词舆图</h1>
+        <div className={styles.brand}>
+          <h1 className={styles.title}>宋词舆图</h1>
+          {author && (
+            <button
+              type="button"
+              className={styles.scope}
+              onClick={() => update({ author: undefined })}
+              aria-label={`取消只看${author.name}，回到全部词人`}
+              title="回到全部词人"
+            >
+              <span className={styles.scopeName}>{author.name}</span>
+              <span className={styles.scopeCross} aria-hidden="true">
+                ×
+              </span>
+            </button>
+          )}
+        </div>
         <p className={styles.subtitle}>
           {author
-            ? `${author.name}\u3000${author.bio_short ?? ""}`
+            ? (author.bio_short ?? "")
             : state.author
               ? `未收录该词人：${state.author}`
               : "拖动时间轴，看某个年代散落在宋境上的词。"}
         </p>
-        <a className={styles.link} href="about.html">
-          数据出处与许可
-        </a>
+        <nav className={styles.nav} aria-label="站内导航">
+          <span className={styles.navLink} aria-current="page">
+            舆图
+          </span>
+          <a className={styles.navLink} href="author/">
+            词人
+          </a>
+          <a className={styles.navLink} href="rhythmic/">
+            词牌
+          </a>
+          <a className={styles.navLink} href="about.html">
+            关于
+          </a>
+        </nav>
       </header>
 
       <main className={styles.stage}>

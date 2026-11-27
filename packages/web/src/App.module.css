@@ -34,12 +34,61 @@
   white-space: nowrap;
 }
 
-.link {
-  color: var(--color-cinnabar);
-  font-size: var(--text-note);
-  text-decoration: none;
-  border-bottom: 1px solid currentColor;
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
   white-space: nowrap;
+}
+
+/* 单人视图的作用域标记：点一下回到跨作者分布（以前 ?author= 是不可退出的单向门） */
+.scope {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  padding: 0.05rem 0.45rem;
+  border: 1px solid var(--color-cinnabar);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--color-cinnabar);
+  font-family: inherit;
+  font-size: var(--text-note);
+  line-height: var(--leading-ui);
+  cursor: pointer;
+}
+
+.scope:hover,
+.scope:focus-visible {
+  background: var(--color-cinnabar);
+  color: var(--color-paper);
+}
+
+.scopeCross {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.nav {
+  display: flex;
+  gap: 1rem;
+  font-size: var(--text-note);
+  white-space: nowrap;
+}
+
+.navLink {
+  color: var(--color-ink-soft);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.navLink:hover,
+.navLink:focus-visible {
+  border-bottom-color: var(--color-cinnabar);
+}
+
+.navLink[aria-current="page"] {
+  color: var(--color-cinnabar);
+  border-bottom-color: var(--color-cinnabar);
 }
 
 /* 桌面：图幅占满左列，右列固定宽放站点与作品 */

@@ -8,6 +8,7 @@ import type {
   AuthorPageData,
   ContentEntry,
   PagePaths,
+  PoetIndexRow,
   RhythmicPageData,
 } from "@/shared/lib/content-pages";
 import type { RhythmicIndexRow } from "@/shared/lib/rhythmics";
@@ -31,6 +32,41 @@ export function Document({ title, paths, children }: DocumentProps) {
       </head>
       <body>{children}</body>
     </html>
+  );
+}
+
+type SiteSection = "poets" | "rhythmics";
+
+/**
+ * 全站顶栏：地图页与内容页共用同一组入口（舆图 / 词人 / 词牌 / 关于）。
+ * 内容页在构建期烤成静态 HTML，所以这里拿不到 history，当前页靠 `section` 参数传进来。
+ */
+function SiteHead({ paths, section }: { paths: PagePaths; section: SiteSection }) {
+  const items: { key: string; label: string; href: string }[] = [
+    { key: "map", label: "舆图", href: paths.rootPrefix },
+    { key: "poets", label: "词人", href: paths.poetsIndexHref },
+    { key: "rhythmics", label: "词牌", href: paths.rhythmicIndexHref },
+    { key: "about", label: "关于", href: paths.aboutHref },
+  ];
+  return (
+    <header className="site__head">
+      <a className="site__brand" href={paths.rootPrefix}>
+        宋词舆图
+      </a>
+      <nav className="site__nav" aria-label="站内导航">
+        {items.map((item) =>
+          item.key === section ? (
+            <a className="site__nav-link" href={item.href} aria-current="page" key={item.key}>
+              {item.label}
+            </a>
+          ) : (
+            <a className="site__nav-link" href={item.href} key={item.key}>
+              {item.label}
+            </a>
+          ),
+        )}
+      </nav>
+    </header>
   );
 }
 
@@ -82,7 +118,7 @@ function Foot({ sources }: { sources?: string[] }) {
   );
 }
 
-function lifespan(data: AuthorPageData): string {
+function lifespan(data: { birth?: number; death?: number }): string {
   if (data.birth !== undefined && data.death !== undefined) return `${data.birth}–${data.death}`;
   if (data.birth !== undefined) return `生 ${data.birth}，卒年待考`;
   if (data.death !== undefined) return `卒 ${data.death}，生年待考`;
@@ -92,15 +128,14 @@ function lifespan(data: AuthorPageData): string {
 export function AuthorPage({ data, paths }: { data: AuthorPageData; paths: PagePaths }) {
   return (
     <Document title={`${data.name} · 宋词舆图`} paths={paths}>
+      <SiteHead paths={paths} section="poets" />
       <main className="content">
         <header className="content__head">
           <h1 className="content__title">{data.name}</h1>
           <p className="content__life">{lifespan(data)}</p>
           {data.bio_short !== undefined && <p className="content__bio">{data.bio_short}</p>}
           <nav className="content__nav">
-            <a href={paths.rootPrefix}>返回舆图</a>
             <a href={`${paths.rootPrefix}?author=${data.id}`}>在地图上重走</a>
-            <a href={paths.rhythmicIndexHref}>词牌索引</a>
           </nav>
         </header>
 
@@ -140,6 +175,7 @@ export function AuthorPage({ data, paths }: { data: AuthorPageData; paths: PageP
 export function RhythmicPage({ data, paths }: { data: RhythmicPageData; paths: PagePaths }) {
   return (
     <Document title={`${data.name} · 词牌 · 宋词舆图`} paths={paths}>
+      <SiteHead paths={paths} section="rhythmics" />
       <main className="content">
         <header className="content__head">
           <h1 className="content__title">{data.name}</h1>
@@ -150,10 +186,6 @@ export function RhythmicPage({ data, paths }: { data: RhythmicPageData; paths: P
             <p className="content__note">底本又作{data.rawSpellings.map((raw) => `《${raw}》`).join("")}。</p>
           )}
           {data.note !== undefined && <p className="content__note">{data.note}。</p>}
-          <nav className="content__nav">
-            <a href={paths.rootPrefix}>返回舆图</a>
-            <a href={paths.rhythmicIndexHref}>词牌索引</a>
-          </nav>
         </header>
 
         {data.groups.map((group) => (
@@ -199,6 +231,7 @@ export function RhythmicIndexPage({ rows, paths }: { rows: RhythmicIndexRow[]; p
 
   return (
     <Document title="词牌索引 · 宋词舆图" paths={paths}>
+      <SiteHead paths={paths} section="rhythmics" />
       <main className="content">
         <header className="content__head">
           <h1 className="content__title">词牌索引</h1>
@@ -208,9 +241,6 @@ export function RhythmicIndexPage({ rows, paths }: { rows: RhythmicIndexRow[]; p
           <p className="content__note">
             {paged.length} 个词牌收录 ≥5 首，可点进详情；其余 {listed.length} 个只在此列名与计数，不内嵌正文。
           </p>
-          <nav className="content__nav">
-            <a href={paths.rootPrefix}>返回舆图</a>
-          </nav>
         </header>
 
         <section className="content__section">
@@ -226,6 +256,69 @@ export function RhythmicIndexPage({ rows, paths }: { rows: RhythmicIndexRow[]; p
           </h2>
           <p className="content__note">收录不足 5 首，暂不单独建页。</p>
           <ul className="content__index">{listed.map(row)}</ul>
+        </section>
+
+        <Foot />
+      </main>
+    </Document>
+  );
+}
+
+/**
+ * 词人索引页（`author/`）：22 家的入口。在此之前词人页之间无互链，
+ * 只能靠搜索引擎或 sitemap 找到，这一页是站内唯一的词人列表。
+ * 分两段：已编年系地（可去地图重走）与只有文本层（只有词作，无行迹）。
+ */
+export function PoetsIndexPage({ rows, paths }: { rows: PoetIndexRow[]; paths: PagePaths }) {
+  const dated = rows.filter((row) => row.datedCount > 0);
+  const textOnly = rows.filter((row) => row.datedCount === 0);
+  const totalDated = rows.reduce((sum, row) => sum + row.datedCount, 0);
+  const totalWorks = rows.reduce((sum, row) => sum + row.datedCount + row.placedUndatedCount + row.undatedCount, 0);
+  const row = (item: PoetIndexRow) => (
+    <li className="content__index-item" key={item.id}>
+      <a className="content__index-link" href={`./${item.id}/`}>
+        {item.name}
+      </a>
+      <span className="content__life-inline">{lifespan(item)}</span>
+      <span className="content__count">
+        {item.datedCount > 0
+          ? `已编年 ${item.datedCount} 首`
+          : item.placedUndatedCount > 0
+            ? `只系地 ${item.placedUndatedCount} 首`
+            : `未编年 ${item.undatedCount} 首`}
+      </span>
+    </li>
+  );
+
+  return (
+    <Document title="词人索引 · 宋词舆图" paths={paths}>
+      <SiteHead paths={paths} section="poets" />
+      <main className="content">
+        <header className="content__head">
+          <h1 className="content__title">词人索引</h1>
+          <p className="content__life">
+            共 {rows.length} 家 · {totalWorks} 首 · 已编年 {totalDated} 首
+          </p>
+          <p className="content__note">
+            底本为四库本词集 22 部，正文不改字。已编年系地的家可点「在地图上重走」；其余只有文本层，作品按词牌列在各自页面。
+          </p>
+        </header>
+
+        {dated.length > 0 && (
+          <section className="content__section">
+            <h2 className="content__heading">
+              已编年系地<span className="content__count">{dated.length} 家</span>
+            </h2>
+            <ul className="content__index">{dated.map(row)}</ul>
+          </section>
+        )}
+
+        <section className="content__section">
+          <h2 className="content__heading">
+            只有文本层<span className="content__count">{textOnly.length} 家</span>
+          </h2>
+          <p className="content__note">尚未编年系地，不投影到地图，只有词作文本。</p>
+          <ul className="content__index">{textOnly.map(row)}</ul>
         </section>
 
         <Foot />

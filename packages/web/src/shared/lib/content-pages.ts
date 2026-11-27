@@ -34,8 +34,45 @@ export interface PagePaths {
   rootPrefix: string;
   /** 样式表路径（含哈希文件名），如 `../../assets/content-3f2a.css` */
   cssHref: string;
-  /** 词牌索引页的相对路径：词人页与词牌页都是两层目录，索引页自己是一层 */
+  /** 词牌索引页的相对路径：内容页是两层目录，两个索引页自己是一层 */
   rhythmicIndexHref: string;
+  /** 词人索引页（`author/`）的相对路径 */
+  poetsIndexHref: string;
+  /** 数据出处页（`about.html`）的相对路径 */
+  aboutHref: string;
+}
+
+/**
+ * 词人索引页的一行。只取列表要用的字段：生卒、三栏计数。
+ * 有编年数据的家（compiled 侧有行）与只有文本层的 18 家共用这一行，靠计数区分。
+ */
+export interface PoetIndexRow {
+  id: string;
+  name: string;
+  birth?: number;
+  death?: number;
+  datedCount: number;
+  placedUndatedCount: number;
+  undatedCount: number;
+}
+
+/**
+ * 索引页排序：先把有编年系地的家按已编年数降序（读者最可能点前面几家），
+ * 其余只有文本层的按 id 字母序。两级内部保持稳定，不因数据微调乱跳。
+ */
+export function buildPoetIndex(pages: AuthorPageData[]): PoetIndexRow[] {
+  const rows = pages.map((page) => ({
+    id: page.id,
+    name: page.name,
+    birth: page.birth,
+    death: page.death,
+    datedCount: page.dated.length,
+    placedUndatedCount: page.placedUndated.length,
+    undatedCount: page.undated.length,
+  }));
+  const dated = rows.filter((row) => row.datedCount > 0).sort((a, b) => b.datedCount - a.datedCount || a.id.localeCompare(b.id));
+  const rest = rows.filter((row) => row.datedCount === 0).sort((a, b) => a.id.localeCompare(b.id));
+  return [...dated, ...rest];
 }
 
 /** 词人页头部所需的最少信息；18 家只有文本层，除 id 与 name 外都缺 */

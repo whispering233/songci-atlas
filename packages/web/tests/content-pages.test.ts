@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   buildAuthorPage,
+  buildPoetIndex,
   buildRhythmicPage,
   mergeAuthorWorks,
   type AuthorInput,
@@ -220,5 +221,32 @@ describe("buildRhythmicPage", () => {
       ["待年", undefined],
       ["未编", undefined],
     ]);
+  });
+});
+
+describe("buildPoetIndex", () => {
+  it("有编年数据的家在前并按已编年数降序，其余按 id 字母序", () => {
+    const rows = buildPoetIndex([
+      pagesOf(input({ profile: { id: "chenyuyi", name: "陈与义" }, textbase: [{ rhythmic: "浣溪沙", text: "甲", source: "底本" }] }))[0],
+      pagesOf(input({ compiled: [work({ id: "a-1" })] }))[0],
+      pagesOf(
+        input({
+          compiled: [work({ id: "b-1", author: "aaa" }), work({ id: "b-2", author: "aaa", stop: "sushi-huangzhou-1080", year: 1080 })],
+          profile: { id: "aaa", name: "甲" },
+        }),
+      )[0],
+      pagesOf(input({ profile: { id: "aak", name: "乙" }, textbase: [{ rhythmic: "浣溪沙", text: "乙", source: "底本" }] }))[0],
+    ]);
+    expect(rows.map((row) => row.id)).toEqual(["aaa", "sushi", "aak", "chenyuyi"]);
+    expect(rows[0].datedCount).toBe(2);
+    expect(rows[1].datedCount).toBe(1);
+    // 只有文本层的两家按 id 排，计数留在未编年栏
+    expect(rows[2].undatedCount).toBe(1);
+  });
+
+  it("只系地待年的家按「未编年」分组，但计数单列", () => {
+    const [row] = buildPoetIndex([pagesOf(input({ compiled: [placedWork()] }))[0]]);
+    expect(row.datedCount).toBe(0);
+    expect(row.placedUndatedCount).toBe(1);
   });
 });

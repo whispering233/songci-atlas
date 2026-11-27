@@ -14,6 +14,7 @@ import { gzipSync } from "node:zlib";
 import { AUTHOR_NAMES } from "@/content/author-names";
 import {
   buildAuthorPage,
+  buildPoetIndex,
   buildRhythmicPage,
   type AuthorInput,
   type AuthorPageData,
@@ -150,12 +151,17 @@ const pagePaths: PagePaths = {
   rootPrefix: ROOT_PREFIX,
   cssHref: `${ROOT_PREFIX}${styleFile}`,
   rhythmicIndexHref: RHYTHMIC_INDEX_FROM_PAGE,
+  poetsIndexHref: `${ROOT_PREFIX}author/`,
+  aboutHref: `${ROOT_PREFIX}about.html`,
 };
-const indexPaths: PagePaths = {
+/** 一层深的索引页（`rhythmic/` 与 `author/`）：回自己要 `./`，回对方要多带一段目录 */
+const indexPathFor = (self: "poets" | "rhythmics"): PagePaths => ({
   rootPrefix: INDEX_PAGE_PREFIX,
   cssHref: `${INDEX_PAGE_PREFIX}${styleFile}`,
-  rhythmicIndexHref: "./",
-};
+  rhythmicIndexHref: self === "rhythmics" ? "./" : `${INDEX_PAGE_PREFIX}rhythmic/`,
+  poetsIndexHref: self === "poets" ? "./" : `${INDEX_PAGE_PREFIX}author/`,
+  aboutHref: `${INDEX_PAGE_PREFIX}about.html`,
+});
 
 const pages: WrittenPage[] = [];
 /** 站内可达性清单：sitemap.xml 与自检都从这里取 */
@@ -171,18 +177,30 @@ for (const input of inputs) {
   sitemap.push(`author/${data.id}/`);
 }
 
-// 2) 词牌索引页：只列词牌名、收录数与作者数，正文一律不进
+// 2) 词人索引页：站内唯一的词人列表（22 家的入口）。
+//    在此之前地图页与词人页互不相通，读者只能靠搜索引擎或 sitemap 找到某个词人。
+const poetRows = buildPoetIndex(authorPages);
+pages.push(
+  await writePage(
+    "author",
+    ssr.renderPoetsIndexPage(poetRows, indexPathFor("poets")),
+    `${poetRows.length} 家（已编年系地 ${poetRows.filter((row) => row.datedCount > 0).length} 家）`,
+  ),
+);
+sitemap.push("author/");
+
+// 3) 词牌索引页：只列词牌名、收录数与作者数，正文一律不进
 const indexRows: RhythmicIndexRow[] = buildRhythmicIndex(entries, authorPages);
 pages.push(
   await writePage(
     "rhythmic",
-    ssr.renderRhythmicIndexPage(indexRows, indexPaths),
+    ssr.renderRhythmicIndexPage(indexRows, indexPathFor("rhythmics")),
     `${indexRows.length} 个词牌（≥5 首 ${indexRows.filter((row) => row.pageWorthy).length} 个可点进详情）`,
   ),
 );
 sitemap.push("rhythmic/");
 
-// 3) 词牌页：只给达到门槛的词牌建页，全部从算好的词人页取数，不重复合并
+// 4) 词牌页：只给达到门槛的词牌建页，全部从算好的词人页取数，不重复合并
 for (const spec of specs) {
   const entry = entries.find((item) => item.slug === spec.slug);
   if (entry === undefined || entry.count < 5) continue;
@@ -222,6 +240,6 @@ for (const page of pages) {
 }
 const largest = pages.reduce((max, page) => (page.bytes > max.bytes ? page : max), pages[0]);
 console.log(
-  `[content] ${pages.length} 页 = 词人 ${authorPages.length} + 词牌 ${indexCount} + 索引 1 · sitemap ${sitemap.length} 条 · 样式表 ${styleFile}`,
+  `[content] ${pages.length} 页 = 词人 ${authorPages.length} + 词牌 ${indexCount} + 索引 2 · sitemap ${sitemap.length} 条 · 样式表 ${styleFile}`,
 );
 console.log(`[content] 最大单页 ${largest.path} ${kilobytes(largest.bytes)}（gzip ${kilobytes(largest.gzipBytes)}）`);

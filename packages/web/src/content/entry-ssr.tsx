@@ -4,9 +4,9 @@
  * 页面组件只吃纯数据、不碰 DOM，所以 renderToStaticMarkup 不需要浏览器环境。
  */
 import { renderToStaticMarkup } from "react-dom/server";
-import type { AuthorPageData, PagePaths, RhythmicPageData } from "@/shared/lib/content-pages";
+import type { AuthorPageData, PagePaths, PoetIndexRow, RhythmicPageData } from "@/shared/lib/content-pages";
 import type { RhythmicIndexRow } from "@/shared/lib/rhythmics";
-import { AuthorPage, RhythmicIndexPage, RhythmicPage } from "@/content/pages";
+import { AuthorPage, PoetsIndexPage, RhythmicIndexPage, RhythmicPage } from "@/content/pages";
 
 /** renderToStaticMarkup 不输出 doctype，自己补 */
 const withDoctype = (markup: string): string => `<!doctype html>\n${markup}\n`;
@@ -21,4 +21,8 @@ export function renderRhythmicPage(data: RhythmicPageData, paths: PagePaths): st
 
 export function renderRhythmicIndexPage(rows: RhythmicIndexRow[], paths: PagePaths): string {
   return withDoctype(renderToStaticMarkup(<RhythmicIndexPage rows={rows} paths={paths} />));
+}
+
+export function renderPoetsIndexPage(rows: PoetIndexRow[], paths: PagePaths): string {
+  return withDoctype(renderToStaticMarkup(<PoetsIndexPage rows={rows} paths={paths} />));
 }

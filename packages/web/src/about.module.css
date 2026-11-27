@@ -87,3 +87,44 @@
   text-decoration: none;
   border-bottom: 1px solid currentColor;
 }
+
+/* 与内容页 site__head 同一组入口，保证从任一页都能走到词人 / 词牌 / 舆图 */
+.siteNav {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing-4);
+  margin-bottom: var(--spacing-5);
+  padding-bottom: var(--spacing-3);
+  border-bottom: 1px solid var(--color-ink-faint);
+}
+
+.siteBrand {
+  font-size: var(--text-heading);
+  letter-spacing: 0.12em;
+  color: var(--color-ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.siteNavLinks {
+  display: flex;
+  gap: var(--spacing-4);
+  font-size: var(--text-note);
+}
+
+.siteNavLink {
+  color: var(--color-ink-soft);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.siteNavLink:hover,
+.siteNavLink:focus-visible {
+  border-bottom-color: var(--color-cinnabar);
+}
+
+.siteNavLink[aria-current="page"] {
+  color: var(--color-cinnabar);
+  border-bottom-color: var(--color-cinnabar);
+}

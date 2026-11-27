@@ -1,4 +1,4 @@
-/* 内容页专用样式（词人页 / 词牌页）。
+/* 内容页专用样式（词人页 / 词牌页 / 两个索引页）。
    这些页面零客户端 JS，样式只由 HTML 里的 <link> 引入：因此用普通类名而不是 CSS Modules——
    SSR 产物与客户端产物不会各算一套哈希，类名与样式表天然对齐。
    首两行与 styles/global.css 一致：tokens.css 里的 `@theme` 只在 Tailwind 入口下被编译成
@@ -18,6 +18,56 @@ html {
   padding: var(--spacing-6) var(--spacing-4);
   font-size: var(--text-body);
   line-height: var(--leading-body);
+}
+
+/* 全站顶栏：与地图页的 masthead 同一组四个入口，内容页与索引页共用 */
+.site__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing-4);
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: var(--spacing-4) var(--spacing-4) var(--spacing-3);
+  border-bottom: 1px solid var(--color-ink-faint);
+}
+
+.site__brand {
+  font-size: var(--text-heading);
+  letter-spacing: 0.12em;
+  color: var(--color-ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site__nav {
+  display: flex;
+  gap: var(--spacing-4);
+  font-size: var(--text-note);
+}
+
+.site__nav-link {
+  color: var(--color-ink-soft);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.site__nav-link:hover,
+.site__nav-link:focus-visible {
+  border-bottom-color: var(--color-cinnabar);
+}
+
+.site__nav-link[aria-current="page"] {
+  color: var(--color-cinnabar);
+  border-bottom-color: var(--color-cinnabar);
+}
+
+/* 索引行里的生卒，夹在姓名与计数之间，比计数稍淡 */
+.content__life-inline {
+  color: var(--color-ink-soft);
+  font-size: var(--text-note);
+  margin-right: auto;
+  padding-left: var(--spacing-2);
 }
 
 .content__head {
