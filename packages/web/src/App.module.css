@@ -108,28 +108,10 @@
 
 .workList {
   display: grid;
-  gap: 0.15rem;
+  gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.workList > li {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.5rem;
-  font-size: var(--text-note);
-  border-top: 1px dotted var(--color-ink-faint);
-  padding-top: 0.15rem;
-}
-
-.rhythmic {
-  color: var(--color-ink);
-}
-
-.workYear {
-  color: var(--color-ink-faint);
-  font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 1199px) {

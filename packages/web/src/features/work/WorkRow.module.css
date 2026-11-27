@@ -1,0 +1,66 @@
+.item {
+  border-top: 1px dotted var(--color-ink-faint);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--text-note);
+  font-family: var(--font-serif);
+  text-align: left;
+  cursor: pointer;
+}
+
+.row:hover .rhythmic {
+  color: var(--color-cinnabar);
+}
+
+.rhythmic {
+  color: var(--color-ink);
+}
+
+.year {
+  color: var(--color-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.card {
+  padding: 0 0 0.75rem;
+}
+
+.preface {
+  margin: 0 0 0.5rem;
+  color: var(--color-ink-soft);
+  font-size: var(--text-note);
+  line-height: var(--leading-ui);
+}
+
+.line {
+  margin: 0 0 0.35rem;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  text-align: justify;
+}
+
+.meta {
+  margin: 0.5rem 0 0.25rem;
+  color: var(--color-ink-soft);
+  font-size: var(--text-note);
+  line-height: var(--leading-ui);
+}
+
+.sources {
+  margin: 0;
+  padding-left: 1em;
+  /* ink-faint 只许用于线条与非文字元素（ui/DESIGN.md §1）；出处是文字，用 ink-soft */
+  color: var(--color-ink-soft);
+  font-size: 0.78rem;
+  line-height: var(--leading-ui);
+}

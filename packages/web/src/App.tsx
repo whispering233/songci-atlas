@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import styles from "./App.module.css";
 import MapCanvas from "@/features/map/MapCanvas";
 import Timeline from "@/features/timeline/Timeline";
+import WorkRow from "@/features/work/WorkRow";
 import { loadDataset } from "@/shared/lib/load";
 import { countWorks, plotStops, stopYearLabel } from "@/shared/lib/timeline";
 import { parseState, serializeState, type AtlasState } from "@/shared/lib/url";
@@ -11,6 +12,8 @@ export default function App() {
   const [state, setState] = useState<AtlasState>(() => parseState(window.location.search));
   const [dataset, setDataset] = useState<Dataset | null>(null);
   const [error, setError] = useState<string | null>(null);
+  // 侧栏打开的作品卡（同一时刻只开一首）
+  const [openWork, setOpenWork] = useState<string | null>(null);
 
   useEffect(() => {
     loadDataset().then(setDataset, (reason: unknown) => setError(String(reason)));
@@ -75,6 +78,20 @@ export default function App() {
       .sort((a, b) => (a.year ?? 0) - (b.year ?? 0));
   }, [dataset, place, placeMode, state.granularity, state.year]);
   const authorName = (id: string) => dataset?.authors.find((item) => item.id === id)?.name ?? id;
+  const stopsById = useMemo(() => new Map(dataset?.stops.map((stop) => [stop.id, stop])), [dataset]);
+  const placesById = useMemo(() => new Map(dataset?.places.map((item) => [item.id, item])), [dataset]);
+  // 作品卡的上下文：作者、宋名、今地、编年
+  const workContext = (work: { author: string; stop: string; year?: number }) => {
+    const stop = stopsById.get(work.stop);
+    const stopPlace = stop ? placesById.get(stop.place) : undefined;
+    return {
+      author: authorName(work.author),
+      place: stopPlace?.song ?? "",
+      modern: stopPlace?.modern ?? "",
+      year: work.year ? `${work.year} 年` : "约",
+    };
+  };
+  const toggleWork = (id: string) => setOpenWork((current) => (current === id ? null : id));
 
   return (
     <div className={styles.shell}>
@@ -121,12 +138,13 @@ export default function App() {
               {placeWorks.length > 0 && (
                 <ul className={styles.workList}>
                   {placeWorks.map((work) => (
-                    <li key={work.id}>
-                      <span className={styles.rhythmic}>{work.rhythmic}</span>
-                      <span className={styles.workYear}>
-                        {authorName(work.author)}{"\u3000"}{work.year ?? "约"}
-                      </span>
-                    </li>
+                    <WorkRow
+                      key={work.id}
+                      work={work}
+                      context={workContext(work)}
+                      open={openWork === work.id}
+                      onToggle={() => toggleWork(work.id)}
+                    />
                   ))}
                 </ul>
               )}
@@ -143,10 +161,13 @@ export default function App() {
               ) : (
                 <ul className={styles.workList}>
                   {selected.works.map((work) => (
-                    <li key={work.id}>
-                      <span className={styles.rhythmic}>{work.rhythmic}</span>
-                      <span className={styles.workYear}>{work.year ?? "约"}</span>
-                    </li>
+                    <WorkRow
+                      key={work.id}
+                      work={work}
+                      context={workContext(work)}
+                      open={openWork === work.id}
+                      onToggle={() => toggleWork(work.id)}
+                    />
                   ))}
                 </ul>
               )}
