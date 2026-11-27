@@ -21,8 +21,12 @@ export const IMAGE_BOUNDS: [[number, number], [number, number]] = [
   [LAT_MAX, LON_MAX],
 ];
 
-/** 首屏视野：宋境主体（不含海南到北界的全部余量），比整幅栅格收紧一圈 */
+/**
+ * 首屏视野：宋境单一外轮廓的 bbox（102.39–122.59°E / 18.26–39.21°N）四周各留 0.4°，
+ * 必须包含海南（昌化军 19.74°N）——那是苏轼最重的贬所。
+ * 只作 fitBounds 的目标，不参与投影换算。
+ */
 export const SONG_VIEW: [[number, number], [number, number]] = [
-  [22.5, 99.5],
-  [40.5, 121.5],
+  [17.9, 102.0],
+  [39.6, 123.0],
 ];

@@ -67,41 +67,47 @@ export default function App() {
       </header>
 
       <main className={styles.stage}>
-        {error ? (
-          <p className={styles.notice}>数据读取失败：{error}</p>
-        ) : dataset ? (
-          <MapCanvas
-            stops={stops}
-            state={state}
-            authorName={author?.name ?? ""}
-            selectedId={selected?.id}
-            onSelect={(ordinal) => update({ stop: ordinal }, authorId)}
-          />
-        ) : (
-          <p className={styles.notice}>载入中……</p>
-        )}
+        <div className={styles.mapWrap}>
+          {error ? (
+            <p className={styles.notice}>数据读取失败：{error}</p>
+          ) : dataset ? (
+            <MapCanvas
+              stops={stops}
+              state={state}
+              authorName={author?.name ?? ""}
+              selectedId={selected?.id}
+              onSelect={(ordinal) => update({ stop: ordinal }, authorId)}
+            />
+          ) : (
+            <p className={styles.notice}>载入中……</p>
+          )}
+        </div>
 
-        {selected && (
-          <aside className={styles.panel} aria-label="站点">
-            <h2 className={styles.panelTitle}>
-              {selected.song}
-              <span className={styles.panelYear}>{stopYearLabel(selected, state)}</span>
-            </h2>
-            {selected.note && <p className={styles.panelNote}>{selected.note}</p>}
-            {selected.works.length === 0 ? (
-              <p className={styles.panelNote}>此地暂无系地作品。</p>
-            ) : (
-              <ul className={styles.workList}>
-                {selected.works.map((work) => (
-                  <li key={work.id}>
-                    <span className={styles.rhythmic}>{work.rhythmic}</span>
-                    <span className={styles.workYear}>{work.year ?? "约"}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </aside>
-        )}
+        <aside className={styles.panel} aria-label="站点">
+          {selected ? (
+            <>
+              <h2 className={styles.panelTitle}>
+                {selected.song}
+                <span className={styles.panelYear}>{stopYearLabel(selected, state)}</span>
+              </h2>
+              {selected.note && <p className={styles.panelNote}>{selected.note}</p>}
+              {selected.works.length === 0 ? (
+                <p className={styles.panelNote}>此地暂无系地作品。</p>
+              ) : (
+                <ul className={styles.workList}>
+                  {selected.works.map((work) => (
+                    <li key={work.id}>
+                      <span className={styles.rhythmic}>{work.rhythmic}</span>
+                      <span className={styles.workYear}>{work.year ?? "约"}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </>
+          ) : (
+            <p className={styles.panelHint}>点地图上的站点，看此地系年的词。</p>
+          )}
+        </aside>
       </main>
 
       <Timeline

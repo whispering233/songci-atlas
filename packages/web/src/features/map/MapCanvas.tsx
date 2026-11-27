@@ -38,6 +38,9 @@ interface Props {
 /** 注记避让的最小间距（CSS 像素） */
 const LABEL_GAP = 46;
 
+/** 视野：整幅宋境（含海南）按容器比例装入，四边留 16px 供描边呼吸 */
+const fitView = (map: L.Map) => map.fitBounds(SONG_VIEW, { animate: false, padding: [16, 16] });
+
 export default function MapCanvas({ stops, state, authorName, selectedId, onSelect }: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
@@ -55,12 +58,13 @@ export default function MapCanvas({ stops, state, authorName, selectedId, onSele
       attributionControl: false,
       minZoom: 4,
       maxZoom: 9,
+      // 关掉级数吸附：fitBounds 会把 5.63 级向下取整成 5 级，整幅栅格缩成一半，宋境只剩半个舞台宽
+      zoomSnap: 0,
       maxBounds: L.latLngBounds(IMAGE_BOUNDS).pad(0.5),
       maxBoundsViscosity: 0.7,
     });
     mapRef.current = map;
-    // 视野取宋境本身而非整幅栅格：栅格按 z6 烘焙，整幅套进来会被 fitBounds 降两级缩得很小
-    map.fitBounds(SONG_VIEW, { animate: false });
+    fitView(map);
 
     const token = (name: string) => getComputedStyle(host).getPropertyValue(name).trim();
     const water = token("--color-water");
@@ -113,7 +117,11 @@ export default function MapCanvas({ stops, state, authorName, selectedId, onSele
       }
     })();
 
-    const observer = new ResizeObserver(() => map.invalidateSize());
+    // 容器尺寸变了（窗口缩放、侧栏收展）要重算视野：只 invalidateSize 会留下纸边，甚至仍是旧缩放
+    const observer = new ResizeObserver(() => {
+      map.invalidateSize();
+      if (host.clientWidth > 2 && host.clientHeight > 2) fitView(map);
+    });
     observer.observe(host);
 
     return () => {
