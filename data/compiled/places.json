@@ -1231,6 +1231,24 @@
     ]
   },
   {
+    "id": "hanyangjun",
+    "song": "汉阳军",
+    "aliases": [
+      "沔州"
+    ],
+    "modern": "湖北武汉汉阳",
+    "lon": 114.27,
+    "lat": 30.55,
+    "admin": "州",
+    "road": "荆湖北路",
+    "coord_source": [
+      "GeoNames CN 地名库：Hanyang（PPL，湖北，id 1808870）"
+    ],
+    "source": [
+      "《宋史》卷88 地理志四 荆湖北路·汉阳军"
+    ]
+  },
+  {
     "id": "jiangningxian",
     "song": "江宁县",
     "modern": "江苏南京江宁",
