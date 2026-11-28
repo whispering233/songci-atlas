@@ -268,7 +268,7 @@ export const allEntries = (page: AuthorPageData): ContentEntry[] => [
 
 /**
  * 词牌页：跨作者列出该词牌下的全部作品，按作者分组、组内先已编年，再只系地待年，最后未编年。
- * 输入是算好的词人页——130 个词牌页共用同一批数据，不重复合并。
+ * 输入是算好的词人页——词牌页共用同一批数据，不重复合并。
  */
 export function buildRhythmicPage(spec: RhythmicSpec, pages: AuthorPageData[]): RhythmicPageData {
   const groups: RhythmicGroup[] = [];

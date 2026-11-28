@@ -7,7 +7,7 @@
 
 - 纯静态站点：拖动时间轴看某个年代的词，点词人重走其行迹；**不是**全宋词数据库，也**不是**测绘成果。
 - 线上：<https://whispering233.github.io/songci-atlas/>（GitHub Pages，Actions 发布）。
-- 当前数据：4 家 / 50 站 / 110 首（苏轼、姜夔、李清照、辛弃疾）；地名 78 条；四库词集底本 22 部（3,670 条，其余 18 家尚未编年系地）；内容页 153 个（22 词人 + 129 词牌 + 2 索引，零客户端 JS）。
+- 当前数据：4 家 / 50 站 / 110 首（苏轼、姜夔、李清照、辛弃疾）；地名 78 条；词牌登记表 516 条；四库词集底本 22 部（3,670 条，其余 18 家尚未编年系地）；内容页 153 个（22 词人 + 129 词牌 + 2 索引，零客户端 JS）。
 
 ## 2. 命令
 
@@ -29,6 +29,7 @@ pnpm typecheck && pnpm lint && pnpm test && pnpm validate:data
 - 样式：组件样式进各自 CSS Modules；tokens 只在 `src/shared/styles/tokens.css`；Tailwind 只做布局。
 - 函数入参 ≤ 5 个；纯逻辑进 `shared/lib` 并配单测。
 - 底图投影常量（`features/map/projection.ts`）与烘焙网格（`scripts/bake/grid.ts`）必须逐字一致，由 `tests/projection.test.ts` 守着；改一边必须同时改另一边。
+- `packages/shared` 供 web/admin 共用；`packages/admin` 不引用 `packages/web`，不进站点 build / 部署 / sitemap；编辑台只绑 `127.0.0.1`，保存不自动 commit。
 
 ## 4. 数据红线
 

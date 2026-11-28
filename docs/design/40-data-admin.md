@@ -56,7 +56,7 @@
 
 - 两层都是纯函数，脚本（`validate:data`）与编辑台共用同一份实现，规则不写两遍。
 - L2 依赖约 1.4 MB 底本，**不并入 L1**：只校验数据集时不该被迫加载底本。
-- 保存前必须两层全绿；错误以 `works[3].year` 这样的路径返回；保存面板展示前三条，校验屏按 `path` 跳到对应实体并高亮该行（T9）。
+- 保存前必须两层全绿；错误以 `works[3].year` 这样的路径返回；保存面板展示前三条，校验屏按 `path` 跳到对应实体并高亮该行。
 - 底本切分异常（约 0.8%）属于 L2 无法判定的情形：L2 只保证"与底本一致"，不保证"底本本身正确"。
 
 ## 5. 写入模型
@@ -114,7 +114,7 @@ packages/admin/
 
 - `packages/admin` 不进站点 `vite build`、不进部署产物、不进 sitemap；
 - admin 的 `server/` 通过**相对路径**引用 `packages/shared` 源码（Vite 配置上下文不保证应用 alias）；**不得**引用 `packages/web`；
-- 根 `eslint .` 忽略 `packages/admin`，由它自己的配置接管（shadcn 源码用 Tailwind 写色值，不适用站点样式铁律）；
+- 根 `pnpm lint` = `eslint .` + `pnpm -F admin lint`；前者忽略 `packages/admin`，后者用 admin 自己的配置接管（shadcn 源码用 Tailwind 写色值，不适用站点样式铁律）；
 - 站点运行时依赖不新增一个。
 
 ## 9. 明确不做与后续

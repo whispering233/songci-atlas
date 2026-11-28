@@ -3,7 +3,7 @@
 > 本文件只放**进行中 / 待排期**的任务卡；卡完成后删除，实现记录只进 `CHANGELOG.md`。
 > 不属于任务卡的事项（内容 / 功能 / 工程待办）登记在 [`backlog.md`](backlog.md)。
 
-**当前 0 张卡。** T1–T9 已完成，合入 `feature/data`（未合 main）。v0.0.3 已发布（2026-11-28）。
+**当前无待排期卡。** 新卡按 §4 取卡方式写入；未排期事项见 [`backlog.md`](backlog.md)。
 
 ## 1. 执行约束（每张卡都适用）
 
@@ -18,16 +18,14 @@
 
 ## 2. 唯一的阻塞项
 
-**名胜点位源（9 条）**：赤壁、快哉亭、醉翁亭、超然台、岳阳楼、滕王阁、金山、采石矶、庐山。
-GeoNames 对这 9 条无独立点位；Wikimedia 与 Overpass 在本项目网络不可达；OSM 的 ODbL 与地名库 CC BY 4.0 独立发布冲突（详见 [`../reference/data/gazetteer.md`](../reference/data/gazetteer.md) §3.1）。
-拿到许可兼容且可达的源之前，这 9 条**不入库**；不得用邻近州府坐标代替。
+暂无；名胜点位源（9 条）的长期阻塞见 [`backlog.md`](backlog.md) §1。
 
 ## 3. 任务卡
 
 ### 依赖与并行
 
 ```text
-T1–T9 全部完成；无待排期卡。
+无进行中卡片；新卡的串行 / 并行依赖写在卡内。
 ```
 
 每张卡完成后跑一次总闸门：`pnpm typecheck && pnpm lint && pnpm test && pnpm validate:data`。

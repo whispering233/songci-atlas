@@ -1,5 +1,5 @@
 /**
- * 编辑台的只读 API（T4）。只挂在开发期 dev server 上，不进站点产物。
+ * 编辑台 API：只读 + 写入；只挂在开发期 dev server 上，不进站点产物。
  * 路由与安全边界见 docs/design/40-data-admin.md §5–§6。
  *
  * 依赖方向：admin → shared（相对路径），不得引用 packages/web（architecture.md §2）。
@@ -137,7 +137,7 @@ app.get("/api/validate", (c) => {
 });
 
 /**
- * 写入通道（T6a/T7/T8）：整份实体数组替换 → 两层校验 → 失败不落盘 → 原子写。
+ * 写入通道：整份实体数组替换 → 两层校验 → 失败不落盘 → 原子写。
  * 只写白名单内的文件。
  */
 const WRITABLE = {

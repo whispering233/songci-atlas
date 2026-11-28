@@ -12,6 +12,7 @@
 ### Changed
 
 - 作品编年依据结构化为五值（自证 / 编年结论 / 组词 / 存疑 / 未编年），110 首已迁移，校验规则同步。
+- 编辑台写接口拒绝非 `application/json` 与超过 4 MB 的请求；根 `pnpm lint` 覆盖 admin 的独立 ESLint 配置。
 
 ### Fixed
 

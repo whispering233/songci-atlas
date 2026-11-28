@@ -15,7 +15,7 @@
 
 SQLite（官方 `cbdb_sqlite`，最新版托管于 HuggingFace）、MS Access（base / user 两版）、CSV / dump、只读 API、Linked Data。
 
-**T3 实测的可达入口（2026-11）**：
+**实测的可达入口（2026-11）**：
 
 | 入口 | 结果 |
 | :--- | :--- |
@@ -74,7 +74,7 @@ SQLite（官方 `cbdb_sqlite`，最新版托管于 HuggingFace）、MS Access（
 
 > China Biographical Database Project (CBDB), Harvard University / 北京大学 / 中央研究院 — CC BY-NC-SA 4.0
 
-## 8. T3 首轮的中间产物与坐标口径
+## 8. 首轮的中间产物与坐标口径
 
 | 文件（均在 `data/cbdb/`，已 gitignore） | 内容 |
 | :--- | :--- |
