@@ -11,6 +11,8 @@ export default defineConfig({
     host: "127.0.0.1",
     port: 5174,
     strictPort: true,
+    // 双重保险：即使有人用 --host 覆盖，Host 头也只认本机（40-data-admin.md §6）
+    allowedHosts: ["127.0.0.1", "localhost"],
   },
   plugins: [
     {
