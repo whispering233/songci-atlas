@@ -153,12 +153,31 @@ app.put("/api/dataset/:entity", async (c) => {
   }
   const config = WRITABLE[entity];
 
+  const contentType = (c.req.header("content-type") ?? "").toLowerCase();
+  if (!contentType.includes("application/json")) {
+    return c.json({ error: "Content-Type 必须是 application/json" }, 415);
+  }
+
   const declared = Number(c.req.header("content-length") ?? "0");
   if (Number.isFinite(declared) && declared > BODY_LIMIT) {
     return c.json({ error: "请求体过大（上限 4 MB）" }, 413);
   }
 
-  const body: unknown = await c.req.json().catch(() => undefined);
+  // 无 content-length（chunked）时也要卡住：读完后按 UTF-8 字节数再验一次
+  const text = await c.req.text().catch(() => undefined);
+  if (text === undefined) {
+    return c.json({ error: "请求体读取失败" }, 400);
+  }
+  if (Buffer.byteLength(text, "utf8") > BODY_LIMIT) {
+    return c.json({ error: "请求体过大（上限 4 MB）" }, 413);
+  }
+
+  let body: unknown;
+  try {
+    body = JSON.parse(text);
+  } catch {
+    body = undefined;
+  }
   if (!Array.isArray(body) || !body.every(isRecord)) {
     return c.json({ error: `请求体必须是${config.label}对象数组` }, 400);
   }

@@ -54,6 +54,8 @@
 | 编辑台纯函数单测 | `packages/admin/src/lib/work.ts`（`nextWorkId` / `buildSource` / `applyState`）无 vitest 入口；补 admin 测试基建后覆盖三态往返、id 撞号、前缀归一 |
 | 校验 issue 定位到 id | issue 的 `path` 是 `works[i].year`，不带 id；保存面板只展示前 3 条。T9 做跳转时映射索引 → id，并给「查看全部」 |
 | 年号 + 数字年 + 干支 | 「淳熙十三年丙申」的 5 字前缀匹配不到 4 字年号，会回落到生卒年；补数字年解析与测试 |
+| 编辑台提示规则去重 | 站点重叠（`lib/stop.ts` 与 `validate.ts`）、raw→key（`PromotionPanel` 与 `provenance.ts`）各有一份提示实现；服务端仍是唯一闸门，后续抽共享 helper |
+| migrate-evidence 一次性脚本 | `packages/web/scripts/migrate-evidence.ts` 带 `--write`，110 首迁移已完成；删除或改为只读说明 |
 
 ## 4. 明确不做
 

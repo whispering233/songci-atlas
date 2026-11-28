@@ -45,7 +45,7 @@ typecheck → lint → unit test → validate-data → build
 
 **数据校验是本项目的关键门禁**：数据错误比代码错误更常见，且更难在运行时发现，因此校验必须在发布前执行。
 
-`packages/admin` 只参与 `typecheck`（根命令自动覆盖），lint 用独立配置（`pnpm -F admin lint`），**不参与 `build` 与部署**。
+`packages/admin` 参与 `typecheck` 与独立 lint（根 `pnpm lint` 会调用 `pnpm -F admin lint`），**不参与 `build` 与部署**。
 
 ## 4. 构建产物
 
