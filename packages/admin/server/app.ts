@@ -45,6 +45,7 @@ const textbaseDir = new URL("../../../data/textbase/", import.meta.url);
 const knownGapsFile = new URL("../../../data/known-gaps.json", import.meta.url);
 const worksFile = fileURLToPath(new URL("works.json", compiledDir));
 const stopsFile = fileURLToPath(new URL("stops.json", compiledDir));
+const authorsFile = fileURLToPath(new URL("authors.json", compiledDir));
 /** 整份 works.json 约 90 KB、stops.json 更小；4 MB 足够挡住误粘贴的大文件 */
 const BODY_LIMIT = 4 * 1024 * 1024;
 
@@ -136,17 +137,18 @@ app.get("/api/validate", (c) => {
 });
 
 /**
- * 写入通道（T6a/T7）：整份实体数组替换 → 两层校验 → 失败不落盘 → 原子写。
- * 只写白名单内的文件；T8 的作者接入同一路由与校验。
+ * 写入通道（T6a/T7/T8）：整份实体数组替换 → 两层校验 → 失败不落盘 → 原子写。
+ * 只写白名单内的文件。
  */
 const WRITABLE = {
   works: { file: worksFile, label: "作品" },
   stops: { file: stopsFile, label: "站点" },
+  authors: { file: authorsFile, label: "作者" },
 } as const;
 
 app.put("/api/dataset/:entity", async (c) => {
   const entity = c.req.param("entity");
-  if (entity !== "works" && entity !== "stops") {
+  if (entity !== "works" && entity !== "stops" && entity !== "authors") {
     return c.json({ error: `未知实体「${entity}」` }, 404);
   }
   const config = WRITABLE[entity];
@@ -167,11 +169,35 @@ app.put("/api/dataset/:entity", async (c) => {
   const dataset: Dataset =
     entity === "works"
       ? { ...base, works: body as unknown as Work[] }
-      : { ...base, stops: body as unknown as Stop[] };
+      : entity === "stops"
+        ? { ...base, stops: body as unknown as Stop[] }
+        : { ...base, authors: body as unknown as Author[] };
   const issues = validateAll(dataset);
   const errors = issues.filter((issue) => issue.level === "error").length;
   if (errors > 0) {
     return c.json({ error: "校验未通过，未落盘", errors, issues }, 400);
+  }
+
+  // 新增作者必须有对应底本文件：与构建期 resolveTextbaseAuthors 的第一条同口径
+  if (entity === "authors") {
+    const known = new Set(textbaseSummaries().map((item) => item.authorId));
+    const missing = dataset.authors
+      .map((author, index) => ({ author, index }))
+      .filter(({ author }) => !known.has(author.id));
+    if (missing.length > 0) {
+      return c.json(
+        {
+          error: "作者 id 没有对应底本文件，未落盘",
+          errors: missing.length,
+          issues: missing.map(({ author, index }) => ({
+            level: "error" as const,
+            path: `authors[${index}].id`,
+            message: `作者 id「${author.id}」没有对应底本文件；新增作者必须先有 data/textbase`,
+          })),
+        },
+        400,
+      );
+    }
   }
 
   await writeFile(config.file, `${JSON.stringify(body, null, 2)}\n`, { encoding: "utf8" });

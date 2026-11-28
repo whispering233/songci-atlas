@@ -15,7 +15,7 @@
 
 | 实体 | 可编辑 | 只读 | 说明 |
 | :--- | :--- | :--- | :--- |
-| `authors` | `name` `aliases` `birth` `death` `birth_precision` `dynasty_stage` `bio_short` `source` | `id`（新建时填，之后只读） | 新增作者要求底本文件已存在 |
+| `authors` | `name` `aliases` `birth` `death` `birth_precision` `dynasty_stage` `bio_short` `source` | `id`（由底本映射决定，之后只读） | 新增作者要求底本文件已存在 |
 | `stops` | `place` `from` `to` `precision` `kind` `note` `source` | `id`（自动生成） | 地名从库中选，不可新建 |
 | `works` | `stop` `year` `evidence` `note` `source[1..]` | `id`、`rhythmic`、`rhythmic_raw`、`mode`、`preface`、`text`、`source[0]`、`reviewed` | 正文、词牌与宫调均来自底本；`precision` 由三态推导，不单独填，见 §3.3 |
 | `places` | — | 全部 | 只读；新增地名仍走脚本/PR |
@@ -27,8 +27,8 @@
 ### 3.1 新增作者
 
 - **前置**：`data/textbase/{file}.json` 已存在，且已在 `packages/shared/src/lib/textbase.ts` 的 `TEXTBASE_TO_AUTHOR` 登记 `file → authorId`。构建期 `resolveTextbaseAuthors` 强制 `authors.json` 与底本文件一一对应，无底本的词人不能先建档案；未登记的底本文件会直接报错。
-- **步骤**：选一个未被占用的底本文件 → 填 `id`（小写拼音，可与文件名不同，如 `baishi` → `jiangkui`）→ 填常用名、生卒与 `birth_precision`、`dynasty_stage`、`bio_short`（≤120 字）、`source`。
-- **闸门**：`id` 不与既有重复；底本文件未被其他作者占用；`source` 只能是原典。
+- **步骤**：选一个未被占用的底本文件（向导只列未建档的底本）→ `id` 由 `TEXTBASE_TO_AUTHOR` 决定、只读（如 `baishi` → `jiangkui`；要与文件名不同，先改映射并重启）→ 填常用名、生卒与 `birth_precision`、`dynasty_stage`、`bio_short`（≤120 字）、`source`。
+- **闸门**：`id` 不与既有重复；底本文件未被其他作者占用；`source` 只能是原典；`id` 必须有对应底本文件（否则构建期 `resolveTextbaseAuthors` 报错）。
 
 ### 3.2 新增站点
 
@@ -86,7 +86,7 @@
 | :--- | :--- |
 | 作品 | 左列表（年份 / 作者 / 词牌 / 站点 / 依据 / 备注 / id；作者筛选，词牌、小序与正文检索；站点列显示「未系地」）+ 右表单；正文、小序、宫调只读并保持底本原字 |
 | 站点 | 按作者分组；地名选择器显示「宋名 · 今名 · 层级」；区间重叠就地提示 |
-| 作者 | 列表 + 表单 + 新增向导（只列未被占用的底本文件） |
+| 作者 | 列表 + 表单 + 新增向导（只列未被占用的底本文件；`id` 由 `TEXTBASE_TO_AUTHOR` 决定，建后只读） |
 | 地名 | 只读表：宋名 / 今名 / 坐标 / 层级 / 路 / 出处 / 被引用次数；页头说明「新增地名须过坐标与沿革核对」 |
 | 校验 | 两层 issue 总表，按实体与严重度分组，点击跳到对应记录 |
 

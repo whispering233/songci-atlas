@@ -1,5 +1,5 @@
 import type { Issue } from "../../../shared/src/lib/validate";
-import type { Dataset, Stop, Work } from "../../../shared/src/types/data";
+import type { Author, Dataset, Stop, Work } from "../../../shared/src/types/data";
 
 /** 所有 /api 请求都带这个头：服务端的 Host / Origin / 自定义头三重校验之一 */
 const ADMIN_HEADERS = { "X-Admin-Request": "1" } as const;
@@ -39,6 +39,15 @@ export interface TextbaseAuthor {
   pieces: TextbasePiece[];
 }
 
+export interface TextbaseSummary {
+  file: string;
+  authorId: string;
+  count: number;
+}
+
+export const fetchTextbaseSummaries = (): Promise<TextbaseSummary[]> =>
+  getJson<TextbaseSummary[]>("/api/textbase");
+
 export const fetchTextbase = (authorId: string): Promise<TextbaseAuthor> =>
   getJson<TextbaseAuthor>(`/api/textbase/${encodeURIComponent(authorId)}`);
 
@@ -64,13 +73,19 @@ export interface PutStopsResult {
   warnings: number;
 }
 
+export interface PutAuthorsResult {
+  ok: true;
+  authors: number;
+  warnings: number;
+}
+
 interface PutEntityResult {
   count: number;
   warnings: number;
 }
 
 /** 整份实体数组替换；400 时把前三条 issues 拼进错误文案 */
-async function putEntity(entity: "works" | "stops", items: unknown[]): Promise<PutEntityResult> {
+async function putEntity(entity: "works" | "stops" | "authors", items: unknown[]): Promise<PutEntityResult> {
   const response = await fetch(`/api/dataset/${entity}`, {
     method: "PUT",
     headers: { ...ADMIN_HEADERS, "Content-Type": "application/json" },
@@ -100,4 +115,9 @@ export async function putWorks(works: Work[]): Promise<PutWorksResult> {
 export async function putStops(stops: Stop[]): Promise<PutStopsResult> {
   const result = await putEntity("stops", stops);
   return { ok: true, stops: result.count, warnings: result.warnings };
+}
+
+export async function putAuthors(authors: Author[]): Promise<PutAuthorsResult> {
+  const result = await putEntity("authors", authors);
+  return { ok: true, authors: result.count, warnings: result.warnings };
 }

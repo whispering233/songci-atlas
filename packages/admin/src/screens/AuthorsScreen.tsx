@@ -1,51 +1,90 @@
-import { useMemo } from "react";
-import type { Dataset } from "../../../shared/src/types/data";
-import { Empty, Table, Td, Th } from "../components/ui";
-import { lifespan } from "../lib/format";
+import { useState } from "react";
+import type { Author, Dataset } from "../../../shared/src/types/data";
+import { AuthorEditor } from "../components/AuthorEditor";
+import { AuthorsTable } from "../components/AuthorsTable";
+import { Button, ErrorNote, OkNote } from "../components/ui";
+import { useAsync } from "../hooks/useAsync";
+import { fetchTextbaseSummaries, putAuthors } from "../lib/api";
 
-export function AuthorsScreen({ dataset }: { dataset: Dataset }) {
-  const stats = useMemo(() => {
-    const stops = new Map<string, number>();
-    const works = new Map<string, number>();
-    for (const stop of dataset.stops) stops.set(stop.author, (stops.get(stop.author) ?? 0) + 1);
-    for (const work of dataset.works) works.set(work.author, (works.get(work.author) ?? 0) + 1);
-    return { stops, works };
-  }, [dataset]);
+interface Panel {
+  author: Author;
+  isNew: boolean;
+}
+
+interface AuthorsScreenProps {
+  dataset: Dataset;
+  onSaved: () => void;
+}
+
+export function AuthorsScreen({ dataset, onSaved }: AuthorsScreenProps) {
+  const textbase = useAsync(fetchTextbaseSummaries);
+  const [panel, setPanel] = useState<Panel>();
+  const [saving, setSaving] = useState(false);
+  const [message, setMessage] = useState<{ kind: "ok" | "error"; text: string }>();
+
+  const startNew = () => {
+    setMessage(undefined);
+    setPanel({ author: { id: "", name: "", source: [] }, isNew: true });
+  };
+
+  const handleSave = async (author: Author, isNew: boolean) => {
+    setSaving(true);
+    setMessage(undefined);
+    try {
+      const next = isNew
+        ? [...dataset.authors, author]
+        : dataset.authors.map((item) => (item.id === author.id ? author : item));
+      const result = await putAuthors(next);
+      setPanel(undefined);
+      setMessage({ kind: "ok", text: `已保存 ${author.id}（共 ${result.authors} 位）` });
+      onSaved();
+    } catch (cause) {
+      setMessage({ kind: "error", text: cause instanceof Error ? cause.message : String(cause) });
+    } finally {
+      setSaving(false);
+    }
+  };
 
   return (
-    <>
-      <div className="text-[12px] text-ink-faint">
-        {dataset.authors.length} 家有档案；其余词人只有文本层，待 T8 的新增向导补录
+    <div className="flex min-h-0 flex-1 gap-3">
+      <div className="flex min-w-0 flex-1 flex-col gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <Button onClick={startNew} disabled={textbase.data === undefined}>
+            新增作者
+          </Button>
+          <span className="text-[12px] text-ink-faint">
+            {dataset.authors.length} 家有档案 · {textbase.data?.length ?? "…"} 部底本
+          </span>
+        </div>
+
+        {textbase.error !== undefined && <ErrorNote>读取底本清单失败：{textbase.error}</ErrorNote>}
+        {message?.kind === "ok" && <OkNote>{message.text}</OkNote>}
+        {message?.kind === "error" && panel === undefined && <ErrorNote>{message.text}</ErrorNote>}
+
+        <AuthorsTable
+          dataset={dataset}
+          onSelect={(author) => {
+            setMessage(undefined);
+            setPanel({ author, isNew: false });
+          }}
+        />
       </div>
-      <Table>
-        <thead>
-          <tr>
-            <Th className="w-32">id</Th>
-            <Th className="w-24">姓名</Th>
-            <Th className="w-24">生卒</Th>
-            <Th className="w-28">阶段</Th>
-            <Th className="w-16">站点</Th>
-            <Th className="w-16">作品</Th>
-            <Th>简介</Th>
-            <Th>出处</Th>
-          </tr>
-        </thead>
-        <tbody>
-          {dataset.authors.map((author) => (
-            <tr key={author.id} className="hover:bg-paper-deep/60">
-              <Td className="whitespace-nowrap text-[11px] text-ink-faint">{author.id}</Td>
-              <Td className="whitespace-nowrap">{author.name}</Td>
-              <Td className="whitespace-nowrap tabular-nums">{lifespan(author.birth, author.death)}</Td>
-              <Td className="whitespace-nowrap">{author.dynasty_stage ?? "—"}</Td>
-              <Td className="tabular-nums">{stats.stops.get(author.id) ?? 0}</Td>
-              <Td className="tabular-nums">{stats.works.get(author.id) ?? 0}</Td>
-              <Td className="max-w-[26rem] text-ink-soft">{author.bio_short ?? "—"}</Td>
-              <Td className="max-w-[20rem] text-[11px] text-ink-faint">{author.source.join("；")}</Td>
-            </tr>
-          ))}
-        </tbody>
-      </Table>
-      {dataset.authors.length === 0 && <Empty>authors.json 还没有条目</Empty>}
-    </>
+
+      {panel !== undefined && (
+        <aside className="w-[24rem] shrink-0 overflow-hidden border border-ink/10 bg-paper">
+          <AuthorEditor
+            key={panel.author.id === "" ? "new" : panel.author.id}
+            author={panel.author}
+            dataset={dataset}
+            files={textbase.data ?? []}
+            isNew={panel.isNew}
+            saving={saving}
+            message={message?.kind === "error" ? message : undefined}
+            onSave={(author) => void handleSave(author, panel.isNew)}
+            onCancel={() => setPanel(undefined)}
+          />
+        </aside>
+      )}
+    </div>
   );
 }

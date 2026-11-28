@@ -41,7 +41,7 @@ export function App() {
         <>
           {route === "works" && <WorksScreen dataset={dataset.data} onSaved={dataset.reload} />}
           {route === "stops" && <StopsScreen dataset={dataset.data} onSaved={dataset.reload} />}
-          {route === "authors" && <AuthorsScreen dataset={dataset.data} />}
+          {route === "authors" && <AuthorsScreen dataset={dataset.data} onSaved={dataset.reload} />}
           {route === "places" && <PlacesScreen dataset={dataset.data} />}
         </>
       )}
