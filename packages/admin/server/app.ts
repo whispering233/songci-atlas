@@ -5,10 +5,12 @@
  * 依赖方向：admin → shared（相对路径），不得引用 packages/web（architecture.md §2）。
  */
 import { readdirSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { Hono } from "hono";
+import { writeFile } from "atomically";
 import { validateProvenance } from "../../shared/src/lib/provenance";
 import { TEXTBASE_TO_AUTHOR } from "../../shared/src/lib/textbase";
-import { validateDataset, type Issue } from "../../shared/src/lib/validate";
+import { validateDataset, type Issue, type KnownGaps } from "../../shared/src/lib/validate";
 import type { Author, Dataset, Place, Stop, Work } from "../../shared/src/types/data";
 
 /** 底本条目（`data/textbase/*.json` 的一条）：正文、词牌与出处原样透传，界面只读 */
@@ -40,8 +42,24 @@ export interface TextbaseSummary {
 
 const compiledDir = new URL("../../../data/compiled/", import.meta.url);
 const textbaseDir = new URL("../../../data/textbase/", import.meta.url);
+const knownGapsFile = new URL("../../../data/known-gaps.json", import.meta.url);
+const worksFile = fileURLToPath(new URL("works.json", compiledDir));
+/**: 整份 works.json 约 90 KB；4 MB 足够挡住误粘贴的大文件 */
+const BODY_LIMIT = 4 * 1024 * 1024;
 
 const readJson = <T>(url: URL): T => JSON.parse(readFileSync(url, "utf8")) as T;
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
+
+/** 已知缺项基线（可在缺失时退化为空；与 validate:data 同口径） */
+const loadKnownGaps = (): KnownGaps => {
+  try {
+    return readJson<KnownGaps>(knownGapsFile);
+  } catch {
+    return {};
+  }
+};
 
 /** `normalize-map.json` 是归一表、不是底本；清单不缓存，新增底本文件后刷页即可见 */
 const textbaseFiles = (): string[] =>
@@ -106,11 +124,42 @@ app.get("/api/dataset", (c) => c.json(loadDataset()));
 app.get("/api/validate", (c) => {
   const dataset = loadDataset();
   const issues: Issue[] = [
-    ...validateDataset(dataset),
+    ...validateDataset(dataset, loadKnownGaps()),
     ...validateProvenance({ dataset, textbase: loadTextbase(), registry: loadRegistry() }),
   ];
   const errors = issues.filter((issue) => issue.level === "error").length;
   return c.json({ issues, errors, warnings: issues.length - errors });
+});
+
+/**
+ * 写入通道（T6a）：整份 works 数组替换 → 两层校验 → 失败不落盘 → 原子写。
+ * 只写 `data/compiled/works.json`；其他实体在 T7/T8 接入时复用同一套校验。
+ */
+app.put("/api/dataset/works", async (c) => {
+  const declared = Number(c.req.header("content-length") ?? "0");
+  if (Number.isFinite(declared) && declared > BODY_LIMIT) {
+    return c.json({ error: "请求体过大（上限 4 MB）" }, 413);
+  }
+
+  const body: unknown = await c.req.json().catch(() => undefined);
+  if (!Array.isArray(body) || !body.every(isRecord)) {
+    return c.json({ error: "请求体必须是作品对象数组" }, 400);
+  }
+
+  // SAFETY: 元素已逐个确认是对象（isRecord）；字段口径由 validateDataset / validateProvenance 全量校验，
+  // 这里只把 unknown[] 桥接成 Work[]，不做任何字段假设。
+  const dataset: Dataset = { ...loadDataset(), works: body as unknown as Work[] };
+  const issues: Issue[] = [
+    ...validateDataset(dataset, loadKnownGaps()),
+    ...validateProvenance({ dataset, textbase: loadTextbase(), registry: loadRegistry() }),
+  ];
+  const errors = issues.filter((issue) => issue.level === "error").length;
+  if (errors > 0) {
+    return c.json({ error: "校验未通过，未落盘", errors, issues }, 400);
+  }
+
+  await writeFile(worksFile, `${JSON.stringify(body, null, 2)}\n`, { encoding: "utf8" });
+  return c.json({ ok: true, works: body.length, warnings: issues.length });
 });
 
 app.get("/api/textbase", (c) => c.json(textbaseSummaries()));
