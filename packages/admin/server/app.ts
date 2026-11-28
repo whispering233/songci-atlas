@@ -6,8 +6,10 @@
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { Hono } from "hono";
+import { validateProvenance } from "../../shared/src/lib/provenance";
 import { TEXTBASE_TO_AUTHOR } from "../../shared/src/lib/textbase";
-import type { Author, Place, Stop, Work } from "../../shared/src/types/data";
+import { validateDataset, type Issue } from "../../shared/src/lib/validate";
+import type { Author, Dataset, Place, Stop, Work } from "../../shared/src/types/data";
 
 /** 底本条目（`data/textbase/*.json` 的一条）：正文、词牌与出处原样透传，界面只读 */
 export interface TextbasePiece {
@@ -54,6 +56,23 @@ const textbaseSummaries = (): TextbaseSummary[] =>
     return { file, authorId: TEXTBASE_TO_AUTHOR[file] ?? file, count: pieces.length };
   });
 
+const loadDataset = (): Dataset => ({
+  authors: readJson<Author[]>(new URL("authors.json", compiledDir)),
+  places: readJson<Place[]>(new URL("places.json", compiledDir)),
+  stops: readJson<Stop[]>(new URL("stops.json", compiledDir)),
+  works: readJson<Work[]>(new URL("works.json", compiledDir)),
+});
+
+const loadRegistry = (): RegistryEntry[] => readJson<RegistryEntry[]>(new URL("rhythmics.json", compiledDir));
+
+/** L2 的输入：22 部底本，按 authorId 归位（与 validate:data 同口径） */
+const loadTextbase = () =>
+  textbaseFiles().map((name) => {
+    const file = name.replace(/\.json$/, "");
+    const pieces = readJson<TextbasePiece[]>(new URL(name, textbaseDir));
+    return { file, authorId: TEXTBASE_TO_AUTHOR[file] ?? file, pieces };
+  });
+
 // ---- 安全边界：只认本机 Host / Origin + 自定义头（§6） ----
 
 const LOCAL_HOSTNAMES = new Set(["127.0.0.1", "localhost"]);
@@ -82,14 +101,17 @@ app.use("/api/*", async (c, next) => {
 
 // ---- 只读路由 ----
 
-app.get("/api/dataset", (c) =>
-  c.json({
-    authors: readJson<Author[]>(new URL("authors.json", compiledDir)),
-    places: readJson<Place[]>(new URL("places.json", compiledDir)),
-    stops: readJson<Stop[]>(new URL("stops.json", compiledDir)),
-    works: readJson<Work[]>(new URL("works.json", compiledDir)),
-  }),
-);
+app.get("/api/dataset", (c) => c.json(loadDataset()));
+
+app.get("/api/validate", (c) => {
+  const dataset = loadDataset();
+  const issues: Issue[] = [
+    ...validateDataset(dataset),
+    ...validateProvenance({ dataset, textbase: loadTextbase(), registry: loadRegistry() }),
+  ];
+  const errors = issues.filter((issue) => issue.level === "error").length;
+  return c.json({ issues, errors, warnings: issues.length - errors });
+});
 
 app.get("/api/textbase", (c) => c.json(textbaseSummaries()));
 
@@ -103,4 +125,4 @@ app.get("/api/textbase/:authorId", (c) => {
   return c.json({ file: summary.file, authorId: summary.authorId, pieces });
 });
 
-app.get("/api/registry", (c) => c.json(readJson<RegistryEntry[]>(new URL("rhythmics.json", compiledDir))));
+app.get("/api/registry", (c) => c.json(loadRegistry()));

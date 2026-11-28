@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+/*
+ * 编辑台主题：语义色与站点的 `packages/web/src/shared/styles/tokens.css` 同源。
+ * 这里是开发期工具，允许用 Tailwind 写色值（architecture.md §4 铁律 3 的例外），
+ * 但色值只允许从这里取，不在组件里写字面色。
+ */
+@theme {
+  --color-paper: #f2ece0;
+  --color-paper-deep: #e7dfcf;
+  --color-ink: #2a2622;
+  --color-ink-soft: #5b544c;
+  --color-ink-faint: #8d857a;
+  --color-cinnabar: #b2371f;
+  --color-water: #6d8b96;
+  --color-land: #c8b99c;
+  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-serif);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-cinnabar) 22%, transparent);
+  }
+}

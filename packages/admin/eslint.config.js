@@ -11,4 +11,16 @@ export default tseslint.config(
     files: ["server/**/*.ts", "vite.config.ts"],
     languageOptions: { globals: { console: "readonly", process: "readonly" } },
   },
+  {
+    files: ["src/**/*.{ts,tsx}"],
+    languageOptions: {
+      globals: {
+        console: "readonly",
+        document: "readonly",
+        fetch: "readonly",
+        location: "readonly",
+        window: "readonly",
+      },
+    },
+  },
 );

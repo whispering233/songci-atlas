@@ -89,7 +89,7 @@
 | 地名 | 只读表：宋名 / 今名 / 坐标 / 层级 / 路 / 出处 / 被引用次数；页头说明「新增地名须过坐标与沿革核对」 |
 | 校验 | 两层 issue 总表，按实体与严重度分组，点击跳到对应记录 |
 
-- 骨架抄 `shadcn-admin` 的布局与组件源码，剥掉 Clerk / axios / recharts / zustand；
+- 骨架按 `shadcn-admin` 的布局与组件语义**自建**（Button / Input / Select / Badge / Table），不引 Radix；主题走 Tailwind 4 `@theme`；
 - 主题把 shadcn 语义色映射到 `shared/styles/tokens.css`：纸底 `#f2ece0`、墨 `#2a2622`、朱砂 `#b2371f`、圆角 0–2px、宋体；
 - 竖排只用于正文预览，表单一律横排；
 - **三态联动**：未系地 → 清空 `stop` / `year` 并锁 `precision = uncertain`；只系地待年 → 清空 `year`；已编年 → `year` 必填且落在站点区间内；

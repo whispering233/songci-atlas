@@ -3,6 +3,8 @@
  * 只绑 127.0.0.1：编辑台带写权限，任何情况下都不监听 0.0.0.0（§6）。
  */
 import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
 import { getRequestListener } from "@hono/node-server";
 import { app } from "./server/app";
 
@@ -15,6 +17,8 @@ export default defineConfig({
     allowedHosts: ["127.0.0.1", "localhost"],
   },
   plugins: [
+    react(),
+    tailwindcss(),
     {
       name: "admin-api",
       configureServer(server) {
