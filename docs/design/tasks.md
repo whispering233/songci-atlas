@@ -3,7 +3,7 @@
 > 本文件只放**进行中 / 待排期**的任务卡；卡完成后删除，实现记录只进 `CHANGELOG.md`。
 > 不属于任务卡的事项（内容 / 功能 / 工程待办）登记在 [`backlog.md`](backlog.md)。
 
-**当前 9 张卡（T1–T9），全部未开工。** v0.0.3 已发布（2026-11-28）。
+**当前 7 张卡（T3–T9）待排期。** T1（`packages/shared`）、T2（`works.evidence`）已完成并合入（`3498c5e`）。v0.0.3 已发布（2026-11-28）。
 
 ## 1. 执行约束（每张卡都适用）
 
@@ -13,7 +13,8 @@
 4. 单条命令必须有自然终止条件；不允许开一个需要人工终止的长命令。
 5. 卡外的东西写进 [`backlog.md`](backlog.md)，不要当场做。
 6. **大卡必须分段**：一段一次 commit、每段可独立合并；跑不完时**交一个绿的部分并报明缺哪段**，不要留下红的树。
-7. 验数不许靠"看起来对"：能用脚本复算的数字（条数、匹配率、覆盖）必须脚本复算，并在汇报里贴真实输出。
+7. 验数不许靠“看起来对”：能用脚本复算的数字（条数、匹配率、覆盖）必须脚本复算，并在汇报里贴真实输出。
+8. 在托管 worktree 中若嵌套 `pnpm` 报 `ERR_PNPM_UNSAFE_TASK_RUN_STATE_PATH`（node_modules 为符号链接所致），改用 `pnpm -C packages/web run <script>` 与逐包 `tsc --noEmit -p <tsconfig>` 等价执行，并在汇报里写明用了哪个入口。
 
 ## 2. 唯一的阻塞项
 
@@ -26,7 +27,7 @@ GeoNames 对这 9 条无独立点位；Wikimedia 与 Overpass 在本项目网络
 ### 依赖与并行
 
 ```text
-串行：T1 → T2 → T3 → T4 → T5 → T6 → T7 → T8 → T9
+串行：T3 → T4 → T5 → T6 → T7 → T8 → T9
 可并行：T6 / T7 / T8 在 T5 交付表单原语后，若各自只新增自己目录，可并行；
         首轮建议串行，先验证一套表单原语，再放开。
 ```
@@ -36,25 +37,10 @@ GeoNames 对这 9 条无独立点位；Wikimedia 与 Overpass 在本项目网络
 
 ---
 
-### T1 · 抽取 `packages/shared`（纯重构，零行为变化）
-
-- **范围**：新建 `packages/shared/{package.json,tsconfig.json}`；把 `packages/web/src/shared/types/data.ts` 与 `shared/lib/validate.ts` 原样迁入 `packages/shared/src/{types,lib}/`（包内改相对 import）；web 侧 17 处 `@/shared/{types/data,lib/validate}` 改 `@shared/*`；`packages/web/tsconfig.json`、`vite.config.ts`、`vite.content.config.ts` 加 `@shared/*` 别名；`pnpm install` 更新锁文件。
-- **验收**：`pnpm typecheck && pnpm lint && pnpm test && pnpm validate:data` 全绿；`grep -r "@/shared/types/data\|@/shared/lib/validate" packages/web` 为空；`pnpm -F web build` 成功。
-- **上限**：只搬这两个文件；不搬 `rhythmics` / `content-pages` / `timeline` / `url` / `load`；不改任何校验逻辑。
-- **依赖**：无。
-
-### T2 · `evidence` 字段落地
-
-- **范围**：`types` 加 `WorkEvidence` 五值与 `Work.evidence`；`validateDataset` 加取值、`未编年 ⇒ 无 year`、`存疑|组词 ⇒ note` 三条；一次性迁移脚本按 `source[1]` **前缀**分类回填 110 条（自证 46 / 编年结论 45 / 组词 3 / 未编年 16 / 存疑 0）；`works` 测试夹具补字段。
-- **验收**：迁移后 `pnpm validate:data` 0 错误；脚本复算计数与 `40-data-admin.md` §10.6 一致；`pnpm test` 绿；删掉任一条 `evidence` 会报错。
-- **上限**：只做 `evidence`；不动词牌、不动正文、不改内容页。
-- **依赖**：T1。
-- **陷阱**：分类必须锚定前缀——`/自证/` 子串会命中 15 条「…无自证年份」，误得自证 61。
-
 ### T3 · 来源校验 `validateProvenance` + 修 15 条词牌不一致
 
-- **范围**：新纯函数 `validateProvenance`（作品正文 ∈ 该作者底本；`rhythmic ∈ 登记表 key`；`rhythmic_raw` 与底本一致）；`validate-data.ts` 加载底本与登记表后调用；`rhythmics-map.ts` 加 `莎行 → 踏莎行` 归一；7 首繁体 `rhythmic` 改简体并补 `rhythmic_raw`。
-- **验收**：`pnpm validate:data` 0 错误；登记表不再有 `莎行` 条目、`踏莎行` count 由 30 变 38；`南鄉子` 等 7 条归位；注入一条未登记词牌（如 `莎行`）与一条孤儿正文各报 1 条。
+- **范围**：新纯函数 `packages/shared/src/lib/provenance.ts`（不读文件，入参为数据集 + 底本 + 登记表）：作品正文 ∈ 该作者底本；`rhythmic ∈ 登记表 key`；`rhythmic_raw` 与底本原字一致；按登记表建 `raw → key`，要求 `work.rhythmic` 等于底本原字归一后的 key。`validate-data.ts` 加载 22 份底本与 `rhythmics.json`（经 `TEXTBASE_TO_AUTHOR` 映射）后调用；`rhythmics-map.ts` 的 **`RAW_SPELLINGS`** 加 `莎行 → 踏莎行`（整词脱字，非字符级归一）；重跑 `build:rhythmics`；7 首繁体 `rhythmic` 改简体并补 `rhythmic_raw`。
+- **验收**：`pnpm validate:data` 0 错误；登记表 **517 → 516**、`莎行` 条目消失、`踏莎行` count **30 → 37**（姜夔那首已在 30 内，不是 38）；7 首归位（`南鄉子`→`南乡子` 等，`rhythmic_raw` 存繁体）；注入一条未登记词牌与一条孤儿正文各报 1 条。
 - **上限**：只处理这 15 条（7 + 8）；不做全量对校，不改底本原文。
 - **依赖**：T2。
 
