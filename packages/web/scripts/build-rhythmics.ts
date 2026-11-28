@@ -27,7 +27,7 @@ import {
   VARIANT_TO_STANDARD,
   WORD_SLUG_READINGS,
 } from "./rhythmics-map";
-import { TEXTBASE_TO_AUTHOR } from "./textbase-authors";
+import { TEXTBASE_TO_AUTHOR } from "@shared/lib/textbase";
 
 const repoRoot = fileURLToPath(new URL("../../..", import.meta.url));
 const dataRoot = join(repoRoot, "data");

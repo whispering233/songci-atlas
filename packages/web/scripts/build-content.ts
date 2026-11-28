@@ -30,7 +30,7 @@ import {
   type RhythmicIndexRow,
 } from "@/shared/lib/rhythmics";
 import type { Author, Work } from "@shared/types/data";
-import { resolveTextbaseAuthors } from "./textbase-authors";
+import { resolveTextbaseAuthors } from "@shared/lib/textbase";
 
 const repoRoot = fileURLToPath(new URL("../../..", import.meta.url));
 const webRoot = fileURLToPath(new URL("..", import.meta.url));

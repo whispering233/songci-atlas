@@ -10,7 +10,7 @@ import {
   VARIANT_TO_STANDARD,
   WORD_SLUG_READINGS,
 } from "../scripts/rhythmics-map";
-import { TEXTBASE_TO_AUTHOR } from "../scripts/textbase-authors";
+import { TEXTBASE_TO_AUTHOR } from "@shared/lib/textbase";
 import {
   buildAuthorPage,
   mergeAuthorWorks,

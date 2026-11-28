@@ -18,7 +18,7 @@ import {
   type KnownGaps,
 } from "@shared/lib/validate";
 import type { Dataset } from "@shared/types/data";
-import { TEXTBASE_TO_AUTHOR } from "./textbase-authors";
+import { TEXTBASE_TO_AUTHOR } from "@shared/lib/textbase";
 
 const FILES = {
   authors: "authors.json",

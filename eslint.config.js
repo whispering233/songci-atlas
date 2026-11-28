@@ -20,7 +20,16 @@ const sharedPkgToApp = {
 };
 
 export default tseslint.config(
-  { ignores: ["**/node_modules/**", "**/dist/**", "**/coverage/**", "data/cbdb/**"] },
+  {
+    ignores: [
+      "**/node_modules/**",
+      "**/dist/**",
+      "**/coverage/**",
+      "data/cbdb/**",
+      // admin 用独立配置（其组件允许 Tailwind 色值，见 40-data-admin.md §8）
+      "packages/admin/**",
+    ],
+  },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

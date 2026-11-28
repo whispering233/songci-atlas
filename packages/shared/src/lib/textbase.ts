@@ -63,7 +63,9 @@ export function resolveTextbaseAuthors(options: TextbaseAuthorOptions): Textbase
     const file = name.replace(/\.json$/, "");
     const authorId = TEXTBASE_TO_AUTHOR[file];
     if (authorId === undefined) {
-      problems.push(`data/textbase/${name} 没有登记作者 id：补 scripts/textbase-authors.ts 的 TEXTBASE_TO_AUTHOR`);
+      problems.push(
+        `data/textbase/${name} 没有登记作者 id：补 packages/shared/src/lib/textbase.ts 的 TEXTBASE_TO_AUTHOR`,
+      );
       return { file, authorId: file };
     }
     if (!named.has(authorId) && !compiledAuthorIds.includes(authorId)) {

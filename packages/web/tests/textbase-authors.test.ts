@@ -2,7 +2,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { resolveTextbaseAuthors, TEXTBASE_TO_AUTHOR } from "../scripts/textbase-authors";
+import { resolveTextbaseAuthors, TEXTBASE_TO_AUTHOR } from "@shared/lib/textbase";
 import { AUTHOR_NAMES } from "@/content/author-names";
 import type { Author } from "@shared/types/data";
 
