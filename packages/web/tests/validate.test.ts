@@ -38,6 +38,7 @@ const valid: Dataset = {
       text: "大江东去",
       year: 1082,
       precision: "year",
+      evidence: "自证",
       source: ["《东坡词》四库本 KR4j0005"],
     },
   ],
@@ -174,6 +175,38 @@ describe("validateDataset", () => {
     const ds = clone();
     (ds.works[0] as unknown as { reviewed: string }).reviewed = "yes";
     expect(hasError(ds, "reviewed 若存在必须为布尔值")).toBe(true);
+  });
+
+  it("缺 evidence → 错误", () => {
+    const ds = clone();
+    delete (ds.works[0] as unknown as { evidence?: string }).evidence;
+    const errors = errorsOf(ds);
+    expect(errors).toHaveLength(1);
+    expect(hasError(ds, "evidence 必填")).toBe(true);
+  });
+
+  it("evidence=未编年却带 year → 错误；系地待年（无 year）仍通过", () => {
+    const ds = clone();
+    ds.works[0]!.evidence = "未编年";
+    const errors = errorsOf(ds);
+    expect(errors).toHaveLength(1);
+    expect(hasError(ds, "evidence=未编年 时 year 必须留空")).toBe(true);
+
+    const placed = clone();
+    placed.works[0]!.evidence = "未编年";
+    delete placed.works[0]!.year;
+    placed.works[0]!.precision = "uncertain";
+    expect(validateDataset(placed)).toEqual([]);
+  });
+
+  it("evidence=存疑或组词但无 note → 错误", () => {
+    for (const evidence of ["存疑", "组词"] as const) {
+      const ds = clone();
+      ds.works[0]!.evidence = evidence;
+      const errors = errorsOf(ds);
+      expect(errors).toHaveLength(1);
+      expect(hasError(ds, `evidence=${evidence} 时 note 必填`)).toBe(true);
+    }
   });
 
   it("基线项已失效（路已补齐）→ 警告", () => {

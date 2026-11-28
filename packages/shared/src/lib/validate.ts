@@ -3,6 +3,7 @@ import {
   DYNASTY_STAGES,
   STOP_KINDS,
   STOP_PRECISIONS,
+  WORK_EVIDENCES,
   WORK_PRECISIONS,
   YEAR_MAX,
   YEAR_MIN,
@@ -201,6 +202,17 @@ export function validateDataset(ds: Dataset, knownGaps: KnownGaps = {}): Issue[]
     }
     if (w.year !== undefined && (!isInt(w.year) || !inRange(w.year, YEAR_MIN, YEAR_MAX))) {
       err(`${p}.year`, `year 应为 ${YEAR_MIN}–${YEAR_MAX} 的整数`);
+    }
+
+    // 编年依据分级（schema §5）：未编年只约束无 year（系地待年仍成立），存疑 / 组词须说明依据
+    if (!WORK_EVIDENCES.includes(w.evidence)) {
+      err(`${p}.evidence`, `evidence 必填，且只能取 ${WORK_EVIDENCES.join(" / ")}，实为：${String(w.evidence)}`);
+    }
+    if (w.evidence === "未编年" && w.year !== undefined) {
+      err(`${p}.year`, `evidence=未编年 时 year 必须留空，实为：${w.year}`);
+    }
+    if ((w.evidence === "存疑" || w.evidence === "组词") && !isNonEmptyString(w.note)) {
+      err(`${p}.note`, `evidence=${w.evidence} 时 note 必填（写明存疑或组词的依据）`);
     }
 
     // 作品三态（schema §5）：未系地 ⇒ 无 year、precision = uncertain

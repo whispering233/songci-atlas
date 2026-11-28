@@ -31,6 +31,7 @@ const work = (patch: Partial<Work> = {}): Work => ({
   text: "一葉舟輕",
   year: 1073,
   precision: "year",
+  evidence: "编年结论",
   source: ["《東坡詞》四庫本 KR4j0005 卷1"],
   ...patch,
 });
@@ -41,7 +42,7 @@ const placedWork = (patch: Partial<Work> = {}): Work =>
 
 /** 未编年：stop 与 year 都缺 */
 const unplacedWork = (patch: Partial<Work> = {}): Work =>
-  work({ stop: undefined, year: undefined, precision: "uncertain", ...patch });
+  work({ stop: undefined, year: undefined, precision: "uncertain", evidence: "未编年", ...patch });
 
 const input = (patch: Partial<AuthorInput> = {}): AuthorInput => ({
   profile: { id: "sushi", name: "苏轼", birth: 1037, death: 1101, bio_short: "眉州眉山人。" },

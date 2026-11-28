@@ -30,9 +30,9 @@ const dataset: Dataset = {
     { id: "k-yangzhou", author: "jiangkui", place: "yangzhou", from: 1082, to: 1082, precision: "year", kind: "游历", source: ["《白石道人歌曲》"] },
   ],
   works: [
-    { id: "w1", author: "sushi", stop: "s-huangzhou", rhythmic: "念奴娇", text: "大江东去", year: 1082, precision: "year", source: ["《东坡乐府》"] },
-    { id: "w2", author: "sushi", stop: "s-mizhou", rhythmic: "江城子", text: "十年生死两茫茫", precision: "uncertain", source: ["《东坡乐府》"] },
-    { id: "w3", author: "jiangkui", stop: "k-huangzhou", rhythmic: "扬州慢", text: "淮左名都", year: 1082, precision: "year", source: ["《白石道人歌曲》"] },
+    { id: "w1", author: "sushi", stop: "s-huangzhou", rhythmic: "念奴娇", text: "大江东去", year: 1082, precision: "year", evidence: "编年结论", source: ["《东坡乐府》"] },
+    { id: "w2", author: "sushi", stop: "s-mizhou", rhythmic: "江城子", text: "十年生死两茫茫", precision: "uncertain", evidence: "编年结论", source: ["《东坡乐府》"] },
+    { id: "w3", author: "jiangkui", stop: "k-huangzhou", rhythmic: "扬州慢", text: "淮左名都", year: 1082, precision: "year", evidence: "自证", source: ["《白石道人歌曲》"] },
   ],
 };
 

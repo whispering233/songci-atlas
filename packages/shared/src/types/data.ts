@@ -9,6 +9,10 @@ export type WorkPrecision = (typeof WORK_PRECISIONS)[number];
 export const STOP_PRECISIONS = ["year", "uncertain"] as const;
 export type StopPrecision = (typeof STOP_PRECISIONS)[number];
 
+/** 编年依据的分级（schema §4 works.evidence）：未编年 ⇒ 无 year；存疑 / 组词 ⇒ note 必填 */
+export const WORK_EVIDENCES = ["自证", "编年结论", "组词", "存疑", "未编年"] as const;
+export type WorkEvidence = (typeof WORK_EVIDENCES)[number];
+
 export const STOP_KINDS = ["任所", "贬所", "游历", "居所", "途经"] as const;
 export type StopKind = (typeof STOP_KINDS)[number];
 
@@ -87,6 +91,8 @@ export interface Work {
   text: string;
   year?: number;
   precision: WorkPrecision;
+  /** 编年依据分级；未编年时 year 须缺失（只约束「无年」，不约束「无站」） */
+  evidence: WorkEvidence;
   source: string[];
   /** 是否已与影印本逐字对校；默认 false，false 时内容页须显示“未经校勘” */
   reviewed?: boolean;
