@@ -171,7 +171,7 @@ export function validateDataset(ds: Dataset, knownGaps: KnownGaps = {}): Issue[]
       if (prev.stop.to >= cur.stop.from) {
         err(
           `stops[${cur.index}]`,
-          `年段与站点 ${prev.stop.id} 重叠（${prev.stop.from}–${prev.stop.to} 与 ${cur.stop.from}–${cur.stop.to}）；同地去而复返须分段不重叠`,
+          `站点 ${cur.stop.id} 的年段与站点 ${prev.stop.id} 重叠（${prev.stop.from}–${prev.stop.to} 与 ${cur.stop.from}–${cur.stop.to}）；同地去而复返须分段不重叠`,
         );
       }
     }

@@ -143,6 +143,8 @@ describe("validateDataset", () => {
     const ds = clone();
     ds.stops.push({ ...ds.stops[0]!, id: "sushi-huangzhou-1083", from: 1083, to: 1086 });
     expect(hasError(ds, "重叠")).toBe(true);
+    expect(hasError(ds, "sushi-huangzhou-1080")).toBe(true);
+    expect(hasError(ds, "sushi-huangzhou-1083")).toBe(true);
   });
 
   it("同地去而复返但年段不重叠 → 通过", () => {

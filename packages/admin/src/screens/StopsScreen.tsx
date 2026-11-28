@@ -1,21 +1,26 @@
 import { useMemo, useState } from "react";
-import type { Dataset } from "../../../shared/src/types/data";
-import { Badge, Empty, Select, Table, Td, Th } from "../components/ui";
-import { yearRange } from "../lib/format";
-import { useLookups } from "../lib/lookups";
+import type { Dataset, Stop } from "../../../shared/src/types/data";
+import { StopEditor } from "../components/StopEditor";
+import { StopsTable } from "../components/StopsTable";
+import { Button, ErrorNote, OkNote, Select } from "../components/ui";
+import { putStops } from "../lib/api";
+import { newStopDraft, nextStopId } from "../lib/stop";
 
-export function StopsScreen({ dataset }: { dataset: Dataset }) {
+interface Panel {
+  stop: Stop;
+  isNew: boolean;
+}
+
+interface StopsScreenProps {
+  dataset: Dataset;
+  onSaved: () => void;
+}
+
+export function StopsScreen({ dataset, onSaved }: StopsScreenProps) {
   const [author, setAuthor] = useState("");
-  const { authorName, placeById } = useLookups(dataset);
-
-  const workCount = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const work of dataset.works) {
-      if (work.stop === undefined) continue;
-      counts.set(work.stop, (counts.get(work.stop) ?? 0) + 1);
-    }
-    return counts;
-  }, [dataset.works]);
+  const [panel, setPanel] = useState<Panel>();
+  const [saving, setSaving] = useState(false);
+  const [message, setMessage] = useState<{ kind: "ok" | "error"; text: string }>();
 
   const rows = useMemo(
     () =>
@@ -26,54 +31,80 @@ export function StopsScreen({ dataset }: { dataset: Dataset }) {
     [dataset.stops, author],
   );
 
+  const startNew = () => {
+    const authorId = author !== "" ? author : (dataset.authors[0]?.id ?? "");
+    const placeId =
+      (dataset.places.find((place) => place.admin !== "路") ?? dataset.places[0])?.id ?? "";
+    setMessage(undefined);
+    setPanel({ stop: newStopDraft(dataset, authorId, placeId), isNew: true });
+  };
+
+  const handleSave = async (stop: Stop, isNew: boolean) => {
+    setSaving(true);
+    setMessage(undefined);
+    try {
+      const finalStop = isNew
+        ? { ...stop, id: nextStopId(dataset.stops, stop.author, stop.place, stop.from) }
+        : stop;
+      const next = isNew
+        ? [...dataset.stops, finalStop]
+        : dataset.stops.map((item) => (item.id === finalStop.id ? finalStop : item));
+      const result = await putStops(next);
+      setPanel(undefined);
+      setMessage({ kind: "ok", text: `已保存 ${finalStop.id}（共 ${result.stops} 站）` });
+      onSaved();
+    } catch (cause) {
+      setMessage({ kind: "error", text: cause instanceof Error ? cause.message : String(cause) });
+    } finally {
+      setSaving(false);
+    }
+  };
+
   return (
-    <>
-      <div className="flex flex-wrap items-center gap-2">
-        <Select value={author} onChange={(event) => setAuthor(event.target.value)} className="w-36">
-          <option value="">全部作者</option>
-          {dataset.authors.map((item) => (
-            <option key={item.id} value={item.id}>
-              {item.name}
-            </option>
-          ))}
-        </Select>
-        <span className="text-[12px] text-ink-faint">
-          {rows.length} / {dataset.stops.length} 站
-        </span>
+    <div className="flex min-h-0 flex-1 gap-3">
+      <div className="flex min-w-0 flex-1 flex-col gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <Select value={author} onChange={(event) => setAuthor(event.target.value)} className="w-36">
+            <option value="">全部作者</option>
+            {dataset.authors.map((item) => (
+              <option key={item.id} value={item.id}>
+                {item.name}
+              </option>
+            ))}
+          </Select>
+          <Button onClick={startNew}>新增站点</Button>
+          <span className="text-[12px] text-ink-faint">
+            {rows.length} / {dataset.stops.length} 站
+          </span>
+        </div>
+
+        {message?.kind === "ok" && <OkNote>{message.text}</OkNote>}
+        {message?.kind === "error" && panel === undefined && <ErrorNote>{message.text}</ErrorNote>}
+
+        <StopsTable
+          dataset={dataset}
+          rows={rows}
+          onSelect={(stop) => {
+            setMessage(undefined);
+            setPanel({ stop, isNew: false });
+          }}
+        />
       </div>
-      <Table>
-        <thead>
-          <tr>
-            <Th className="w-20">作者</Th>
-            <Th className="w-32">地名</Th>
-            <Th className="w-24">年段</Th>
-            <Th className="w-16">类型</Th>
-            <Th className="w-16">作品</Th>
-            <Th>依据</Th>
-            <Th className="w-44">id</Th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((stop) => {
-            const place = placeById.get(stop.place);
-            const count = workCount.get(stop.id) ?? 0;
-            return (
-              <tr key={stop.id} className="hover:bg-paper-deep/60">
-                <Td className="whitespace-nowrap">{authorName.get(stop.author) ?? stop.author}</Td>
-                <Td className="whitespace-nowrap">{place?.song ?? stop.place}</Td>
-                <Td className="whitespace-nowrap tabular-nums">{yearRange(stop.from, stop.to)}</Td>
-                <Td className="whitespace-nowrap">
-                  <Badge tone={stop.kind === "贬所" ? "cinnabar" : "ink"}>{stop.kind}</Badge>
-                </Td>
-                <Td className="tabular-nums">{count === 0 ? "—" : count}</Td>
-                <Td className="max-w-[32rem] text-ink-soft">{stop.note ?? "—"}</Td>
-                <Td className="whitespace-nowrap text-[11px] text-ink-faint">{stop.id}</Td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </Table>
-      {rows.length === 0 && <Empty>没有匹配的站点</Empty>}
-    </>
+
+      {panel !== undefined && (
+        <aside className="w-[24rem] shrink-0 overflow-hidden border border-ink/10 bg-paper">
+          <StopEditor
+            key={panel.stop.id === "" ? "new" : panel.stop.id}
+            stop={panel.stop}
+            dataset={dataset}
+            isNew={panel.isNew}
+            saving={saving}
+            message={message?.kind === "error" ? message : undefined}
+            onSave={(stop) => void handleSave(stop, panel.isNew)}
+            onCancel={() => setPanel(undefined)}
+          />
+        </aside>
+      )}
+    </div>
   );
 }

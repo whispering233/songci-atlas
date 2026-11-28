@@ -44,7 +44,8 @@ const compiledDir = new URL("../../../data/compiled/", import.meta.url);
 const textbaseDir = new URL("../../../data/textbase/", import.meta.url);
 const knownGapsFile = new URL("../../../data/known-gaps.json", import.meta.url);
 const worksFile = fileURLToPath(new URL("works.json", compiledDir));
-/**: 整份 works.json 约 90 KB；4 MB 足够挡住误粘贴的大文件 */
+const stopsFile = fileURLToPath(new URL("stops.json", compiledDir));
+/** 整份 works.json 约 90 KB、stops.json 更小；4 MB 足够挡住误粘贴的大文件 */
 const BODY_LIMIT = 4 * 1024 * 1024;
 
 const readJson = <T>(url: URL): T => JSON.parse(readFileSync(url, "utf8")) as T;
@@ -91,6 +92,12 @@ const loadTextbase = () =>
     return { file, authorId: TEXTBASE_TO_AUTHOR[file] ?? file, pieces };
   });
 
+/** L1 + L2 与 `validate:data` 同口径；只读校验与写入闸门共用 */
+const validateAll = (dataset: Dataset): Issue[] => [
+  ...validateDataset(dataset, loadKnownGaps()),
+  ...validateProvenance({ dataset, textbase: loadTextbase(), registry: loadRegistry() }),
+];
+
 // ---- 安全边界：只认本机 Host / Origin + 自定义头（§6） ----
 
 const LOCAL_HOSTNAMES = new Set(["127.0.0.1", "localhost"]);
@@ -123,19 +130,27 @@ app.get("/api/dataset", (c) => c.json(loadDataset()));
 
 app.get("/api/validate", (c) => {
   const dataset = loadDataset();
-  const issues: Issue[] = [
-    ...validateDataset(dataset, loadKnownGaps()),
-    ...validateProvenance({ dataset, textbase: loadTextbase(), registry: loadRegistry() }),
-  ];
+  const issues = validateAll(dataset);
   const errors = issues.filter((issue) => issue.level === "error").length;
   return c.json({ issues, errors, warnings: issues.length - errors });
 });
 
 /**
- * 写入通道（T6a）：整份 works 数组替换 → 两层校验 → 失败不落盘 → 原子写。
- * 只写 `data/compiled/works.json`；其他实体在 T7/T8 接入时复用同一套校验。
+ * 写入通道（T6a/T7）：整份实体数组替换 → 两层校验 → 失败不落盘 → 原子写。
+ * 只写白名单内的文件；T8 的作者接入同一路由与校验。
  */
-app.put("/api/dataset/works", async (c) => {
+const WRITABLE = {
+  works: { file: worksFile, label: "作品" },
+  stops: { file: stopsFile, label: "站点" },
+} as const;
+
+app.put("/api/dataset/:entity", async (c) => {
+  const entity = c.req.param("entity");
+  if (entity !== "works" && entity !== "stops") {
+    return c.json({ error: `未知实体「${entity}」` }, 404);
+  }
+  const config = WRITABLE[entity];
+
   const declared = Number(c.req.header("content-length") ?? "0");
   if (Number.isFinite(declared) && declared > BODY_LIMIT) {
     return c.json({ error: "请求体过大（上限 4 MB）" }, 413);
@@ -143,23 +158,24 @@ app.put("/api/dataset/works", async (c) => {
 
   const body: unknown = await c.req.json().catch(() => undefined);
   if (!Array.isArray(body) || !body.every(isRecord)) {
-    return c.json({ error: "请求体必须是作品对象数组" }, 400);
+    return c.json({ error: `请求体必须是${config.label}对象数组` }, 400);
   }
 
+  const base = loadDataset();
   // SAFETY: 元素已逐个确认是对象（isRecord）；字段口径由 validateDataset / validateProvenance 全量校验，
-  // 这里只把 unknown[] 桥接成 Work[]，不做任何字段假设。
-  const dataset: Dataset = { ...loadDataset(), works: body as unknown as Work[] };
-  const issues: Issue[] = [
-    ...validateDataset(dataset, loadKnownGaps()),
-    ...validateProvenance({ dataset, textbase: loadTextbase(), registry: loadRegistry() }),
-  ];
+  // 这里只把 unknown[] 桥接成实体类型，不做任何字段假设。
+  const dataset: Dataset =
+    entity === "works"
+      ? { ...base, works: body as unknown as Work[] }
+      : { ...base, stops: body as unknown as Stop[] };
+  const issues = validateAll(dataset);
   const errors = issues.filter((issue) => issue.level === "error").length;
   if (errors > 0) {
     return c.json({ error: "校验未通过，未落盘", errors, issues }, 400);
   }
 
-  await writeFile(worksFile, `${JSON.stringify(body, null, 2)}\n`, { encoding: "utf8" });
-  return c.json({ ok: true, works: body.length, warnings: issues.length });
+  await writeFile(config.file, `${JSON.stringify(body, null, 2)}\n`, { encoding: "utf8" });
+  return c.json({ ok: true, [entity]: body.length, warnings: issues.length });
 });
 
 app.get("/api/textbase", (c) => c.json(textbaseSummaries()));
