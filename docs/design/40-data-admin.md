@@ -17,7 +17,7 @@
 | :--- | :--- | :--- | :--- |
 | `authors` | `name` `aliases` `birth` `death` `birth_precision` `dynasty_stage` `bio_short` `source` | `id`（新建时填，之后只读） | 新增作者要求底本文件已存在 |
 | `stops` | `place` `from` `to` `precision` `kind` `note` `source` | `id`（自动生成） | 地名从库中选，不可新建 |
-| `works` | `stop` `year` `precision` `evidence` `note` `source[1..]` | `id`、`rhythmic`、`rhythmic_raw`、`mode`、`preface`、`text`、`source[0]`、`reviewed` | 正文、词牌与宫调均来自底本，见 §3.3 |
+| `works` | `stop` `year` `evidence` `note` `source[1..]` | `id`、`rhythmic`、`rhythmic_raw`、`mode`、`preface`、`text`、`source[0]`、`reviewed` | 正文、词牌与宫调均来自底本；`precision` 由三态推导，不单独填，见 §3.3 |
 | `places` | — | 全部 | 只读；新增地名仍走脚本/PR |
 
 **不做**：校勘、删除、批量导入导出、多用户、手打正文、新建地名、编辑 `textbase`。
@@ -40,10 +40,11 @@
 
 1. 选作者 → 拉该作者底本条目（只读）；
 2. 列表标出「已晋升」：由**正文精确匹配**实时判定，不落字段；
-3. 选一条 → 生成草稿：`text` / `preface` / `mode`（底本有则带入）/ `source[0]`（含卷次）原样带入；`rhythmic` 取登记表归一结果；`rhythmic_raw` 存底本原字；
+3. 选一条 → 生成草稿：`text` / `preface` / `mode`（底本有则带入）/ `source[0]`（含卷次）原样带入；`rhythmic` 取登记表归一结果；`rhythmic_raw` 存底本原字；`source[1]` 先置「编年依据待补」，保存时按 `evidence` 补前缀；
 4. **词牌只读**：`rhythmic` 由底本经登记表归一得到。底本词牌脱误（如 8 首《踏莎行》脱成「莎行」）在 `rhythmics-map.ts` 的 `RAW_SPELLINGS` 修正后重跑 `build:rhythmics`，不在晋升时改选——否则「登记表 ↔ 底本」不再一一对应。正文与小序（`text` / `preface`）同样只读；
-5. 填 `stop`（该作者的站点）、`year`、`precision`、`evidence`、`note`；
+5. 填 `stop`（该作者的站点）、`year`、`evidence`、`note`；`precision` 由三态推导（未系地 / 只系地 = `uncertain`，已编年 = `year`，`month` 保留）；切到「已编年」时若依据仍是「未编年」，自动改为「编年结论」；
 6. 保存 → 两层校验 → 落盘。
+
 - **闸门**：正文必须存在于该作者底本；同一正文不得重复晋升；`year` 必须落在所属站点区间内；`precision = uncertain` 时无 `year`。
 
 ## 4. 校验分层
@@ -55,7 +56,7 @@
 
 - 两层都是纯函数，脚本（`validate:data`）与编辑台共用同一份实现，规则不写两遍。
 - L2 依赖约 1.4 MB 底本，**不并入 L1**：只校验数据集时不该被迫加载底本。
-- 保存前必须两层全绿；错误以 `works[3].year` 这样的路径返回，界面把路径映射到表单控件。
+- 保存前必须两层全绿；错误以 `works[3].year` 这样的路径返回；保存面板展示前三条，校验屏按 `path` 跳到对应实体并高亮该行（T9）。
 - 底本切分异常（约 0.8%）属于 L2 无法判定的情形：L2 只保证"与底本一致"，不保证"底本本身正确"。
 
 ## 5. 写入模型
@@ -83,7 +84,7 @@
 
 | 屏 | 内容 |
 | :--- | :--- |
-| 作品 | 左列表（作者 / 证据 / 是否系地 / 年份区间 / 正文检索）+ 右表单；正文、小序、宫调只读并保持底本原字 |
+| 作品 | 左列表（年份 / 作者 / 词牌 / 站点 / 依据 / 备注 / id；作者筛选，词牌、小序与正文检索；站点列显示「未系地」）+ 右表单；正文、小序、宫调只读并保持底本原字 |
 | 站点 | 按作者分组；地名选择器显示「宋名 · 今名 · 层级」；区间重叠就地提示 |
 | 作者 | 列表 + 表单 + 新增向导（只列未被占用的底本文件） |
 | 地名 | 只读表：宋名 / 今名 / 坐标 / 层级 / 路 / 出处 / 被引用次数；页头说明「新增地名须过坐标与沿革核对」 |
@@ -92,8 +93,8 @@
 - 骨架按 `shadcn-admin` 的布局与组件语义**自建**（Button / Input / Select / Badge / Table），不引 Radix；主题走 Tailwind 4 `@theme`；
 - 主题把 shadcn 语义色映射到 `shared/styles/tokens.css`：纸底 `#f2ece0`、墨 `#2a2622`、朱砂 `#b2371f`、圆角 0–2px、宋体；
 - 竖排只用于正文预览，表单一律横排；
-- **三态联动**：未系地 → 清空 `stop` / `year` 并锁 `precision = uncertain`；只系地待年 → 清空 `year`；已编年 → `year` 必填且落在站点区间内；
-- **干支/年号提示**：年份输入旁给候选（六十甲子 + 年号区间，限定作者生卒年内），只读辅助数据，不进 schema。
+- **三态联动**：未系地 → 清空 `stop` / `year` 并锁 `precision = uncertain`；只系地待年 → 清空 `year`；已编年 → `year` 必填且落在站点区间内，`month` 保留；已编年时若 `evidence = 未编年` 自动改为「编年结论」，清空编年时「编年结论 / 自证」自动降回「未编年」；
+- **干支/年号提示**：年份输入旁给候选（六十甲子 + 年号区间，限定作者生卒年内；卒年无考按 `birth + 90` 截断），只读辅助数据，不进 schema。
 
 ## 8. 落位与命令
 

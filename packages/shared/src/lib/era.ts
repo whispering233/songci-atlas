@@ -100,6 +100,11 @@ const TRADITIONAL_TO_SIMPLIFIED: Record<string, string> = {
   國: "国",
   觀: "观",
   曆: "历",
+  熈: "熙",
+  厯: "历",
+  寳: "宝",
+  寜: "宁",
+  寕: "宁",
   祐: "祐",
 };
 

@@ -31,6 +31,11 @@ describe("干支与年号（era）", () => {
     expect(suggestYears("紹熙辛亥除夕", 1155, 1221).map((hint) => hint.year)).toEqual([1191]);
   });
 
+  it("异体年号也能归一：寶慶丙戌 → 1226，熈寧戊申 → 1068", () => {
+    expect(suggestYears("寶慶丙戌", 1155, 1245).map((hint) => hint.year)).toEqual([1226]);
+    expect(suggestYears("熈寧戊申", 1037, 1101).map((hint) => hint.year)).toEqual([1068]);
+  });
+
   it("没有干支时不产生候选", () => {
     expect(suggestYears("中秋作夲名小秦王入腔即陽關曲", 1037, 1101)).toEqual([]);
   });

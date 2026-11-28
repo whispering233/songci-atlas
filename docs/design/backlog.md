@@ -50,6 +50,10 @@
 | 把 Actions 固定到 40 位 commit SHA | 现行工作流用可变 tag（如 `actions/checkout@v6`），有供应链风险；需逐个查到 SHA 后替换 |
 | 冒烟测试 | 目前只有单测与数据校验，缺浏览器端冒烟 |
 | 无障碍审查 | 2026-11 实测：站点圆点（33 个 SVG circle）无无障碍名；竖排地名标签是 0×0 的 divIcon 但带 `tabindex=0`，键盘会停在不可见元素上；`aria-label` 计数为 0。需一轮键盘/读屏审查 |
+| 编辑台并发保护 | 整文件 PUT 基于内存快照，两个标签页各自保存会静默覆盖；需 `If-Match` / 内容哈希 → 409 |
+| 编辑台纯函数单测 | `packages/admin/src/lib/work.ts`（`nextWorkId` / `buildSource` / `applyState`）无 vitest 入口；补 admin 测试基建后覆盖三态往返、id 撞号、前缀归一 |
+| 校验 issue 定位到 id | issue 的 `path` 是 `works[i].year`，不带 id；保存面板只展示前 3 条。T9 做跳转时映射索引 → id，并给「查看全部」 |
+| 年号 + 数字年 + 干支 | 「淳熙十三年丙申」的 5 字前缀匹配不到 4 字年号，会回落到生卒年；补数字年解析与测试 |
 
 ## 4. 明确不做
 
