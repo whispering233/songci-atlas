@@ -14,15 +14,16 @@
 | 校验 | 自写数据校验脚本 + ESLint | 数据错误是本项目主要 bug 来源 |
 | 托管 | GitHub Pages（Actions 发布）；Cloudflare 待稳定后评估 | 纯静态、零额外账号；无 CDN 调优与平台侧回滚 |
 
-**不做的事**：不引入服务端、不引入数据库、不引入 SSR 框架、不引入组件库、不使用地图 CDN。
+**不做的事**：不引入**运行时**服务端、不引入数据库、不引入 SSR 框架、不使用地图 CDN；**站点产物**不引组件库（开发期编辑台 `packages/admin` 可引 Radix 原语与 shadcn 源码，见 [`40-data-admin.md`](40-data-admin.md)）。
 
 ## 2. 分包方案
 
-当前只有一个包，其余为将来预留（同级并列，不引入 `apps/` 一层）：
+当前两个包：站点与开发期编辑台；其余为将来预留（同级并列，不引入 `apps/` 一层）：
 
 ```text
 packages/
 ├── web/          现在：静态站点（含数据管线脚本）
+├── admin/        现在：开发期数据编辑台（Vite + Hono，dev-only，不进产物）
 ├── client/       将来：另一个前端应用（如有需要）
 ├── server/       将来：服务端（如有需要）
 ├── shared/       将来：从 web/src/shared 抽出的公共复用代码
@@ -30,7 +31,7 @@ packages/
 └── tools/        将来：从 web/scripts 抽出的烘焙与数据管线
 ```
 
-**包依赖链（当前）**：`web → (leaflet, react, react-dom)`；开发期 `web → (vite, typescript, vitest, tailwindcss)`。
+**包依赖链（当前）**：`web → (leaflet, react, react-dom)`；`admin → (react, hono, shadcn 源码)`（开发期专用，站点构建不依赖它）；开发期 `web → (vite, typescript, vitest, tailwindcss)`。
 
 **包依赖链（约束）**：`shared` 不得依赖任何应用包；`server` 与 `web` 不得互相依赖；`web` 与将来的 `client` 只经 `shared` 共享代码。
 
@@ -54,6 +55,8 @@ packages/web/
 1. **单向依赖**：`features/*` 之间不得互相 import；`shared/*` 不得 import `features/*`。跨功能通信只能通过 `shared` 提供的纯函数与类型。用 ESLint `no-restricted-imports` 强制。
 2. **地图层不参与 React 渲染循环**：地图实例是外部可变对象，由单一组件持有并订阅状态变化；不得让地图状态随每次渲染重建。
 3. **样式归位**：视觉样式一律写在组件的 `*.module.css`；Tailwind utility **只允许布局类**（flex/grid/gap/order/position），禁止用 utility 写色彩、字体、边框、阴影。
+
+   **唯一例外**：开发期编辑台 `packages/admin` 可引 Radix 原语与 shadcn 源码（其颜色写在 Tailwind class 里），但语义色必须映射自 `tokens.css`；该包不进站点产物（见 [`40-data-admin.md`](40-data-admin.md)）。
 
 ## 5. 数据加载策略
 

@@ -17,6 +17,7 @@ pnpm -F web build      # 产物（prebuild 自动同步编译数据）
 pnpm -F web preview    # 预览产物
 pnpm -F web validate:data   # 数据门禁
 pnpm -F web bake:map        # 重新烘焙底图资产（联网，非日常命令）
+pnpm -F admin dev           # 本地数据编辑台（仅本机，带写权限）
 ```
 
 数据与烘焙管线由独立的 Node 脚本执行（构建期），产物写入静态资源目录后不再变动：
@@ -39,10 +40,12 @@ typecheck → lint → unit test → validate-data → build
 | typecheck | 全量类型检查（strict） |
 | lint | 含分层依赖规则（禁止目录间越级 import） |
 | unit test | 纯函数：URL 解析与序列化、小序切分、注记避让 |
-| validate-data | 必填字段、`precision` 取值、出处非空、引用完整、年份自洽 |
+| validate-data | 必填字段、`precision` / `evidence` 取值、三态与年份自洽、出处非空、引用完整；来源层还查正文与词牌是否见于底本与登记表 |
 | build | 产物可生成且体积符合预算 |
 
 **数据校验是本项目的关键门禁**：数据错误比代码错误更常见，且更难在运行时发现，因此校验必须在发布前执行。
+
+`packages/admin` 只参与 `typecheck`（根命令自动覆盖），lint 用独立配置（`pnpm -F admin lint`），**不参与 `build` 与部署**。
 
 ## 4. 构建产物
 

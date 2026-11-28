@@ -59,7 +59,8 @@
 | `text` | 是 | string | — | 正文，分片存于 `paragraphs` |
 | `year` | 否 | int | 960–1279 | 可比站点的 `from` 更精确 |
 | `precision` | 是 | string | `year` / `month` / `uncertain` | 仅作品可到月；`uncertain` 时 `year` 须留空 |
-| `source` | 是 | string[] | — | 底本（书 + 卷）与编年依据；须能归入“自证年份 / 编年结论 / 组词”三类之一 |
+| `evidence` | 是 | string | `自证` / `编年结论` / `组词` / `存疑` / `未编年` | 编年依据的分级；`未编年` 时 `year` 须留空；`存疑` 与 `组词` 时 `note` 必填 |
+| `source` | 是 | string[] | — | `source[0]` 为底本（书 + 卷），`source[1..]` 为编年依据细节；分级见 `evidence` |
 | `reviewed` | 否 | boolean | 默认 `false` | 是否已与影印本逐字对校；`false` 时内容页须显示“未经校勘” |
 | `note` | 否 | string | — | 编年争议说明 |
 
@@ -84,6 +85,8 @@
 - 站点 `precision` 只取 `year` / `uncertain`（月粒度只对作品有意义）；
 - **语义**：站点的 `precision` 指"年段边界可考"，作品的 `precision` 指"创作时间可考"——同名不同义，实现时不得混用。
 - 任何实体的 `source` 不得为空，且不得填为"CBDB"或任何数据库名（只填原典）。
+- `works.evidence` 必填；`evidence = 未编年` 时 `year` 必须缺失（**只约束“无年”，不约束“无站”**——系地待年仍成立）；`evidence ∈ {存疑, 组词}` 时 `note` 必填。
+- `works.rhythmic` 必须存在于 `data/compiled/rhythmics.json` 的 key 集合；作品正文必须存在于该作者的 `data/textbase/` 条目。两条由**来源校验**（`validateProvenance`）执行，不在数据集校验内，见 [`../design/40-data-admin.md`](../design/40-data-admin.md) §4。
 
 ## 6. 索引需求
 
