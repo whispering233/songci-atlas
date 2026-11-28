@@ -26,7 +26,7 @@
 
 ### 3.1 新增作者
 
-- **前置**：`data/textbase/{file}.json` 已存在，且已在 `packages/web/scripts/textbase-authors.ts` 的 `TEXTBASE_TO_AUTHOR` 登记 `file → authorId`。构建期 `resolveTextbaseAuthors` 强制 `authors.json` 与底本文件一一对应，无底本的词人不能先建档案；未登记的底本文件会直接报错。
+- **前置**：`data/textbase/{file}.json` 已存在，且已在 `packages/shared/src/lib/textbase.ts` 的 `TEXTBASE_TO_AUTHOR` 登记 `file → authorId`。构建期 `resolveTextbaseAuthors` 强制 `authors.json` 与底本文件一一对应，无底本的词人不能先建档案；未登记的底本文件会直接报错。
 - **步骤**：选一个未被占用的底本文件 → 填 `id`（小写拼音，可与文件名不同，如 `baishi` → `jiangkui`）→ 填常用名、生卒与 `birth_precision`、`dynasty_stage`、`bio_short`（≤120 字）、`source`。
 - **闸门**：`id` 不与既有重复；底本文件未被其他作者占用；`source` 只能是原典。
 

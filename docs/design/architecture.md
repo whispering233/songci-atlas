@@ -18,20 +18,20 @@
 
 ## 2. 分包方案
 
-当前两个包：站点与开发期编辑台；其余为将来预留（同级并列，不引入 `apps/` 一层）：
+当前三个包：站点、数据层、开发期编辑台；其余为将来预留（同级并列，不引入 `apps/` 一层）：
 
 ```text
 packages/
 ├── web/          现在：静态站点（含数据管线脚本）
+├── shared/       现在：数据层（类型、校验、底本映射），web 与 admin 共用
 ├── admin/        现在：开发期数据编辑台（Vite + Hono，dev-only，不进产物）
 ├── client/       将来：另一个前端应用（如有需要）
 ├── server/       将来：服务端（如有需要）
-├── shared/       将来：从 web/src/shared 抽出的公共复用代码
 ├── db/           将来：数据模型与迁移
 └── tools/        将来：从 web/scripts 抽出的烘焙与数据管线
 ```
 
-**包依赖链（当前）**：`web → (leaflet, react, react-dom)`；`admin → (react, hono, shadcn 源码)`（开发期专用，站点构建不依赖它）；开发期 `web → (vite, typescript, vitest, tailwindcss)`。
+**包依赖链（当前）**：`shared → (无)`；`web → shared + (leaflet, react, react-dom)`；`admin → shared + (hono)`（开发期专用，站点构建不依赖它）；开发期 `web → (vite, typescript, vitest, tailwindcss)`。
 
 **包依赖链（约束）**：`shared` 不得依赖任何应用包；`server` 与 `web` 不得互相依赖；`web` 与将来的 `client` 只经 `shared` 共享代码。
 

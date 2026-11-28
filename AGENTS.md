@@ -14,6 +14,7 @@
 ```bash
 pnpm install
 pnpm -F web dev        # 开发（predev 自动同步编译数据）
+pnpm -F admin dev      # 本地数据编辑台（仅本机）
 pnpm -F web build      # tsc + vite
 pnpm -F web preview    # 预览产物
 pnpm -F web validate:data

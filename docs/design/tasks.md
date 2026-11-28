@@ -3,7 +3,7 @@
 > 本文件只放**进行中 / 待排期**的任务卡；卡完成后删除，实现记录只进 `CHANGELOG.md`。
 > 不属于任务卡的事项（内容 / 功能 / 工程待办）登记在 [`backlog.md`](backlog.md)。
 
-**当前 6 张卡（T4–T9）待排期。** T1（`packages/shared`）、T2（`works.evidence`）、T3（来源校验）已完成并合入（`d4e1935`）。v0.0.3 已发布（2026-11-28）。
+**当前 5 张卡（T5–T9）待排期。** T1–T4 已完成并合入（`a1d9259`）。v0.0.3 已发布（2026-11-28）。
 
 ## 1. 执行约束（每张卡都适用）
 
@@ -27,7 +27,7 @@ GeoNames 对这 9 条无独立点位；Wikimedia 与 Overpass 在本项目网络
 ### 依赖与并行
 
 ```text
-串行：T4 → T5 → T6 → T7 → T8 → T9
+串行：T5 → T6 → T7 → T8 → T9
 可并行：T6 / T7 / T8 在 T5 交付表单原语后，若各自只新增自己目录，可并行；
         首轮建议串行，先验证一套表单原语，再放开。
 ```
@@ -36,13 +36,6 @@ GeoNames 对这 9 条无独立点位；Wikimedia 与 Overpass 在本项目网络
 改动数据或类型时额外跑 `pnpm -F web build`。
 
 ---
-
-### T4 · `packages/admin` 骨架 + 只读 API + 安全
-
-- **范围**：新包（`package.json` / `tsconfig.json` / `vite.config.ts` / `server/`）；Hono 挂 `configureServer`；`GET /api/dataset`、`GET /api/textbase`（清单：file / authorId / count）与 `GET /api/textbase/:authorId`（条目）、`GET /api/registry`；`server.host = 127.0.0.1`；根 `eslint.config.js` 忽略 admin；锁文件更新。作者↔底本映射（`TEXTBASE_TO_AUTHOR` + `resolveTextbaseAuthors`）先从 `packages/web/scripts/textbase-authors.ts` 迁到 `packages/shared/src/lib/textbase.ts`，更新 web 侧 import；admin 不得跨包相对引用。
-- **验收**：`pnpm -F admin dev` 起得来且只绑本机；三条 GET 返回正确条数（4 作者 / 22 份底本 / 516 词牌）；`curl` 从非白名单 Origin 访问被拒；总闸门全绿。
-- **上限**：只做 GET 与安全；不做 PUT、不做界面。
-- **依赖**：T3。
 
 ### T5 · 编辑台界面壳（主题 + 5 屏导航 + 只读表）
 
