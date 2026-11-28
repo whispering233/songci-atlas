@@ -3,7 +3,7 @@
 > 本文件只放**进行中 / 待排期**的任务卡；卡完成后删除，实现记录只进 `CHANGELOG.md`。
 > 不属于任务卡的事项（内容 / 功能 / 工程待办）登记在 [`backlog.md`](backlog.md)。
 
-**当前 7 张卡（T3–T9）待排期。** T1（`packages/shared`）、T2（`works.evidence`）已完成并合入（`3498c5e`）。v0.0.3 已发布（2026-11-28）。
+**当前 6 张卡（T4–T9）待排期。** T1（`packages/shared`）、T2（`works.evidence`）、T3（来源校验）已完成并合入（`d4e1935`）。v0.0.3 已发布（2026-11-28）。
 
 ## 1. 执行约束（每张卡都适用）
 
@@ -27,7 +27,7 @@ GeoNames 对这 9 条无独立点位；Wikimedia 与 Overpass 在本项目网络
 ### 依赖与并行
 
 ```text
-串行：T3 → T4 → T5 → T6 → T7 → T8 → T9
+串行：T4 → T5 → T6 → T7 → T8 → T9
 可并行：T6 / T7 / T8 在 T5 交付表单原语后，若各自只新增自己目录，可并行；
         首轮建议串行，先验证一套表单原语，再放开。
 ```
@@ -37,17 +37,10 @@ GeoNames 对这 9 条无独立点位；Wikimedia 与 Overpass 在本项目网络
 
 ---
 
-### T3 · 来源校验 `validateProvenance` + 修 15 条词牌不一致
-
-- **范围**：新纯函数 `packages/shared/src/lib/provenance.ts`（不读文件，入参为数据集 + 底本 + 登记表）：作品正文 ∈ 该作者底本；`rhythmic ∈ 登记表 key`；`rhythmic_raw` 与底本原字一致；按登记表建 `raw → key`，要求 `work.rhythmic` 等于底本原字归一后的 key。`validate-data.ts` 加载 22 份底本与 `rhythmics.json`（经 `TEXTBASE_TO_AUTHOR` 映射）后调用；`rhythmics-map.ts` 的 **`RAW_SPELLINGS`** 加 `莎行 → 踏莎行`（整词脱字，非字符级归一）；重跑 `build:rhythmics`；7 首繁体 `rhythmic` 改简体并补 `rhythmic_raw`。
-- **验收**：`pnpm validate:data` 0 错误；登记表 **517 → 516**、`莎行` 条目消失、`踏莎行` count **30 → 37**（姜夔那首已在 30 内，不是 38）；7 首归位（`南鄉子`→`南乡子` 等，`rhythmic_raw` 存繁体）；注入一条未登记词牌与一条孤儿正文各报 1 条。
-- **上限**：只处理这 15 条（7 + 8）；不做全量对校，不改底本原文。
-- **依赖**：T2。
-
 ### T4 · `packages/admin` 骨架 + 只读 API + 安全
 
 - **范围**：新包（`package.json` / `tsconfig.json` / `vite.config.ts` / `server/`）；Hono 挂 `configureServer`；`GET /api/dataset`、`GET /api/textbase/:authorId`、`GET /api/registry`；`server.host = 127.0.0.1`；根 `eslint.config.js` 忽略 admin；锁文件更新。
-- **验收**：`pnpm -F admin dev` 起得来且只绑本机；三条 GET 返回正确条数（4/22/517）；`curl` 从非白名单 Origin 访问被拒；总闸门全绿。
+- **验收**：`pnpm -F admin dev` 起得来且只绑本机；三条 GET 返回正确条数（4/22/516）；`curl` 从非白名单 Origin 访问被拒；总闸门全绿。
 - **上限**：只做 GET 与安全；不做 PUT、不做界面。
 - **依赖**：T3。
 

@@ -17,7 +17,7 @@
 | :--- | :--- | :--- | :--- |
 | `authors` | `name` `aliases` `birth` `death` `birth_precision` `dynasty_stage` `bio_short` `source` | `id`（新建时填，之后只读） | 新增作者要求底本文件已存在 |
 | `stops` | `place` `from` `to` `precision` `kind` `note` `source` | `id`（自动生成） | 地名从库中选，不可新建 |
-| `works` | `stop` `year` `precision` `evidence` `note` `source[1..]`、**晋升时的 `rhythmic`** | `id`、`rhythmic_raw`、`mode`、`preface`、`text`、`source[0]`、`reviewed` | 正文与宫调来自底本，见 §3.3 |
+| `works` | `stop` `year` `precision` `evidence` `note` `source[1..]` | `id`、`rhythmic`、`rhythmic_raw`、`mode`、`preface`、`text`、`source[0]`、`reviewed` | 正文、词牌与宫调均来自底本，见 §3.3 |
 | `places` | — | 全部 | 只读；新增地名仍走脚本/PR |
 
 **不做**：校勘、删除、批量导入导出、多用户、手打正文、新建地名、编辑 `textbase`。
@@ -41,7 +41,7 @@
 1. 选作者 → 拉该作者底本条目（只读）；
 2. 列表标出「已晋升」：由**正文精确匹配**实时判定，不落字段；
 3. 选一条 → 生成草稿：`text` / `preface` / `mode`（底本有则带入）/ `source[0]`（含卷次）原样带入；`rhythmic` 取登记表归一结果；`rhythmic_raw` 存底本原字；
-4. **词牌例外**：底本可能脱误词牌（8 首《踏莎行》脱成「莎行」），因此 `rhythmic` 允许在晋升时从登记表中改选。与底本归一结果不一致时 `note` 必填，说明校正依据。正文与小序（`text` / `preface`）仍然只读；
+4. **词牌只读**：`rhythmic` 由底本经登记表归一得到。底本词牌脱误（如 8 首《踏莎行》脱成「莎行」）在 `rhythmics-map.ts` 的 `RAW_SPELLINGS` 修正后重跑 `build:rhythmics`，不在晋升时改选——否则「登记表 ↔ 底本」不再一一对应。正文与小序（`text` / `preface`）同样只读；
 5. 填 `stop`（该作者的站点）、`year`、`precision`、`evidence`、`note`；
 6. 保存 → 两层校验 → 落盘。
 - **闸门**：正文必须存在于该作者底本；同一正文不得重复晋升；`year` 必须落在所属站点区间内；`precision = uncertain` 时无 `year`。
@@ -51,7 +51,7 @@
 | 层 | 纯函数 | 依赖 | 查什么 |
 | :--- | :--- | :--- | :--- |
 | L1 数据集 | `validateDataset` | 四个数组 | id 唯一、引用存在、枚举合法、三态与年份自洽、站点区间不重叠、出处非空且非数据库名 |
-| L2 来源 | `validateProvenance` | 底本 3,670 条 + 词牌登记表 517 条 | 作品正文 ∈ 该作者底本；`rhythmic ∈ 登记表 key`；`rhythmic_raw` 与底本原字一致 |
+| L2 来源 | `validateProvenance` | 底本 3,670 条 + 词牌登记表 516 条 | 作品正文 ∈ 该作者底本；`rhythmic ∈ 登记表 key` 且**必须等于底本原字的归一结果**（无 note 豁免）；`rhythmic_raw` 与底本原字一致 |
 
 - 两层都是纯函数，脚本（`validate:data`）与编辑台共用同一份实现，规则不写两遍。
 - L2 依赖约 1.4 MB 底本，**不并入 L1**：只校验数据集时不该被迫加载底本。
@@ -123,7 +123,7 @@ packages/admin/
 | `places` 编辑与新增 | backlog；须先有坐标与沿革核对流程 |
 | 批量导入导出（CSV / XLSX） | backlog；18 家录完后再评估 |
 | 删除 / 软删 | backlog；先看 git 回滚是否够用 |
-| 底本词牌的系统性脱误 | 本轮只在晋升时人工改选；「莎行」这类脱误在登记表归一表里修（`莎行 → 踏莎行`），不逐个改底本 |
+| 底本词牌的系统性脱误 | 在 `rhythmics-map.ts` 的 `RAW_SPELLINGS` 修正（如 `莎行 → 踏莎行`）并重跑 `build:rhythmics`，不在录入时改选 |
 | 自动提交、多人协作 | 不做（单机单人） |
 
 ## 10. 验收
