@@ -10,7 +10,7 @@ export default defineConfig({
   base: "./",
   plugins: [react(), tailwindcss()],
   resolve: {
-    alias: { "@": entry("./src") },
+    alias: { "@": entry("./src"), "@shared": entry("../shared/src") },
   },
   build: {
     // 内容页 HTML 是构建期渲染的，要拿到内容页样式表的哈希文件名（见 scripts/build-content.ts）

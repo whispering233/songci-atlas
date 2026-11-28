@@ -24,7 +24,7 @@ import {
   RHYTHMIC_PAGE_MIN_COUNT,
   type RhythmicEntry,
 } from "@/shared/lib/rhythmics";
-import type { Work } from "@/shared/types/data";
+import type { Work } from "@shared/types/data";
 
 const dataRoot = fileURLToPath(new URL("../../../data", import.meta.url));
 const readJson = <T>(path: string): T => JSON.parse(readFileSync(path, "utf8")) as T;

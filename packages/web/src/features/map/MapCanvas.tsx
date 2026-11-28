@@ -5,7 +5,7 @@ import styles from "./MapCanvas.module.css";
 import { IMAGE_BOUNDS, SONG_VIEW, TERRAIN_FILE, TERRAIN_FILE_LO } from "./projection";
 import { clusterYearLabel, type PlaceCluster, type PlotStop } from "@/shared/lib/timeline";
 import type { AtlasState } from "@/shared/lib/url";
-import type { StopKind } from "@/shared/types/data";
+import type { StopKind } from "@shared/types/data";
 
 /** 平铺坐标数组 [lon,lat,lon,lat,…] → Leaflet 需要的 [lat,lon] 序列 */
 const toLatLngs = (flat: number[]): L.LatLngTuple[] => {

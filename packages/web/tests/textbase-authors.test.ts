@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { resolveTextbaseAuthors, TEXTBASE_TO_AUTHOR } from "../scripts/textbase-authors";
 import { AUTHOR_NAMES } from "@/content/author-names";
-import type { Author } from "@/shared/types/data";
+import type { Author } from "@shared/types/data";
 
 const dataRoot = fileURLToPath(new URL("../../../data", import.meta.url));
 const authors = JSON.parse(readFileSync(join(dataRoot, "compiled/authors.json"), "utf8")) as Author[];

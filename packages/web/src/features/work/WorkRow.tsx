@@ -1,6 +1,6 @@
 import styles from "./WorkRow.module.css";
 import { splitQuatrains } from "@/shared/lib/text";
-import type { Work } from "@/shared/types/data";
+import type { Work } from "@shared/types/data";
 
 interface Props {
   work: Work;

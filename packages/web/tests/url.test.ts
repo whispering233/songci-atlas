@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_YEAR, isStopVisible, parseState, serializeState } from "@/shared/lib/url";
-import type { Stop } from "@/shared/types/data";
+import type { Stop } from "@shared/types/data";
 
 const stop = (patch: Partial<Stop> = {}): Stop => ({
   id: "s1",

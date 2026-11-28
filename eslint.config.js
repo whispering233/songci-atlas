@@ -13,6 +13,12 @@ const sharedToFeature = {
   message: "shared 不得依赖 features：依赖方向只能是 features → shared。",
 };
 
+/** 数据层包不得反向依赖任何应用包（architecture.md §2 包依赖链） */
+const sharedPkgToApp = {
+  group: ["@/features/*", "**/features/*", "**/web/src/**"],
+  message: "packages/shared 不得依赖应用包：依赖方向只能是应用 → shared。",
+};
+
 export default tseslint.config(
   { ignores: ["**/node_modules/**", "**/dist/**", "**/coverage/**", "data/cbdb/**"] },
   js.configs.recommended,
@@ -24,5 +30,9 @@ export default tseslint.config(
   {
     files: ["packages/web/src/shared/**/*.{ts,tsx}"],
     rules: { "no-restricted-imports": ["error", { patterns: [sharedToFeature] }] },
+  },
+  {
+    files: ["packages/shared/**/*.ts"],
+    rules: { "no-restricted-imports": ["error", { patterns: [sharedPkgToApp] }] },
   },
 );

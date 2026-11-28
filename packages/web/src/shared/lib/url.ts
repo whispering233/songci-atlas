@@ -1,4 +1,4 @@
-import type { Stop } from "@/shared/types/data";
+import type { Stop } from "@shared/types/data";
 
 export type Granularity = "year" | "decade" | "all";
 

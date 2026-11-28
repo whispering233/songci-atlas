@@ -1,5 +1,5 @@
 import { isStopVisible, type AtlasState } from "@/shared/lib/url";
-import type { Dataset, Place, Stop, StopKind, Work } from "@/shared/types/data";
+import type { Dataset, Place, Stop, StopKind, Work } from "@shared/types/data";
 
 /** 站点 + 其地名解析结果，地图层只认这个结构 */
 export interface PlotStop extends Stop {

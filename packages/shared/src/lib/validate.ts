@@ -8,7 +8,7 @@ import {
   YEAR_MIN,
   type Dataset,
   type Stop,
-} from "@/shared/types/data";
+} from "../types/data";
 
 export type IssueLevel = "error" | "warning";
 

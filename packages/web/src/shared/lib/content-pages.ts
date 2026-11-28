@@ -2,7 +2,7 @@
  * 内容页（词人页 / 词牌页）的纯模型：数据合并、排序、词牌归一。
  * 组件只管画，不做任何取数判断；口径见 docs/design/30-content-pages.md。
  */
-import type { Work } from "@/shared/types/data";
+import type { Work } from "@shared/types/data";
 
 /** `data/textbase/*.json` 的条目形状（文本层，未经编年系地） */
 export interface TextbaseWork {

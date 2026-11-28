@@ -11,8 +11,8 @@ import {
   summarize,
   validateDataset,
   type KnownGaps,
-} from "@/shared/lib/validate";
-import type { Dataset } from "@/shared/types/data";
+} from "@shared/lib/validate";
+import type { Dataset } from "@shared/types/data";
 
 const FILES = {
   authors: "authors.json",

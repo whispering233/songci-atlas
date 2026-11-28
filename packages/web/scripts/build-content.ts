@@ -29,7 +29,7 @@ import {
   type RhythmicEntry,
   type RhythmicIndexRow,
 } from "@/shared/lib/rhythmics";
-import type { Author, Work } from "@/shared/types/data";
+import type { Author, Work } from "@shared/types/data";
 import { resolveTextbaseAuthors } from "./textbase-authors";
 
 const repoRoot = fileURLToPath(new URL("../../..", import.meta.url));

@@ -9,7 +9,7 @@ import {
   type RhythmicSpec,
   type TextbaseWork,
 } from "@/shared/lib/content-pages";
-import type { Work } from "@/shared/types/data";
+import type { Work } from "@shared/types/data";
 
 // 词牌登记的一条（data/compiled/rhythmics.json 的页面侧形状）
 const specs: RhythmicSpec[] = [
