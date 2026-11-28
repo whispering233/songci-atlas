@@ -3,9 +3,14 @@
  * 用法：node scripts/validate-data.ts [数据目录]，默认 data/compiled
  */
 import { existsSync } from "node:fs";
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  validateProvenance,
+  type ProvenanceRegistryEntry,
+  type ProvenanceTextbase,
+} from "@shared/lib/provenance";
 import {
   BASELINE_GAP_PREFIX,
   summarize,
@@ -13,6 +18,7 @@ import {
   type KnownGaps,
 } from "@shared/lib/validate";
 import type { Dataset } from "@shared/types/data";
+import { TEXTBASE_TO_AUTHOR } from "./textbase-authors";
 
 const FILES = {
   authors: "authors.json",
@@ -26,15 +32,22 @@ const repoRoot = fileURLToPath(new URL("../../..", import.meta.url));
 const dataDir = resolve(repoRoot, process.argv[2] ?? "data/compiled");
 /** 已知缺项基线：仓库根 data/known-gaps.json，缺文件即视为空基线 */
 const KNOWN_GAPS_FILE = join(repoRoot, "data/known-gaps.json");
+/** 来源校验的输入：22 部底本 + 词牌登记表，位置固定（不随 [数据目录] 参数移动） */
+const TEXTBASE_DIR = join(repoRoot, "data/textbase");
+const REGISTRY_FILE = join(dataDir, "rhythmics.json");
+
+async function readJson<T>(path: string): Promise<T> {
+  const raw = await readFile(path, "utf8");
+  try {
+    return JSON.parse(raw) as T;
+  } catch (cause) {
+    throw new Error(`${path} 不是合法 JSON：${(cause as Error).message}`, { cause });
+  }
+}
 
 async function loadKnownGaps(): Promise<KnownGaps> {
   if (!existsSync(KNOWN_GAPS_FILE)) return {};
-  const raw = await readFile(KNOWN_GAPS_FILE, "utf8");
-  try {
-    return JSON.parse(raw) as KnownGaps;
-  } catch (cause) {
-    throw new Error(`${KNOWN_GAPS_FILE} 不是合法 JSON：${(cause as Error).message}`, { cause });
-  }
+  return readJson<KnownGaps>(KNOWN_GAPS_FILE);
 }
 
 async function load(): Promise<Partial<Dataset>> {
@@ -42,14 +55,31 @@ async function load(): Promise<Partial<Dataset>> {
   for (const [key, file] of Object.entries(FILES) as [keyof Dataset, string][]) {
     const full = join(dataDir, file);
     if (!existsSync(full)) continue;
-    const raw = await readFile(full, "utf8");
-    try {
-      loaded[key] = JSON.parse(raw) as never;
-    } catch (cause) {
-      throw new Error(`${full} 不是合法 JSON：${(cause as Error).message}`, { cause });
-    }
+    loaded[key] = (await readJson<Dataset[keyof Dataset]>(full)) as never;
   }
   return loaded;
+}
+
+/** 来源校验的输入：底本按 TEXTBASE_TO_AUTHOR 换成 authorId，正文只留校验要用的两个字段 */
+async function loadProvenance(): Promise<{
+  textbase: ProvenanceTextbase[];
+  registry: ProvenanceRegistryEntry[];
+}> {
+  const names = (await readdir(TEXTBASE_DIR)).filter(
+    (name) => name.endsWith(".json") && name !== "normalize-map.json",
+  );
+  const textbase = await Promise.all(
+    names.map(async (name) => {
+      const file = name.replace(/\.json$/, "");
+      const pieces = await readJson<{ rhythmic: string; text: string }[]>(join(TEXTBASE_DIR, name));
+      return {
+        file,
+        authorId: TEXTBASE_TO_AUTHOR[file] ?? file,
+        pieces: pieces.map((piece) => ({ rhythmic: piece.rhythmic, text: piece.text })),
+      };
+    }),
+  );
+  return { textbase, registry: await readJson<ProvenanceRegistryEntry[]>(REGISTRY_FILE) };
 }
 
 async function main() {
@@ -67,7 +97,9 @@ async function main() {
   const loaded = await load();
   const ds: Dataset = { authors: [], places: [], stops: [], works: [], ...loaded };
   const knownGaps = await loadKnownGaps();
-  const issues = validateDataset(ds, knownGaps);
+  // 两层校验：L1 数据集（validateDataset）+ L2 来源（validateProvenance），issue 合并后一起报
+  const provenance = await loadProvenance();
+  const issues = [...validateDataset(ds, knownGaps), ...validateProvenance({ dataset: ds, ...provenance })];
   const { errors, warnings } = summarize(issues);
   const inBaseline = issues.filter((i) => i.level === "warning" && i.message.startsWith(BASELINE_GAP_PREFIX)).length;
 

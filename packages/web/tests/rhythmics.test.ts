@@ -215,8 +215,9 @@ describe("rhythmics.json 繁简与异体（本卡要修的缺陷）", () => {
   });
 
   it("建页门槛：≥5 首的词牌数与登记表自洽", () => {
-    expect(entries.filter((entry) => entry.count >= RHYTHMIC_PAGE_MIN_COUNT)).toHaveLength(130);
-    expect(pageWorthyEntries(entries)).toHaveLength(130);
+    // 《莎行》（7 首）归一进《踏莎行》后少一个词牌页，故为 129 而不是 130
+    expect(entries.filter((entry) => entry.count >= RHYTHMIC_PAGE_MIN_COUNT)).toHaveLength(129);
+    expect(pageWorthyEntries(entries)).toHaveLength(129);
   });
 });
 
