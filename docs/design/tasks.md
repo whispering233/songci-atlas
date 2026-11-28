@@ -39,8 +39,8 @@ GeoNames 对这 9 条无独立点位；Wikimedia 与 Overpass 在本项目网络
 
 ### T4 · `packages/admin` 骨架 + 只读 API + 安全
 
-- **范围**：新包（`package.json` / `tsconfig.json` / `vite.config.ts` / `server/`）；Hono 挂 `configureServer`；`GET /api/dataset`、`GET /api/textbase/:authorId`、`GET /api/registry`；`server.host = 127.0.0.1`；根 `eslint.config.js` 忽略 admin；锁文件更新。
-- **验收**：`pnpm -F admin dev` 起得来且只绑本机；三条 GET 返回正确条数（4/22/516）；`curl` 从非白名单 Origin 访问被拒；总闸门全绿。
+- **范围**：新包（`package.json` / `tsconfig.json` / `vite.config.ts` / `server/`）；Hono 挂 `configureServer`；`GET /api/dataset`、`GET /api/textbase/:authorId`、`GET /api/registry`；`server.host = 127.0.0.1`；根 `eslint.config.js` 忽略 admin；锁文件更新。作者↔底本映射（`TEXTBASE_TO_AUTHOR` + `resolveTextbaseAuthors`）先从 `packages/web/scripts/textbase-authors.ts` 迁到 `packages/shared/src/lib/textbase.ts`，更新 web 侧 import；admin 不得跨包相对引用。
+- **验收**：`pnpm -F admin dev` 起得来且只绑本机；三条 GET 返回正确条数（4 作者 / 22 份底本 / 516 词牌）；`curl` 从非白名单 Origin 访问被拒；总闸门全绿。
 - **上限**：只做 GET 与安全；不做 PUT、不做界面。
 - **依赖**：T3。
 

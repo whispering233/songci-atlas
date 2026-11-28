@@ -38,7 +38,7 @@ pnpm typecheck && pnpm lint && pnpm test && pnpm validate:data
 
 ## 5. 发布流程
 
-1. 两个 `package.json`（根与 `packages/web`）的 `version` 一起改；
+1. 两个 `package.json`（根与 `packages/web`）的 `version` 一起改；`packages/shared` 与 `packages/admin` 为私有包，版本固定 `0.0.0`，不参与发布；
 2. `CHANGELOG.md`：把 `[Unreleased]` 落成 `## [vX.Y.Z] - YYYY-MM-DD`，顶部留新的空 `[Unreleased]`；正文只写变化，不写任务卡编号；
 3. 检查链五项全绿（typecheck / lint / test / validate:data / build）；
 4. `git commit` → `git tag vX.Y.Z` → `git push && git push origin vX.Y.Z`；

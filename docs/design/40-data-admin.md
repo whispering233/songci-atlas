@@ -112,6 +112,7 @@ packages/admin/
 | `pnpm -F admin lint` | admin 独立 ESLint 配置 |
 
 - `packages/admin` 不进站点 `vite build`、不进部署产物、不进 sitemap；
+- admin 的 `server/` 通过**相对路径**引用 `packages/shared` 源码（Vite 配置上下文不保证应用 alias）；**不得**引用 `packages/web`；
 - 根 `eslint .` 忽略 `packages/admin`，由它自己的配置接管（shadcn 源码用 Tailwind 写色值，不适用站点样式铁律）；
 - 站点运行时依赖不新增一个。
 
