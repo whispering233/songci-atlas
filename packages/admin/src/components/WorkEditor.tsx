@@ -1,15 +1,13 @@
 import { useMemo, useState } from "react";
-import {
-  WORK_EVIDENCES,
-  type Dataset,
-  type Work,
-  type WorkEvidence,
-} from "../../../shared/src/types/data";
+import { type Dataset, type Work } from "../../../shared/src/types/data";
+import { suggestYears } from "../../../shared/src/lib/era";
 import { yearRange } from "../lib/format";
 import { applyState, buildSource, workState, type WorkState } from "../lib/work";
-import { Button, ErrorNote, Field, Input, Select, Textarea } from "./ui";
+import { Button, ErrorNote, Field, Select } from "./ui";
+import { WorkEvidenceFields } from "./WorkEvidenceFields";
 import { WorkPreview } from "./WorkPreview";
 import { WorkStatePicker } from "./WorkStatePicker";
+import { WorkYearField } from "./WorkYearField";
 
 interface WorkEditorProps {
   work: Work;
@@ -35,6 +33,15 @@ export function WorkEditor({ work, dataset, saving, message, onSave, onCancel }:
 
   const placeName = (placeId: string) =>
     dataset.places.find((place) => place.id === placeId)?.song ?? placeId;
+
+  const profile = dataset.authors.find((item) => item.id === draft.author);
+  // 卒年无考时按 birth + 90 截断：否则同一个干支会在 1155–1279 里给出 1246 这类不合理候选
+  const birth = profile?.birth;
+  const death = profile?.death ?? (birth === undefined ? undefined : birth + 90);
+  const hints = useMemo(
+    () => suggestYears(draft.preface ?? "", birth ?? 960, death ?? 1279),
+    [draft.preface, birth, death],
+  );
 
   const state = workState(draft);
   const canPlace = stops.length > 0;
@@ -78,50 +85,16 @@ export function WorkEditor({ work, dataset, saving, message, onSave, onCancel }:
           </Select>
         </Field>
 
-        <Field
-          label="年份"
-          hint={
-            draft.year === undefined
-              ? "未填年份 → precision = uncertain"
-              : `precision = ${draft.precision}；年份须落在站点区间内`
-          }
-        >
-          <Input
-            type="number"
-            min={960}
-            max={1279}
-            value={draft.year ?? ""}
-            onChange={(event) => {
-              const value = Number(event.target.value);
-              update({ year: event.target.value === "" || !Number.isFinite(value) ? undefined : value });
-            }}
-          />
-        </Field>
+        <WorkYearField year={draft.year} hints={hints} onChange={(year) => update({ year })} />
 
-        <Field label="编年依据" hint="存疑 / 组词 时备注必填；未编年必须无年份">
-          <Select
-            value={draft.evidence}
-            onChange={(event) => update({ evidence: event.target.value as WorkEvidence })}
-          >
-            {WORK_EVIDENCES.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </Select>
-        </Field>
-
-        <Field label="备注" hint="编年争议、分段依据、校正说明写在这里">
-          <Textarea
-            rows={2}
-            value={draft.note ?? ""}
-            onChange={(event) => update({ note: event.target.value === "" ? undefined : event.target.value })}
-          />
-        </Field>
-
-        <Field label="编年依据细节" hint="每行一条；无前缀的行按上面的依据自动补「编年：」或「未编年：」">
-          <Textarea rows={3} value={details} onChange={(event) => setDetails(event.target.value)} />
-        </Field>
+        <WorkEvidenceFields
+          evidence={draft.evidence}
+          note={draft.note}
+          details={details}
+          onEvidenceChange={(evidence) => update({ evidence })}
+          onNoteChange={(note) => update({ note })}
+          onDetailsChange={setDetails}
+        />
 
         {message !== undefined && message.kind === "error" && <ErrorNote>{message.text}</ErrorNote>}
 
