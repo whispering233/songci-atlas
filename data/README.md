@@ -24,6 +24,8 @@ pnpm validate:data        # 校验 data/compiled/
 pnpm validate:data path   # 校验指定目录（用于测试夹具）
 ```
 
+自定义目录只跑数据集校验（L1）；来源校验（L2，作品正文与词牌对底本）只在默认目录 `data/compiled` 执行。
+
 校验会拦截：id 重复、引用不存在的作者/地点/站点、`precision` 取值非法、
 `source` 为空或填了数据库名、站点区间自洽、作品年份是否落在站点区间与作者生卒年内。
 

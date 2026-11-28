@@ -29,7 +29,10 @@ const FILES = {
 
 // 脚本在 packages/web 下执行（pnpm -F web），路径基准必须是仓库根目录
 const repoRoot = fileURLToPath(new URL("../../..", import.meta.url));
+const DEFAULT_DIR = join(repoRoot, "data/compiled");
 const dataDir = resolve(repoRoot, process.argv[2] ?? "data/compiled");
+/** 自定义目录是测试夹具：作品不来自真实底本，只跑 L1 */
+const isDefaultDir = dataDir === DEFAULT_DIR;
 /** 已知缺项基线：仓库根 data/known-gaps.json，缺文件即视为空基线 */
 const KNOWN_GAPS_FILE = join(repoRoot, "data/known-gaps.json");
 /** 来源校验的输入：22 部底本 + 词牌登记表，位置固定（不随 [数据目录] 参数移动） */
@@ -61,10 +64,11 @@ async function load(): Promise<Partial<Dataset>> {
 }
 
 /** 来源校验的输入：底本按 TEXTBASE_TO_AUTHOR 换成 authorId，正文只留校验要用的两个字段 */
-async function loadProvenance(): Promise<{
-  textbase: ProvenanceTextbase[];
-  registry: ProvenanceRegistryEntry[];
-}> {
+async function loadProvenance(): Promise<
+  | { textbase: ProvenanceTextbase[]; registry: ProvenanceRegistryEntry[] }
+  | undefined
+> {
+  if (!existsSync(REGISTRY_FILE) || !existsSync(TEXTBASE_DIR)) return undefined;
   const names = (await readdir(TEXTBASE_DIR)).filter(
     (name) => name.endsWith(".json") && name !== "normalize-map.json",
   );
@@ -97,9 +101,20 @@ async function main() {
   const loaded = await load();
   const ds: Dataset = { authors: [], places: [], stops: [], works: [], ...loaded };
   const knownGaps = await loadKnownGaps();
-  // 两层校验：L1 数据集（validateDataset）+ L2 来源（validateProvenance），issue 合并后一起报
-  const provenance = await loadProvenance();
-  const issues = [...validateDataset(ds, knownGaps), ...validateProvenance({ dataset: ds, ...provenance })];
+  // 两层校验：L1 数据集（validateDataset）+ L2 来源（validateProvenance），issue 合并后一起报。
+  // 自定义目录（测试夹具）只跑 L1：夹具里的作品不对应真实底本，硬跑 L2 会全是假错。
+  const provenance = isDefaultDir ? await loadProvenance() : undefined;
+  if (provenance === undefined) {
+    console.log(
+      `[validate-data] 来源校验跳过：${
+        isDefaultDir ? "缺 rhythmics.json 或 data/textbase" : "自定义数据目录只跑数据集校验"
+      }`,
+    );
+  }
+  const issues =
+    provenance === undefined
+      ? validateDataset(ds, knownGaps)
+      : [...validateDataset(ds, knownGaps), ...validateProvenance({ dataset: ds, ...provenance })];
   const { errors, warnings } = summarize(issues);
   const inBaseline = issues.filter((i) => i.level === "warning" && i.message.startsWith(BASELINE_GAP_PREFIX)).length;
 
