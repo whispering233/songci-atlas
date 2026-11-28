@@ -1,6 +1,6 @@
 /**
  * 数据校验入口（Node 直接执行 TS，无需构建）。
- * 用法：node scripts/validate-data.ts [数据目录]，默认 data/compiled
+ * 用法：pnpm -F web validate:data [数据目录]，默认 data/compiled（自定义目录只跑 L1）
  */
 import { existsSync } from "node:fs";
 import { readFile, readdir } from "node:fs/promises";

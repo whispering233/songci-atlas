@@ -39,7 +39,7 @@ typecheck → lint → unit test → validate-data → build
 | :--- | :--- |
 | typecheck | 全量类型检查（strict） |
 | lint | 含分层依赖规则（禁止目录间越级 import） |
-| unit test | 纯函数：URL 解析与序列化、小序切分、注记避让 |
+| unit test | 纯函数：URL 解析与序列化、小序切分、注记避让、干支/年号换算、两层数据校验（L1 数据集 / L2 来源）、词牌归一与底本映射 |
 | validate-data | 必填字段、`precision` / `evidence` 取值、三态与年份自洽、出处非空、引用完整；来源层还查正文与词牌是否见于底本与登记表 |
 | build | 产物可生成且体积符合预算 |
 
@@ -51,7 +51,7 @@ typecheck → lint → unit test → validate-data → build
 
 | 项 | 说明 |
 | :--- | :--- |
-| 入口 | 单页 + 关于页 |
+| 入口 | 地图页（单页 SPA）+ 关于/数据出处页 + 内容页（构建期烤成静态 HTML，零客户端 JS） |
 | 静态数据 | 运行时并行 fetch；仓库内按来源分目录存放，构建时同步到可发布目录的 `data/`（不入库） |
 | 资产 | 预烘焙的地形、纸纹、图标、字体子集 |
 | 缓存 | 依赖托管平台的默认策略，不自建 Service Worker |

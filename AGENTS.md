@@ -29,6 +29,7 @@ pnpm typecheck && pnpm lint && pnpm test && pnpm validate:data
 - 样式：组件样式进各自 CSS Modules；tokens 只在 `src/shared/styles/tokens.css`；Tailwind 只做布局。
 - 函数入参 ≤ 5 个；纯逻辑进 `shared/lib` 并配单测。
 - 底图投影常量（`features/map/projection.ts`）与烘焙网格（`scripts/bake/grid.ts`）必须逐字一致，由 `tests/projection.test.ts` 守着；改一边必须同时改另一边。
+- 作者 id 与底本文件名是两套命名，映射只在 `packages/shared/src/lib/textbase.ts` 的 `TEXTBASE_TO_AUTHOR`，由 `tests/textbase-authors.test.ts` 守着。
 - `packages/shared` 供 web/admin 共用；`packages/admin` 不引用 `packages/web`，不进站点 build / 部署 / sitemap；编辑台只绑 `127.0.0.1`，保存不自动 commit。
 
 ## 4. 数据红线
@@ -37,6 +38,7 @@ pnpm typecheck && pnpm lint && pnpm test && pnpm validate:data
 2. 地名**索引式自建**：建置沿革回《宋史·地理志》，坐标取 GeoNames CN；不引入 ODbL / NC 许可的数据（地名库要能以 CC BY 4.0 独立发布）。
 3. **不画**现代国界、省界与并立政权；疆域页须常驻"示意性近似，非测绘成果"。
 4. 词作文本承四库本 CC BY-SA 4.0；自建层（地名、站点、编年判定）CC BY 4.0。改动任何一层都要同步 `docs/reference/data/00-index.md` 与关于页。
+5. 词牌 `rhythmic` 用**简体规范名**，底本原字只进 `rhythmic_raw`；底本脱误（如「莎行」）改 `packages/web/scripts/rhythmics-map.ts` 的 `RAW_SPELLINGS` 后重跑 `pnpm -F web build:rhythmics`，不在录入时改选。
 
 ## 5. 发布流程
 

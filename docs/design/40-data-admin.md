@@ -91,7 +91,7 @@
 | 校验 | 两层 issue 总表（级别 / 路径 / 说明）；可定位的行点击跳到对应屏并高亮该行，`registry[...]` 类不可跳 |
 
 - 骨架按 `shadcn-admin` 的布局与组件语义**自建**（Button / Input / Select / Badge / Table），不引 Radix；主题走 Tailwind 4 `@theme`；
-- 主题把 shadcn 语义色映射到 `shared/styles/tokens.css`：纸底 `#f2ece0`、墨 `#2a2622`、朱砂 `#b2371f`、圆角 0–2px、宋体；
+- 编辑台有自己的 `@theme`（`src/index.css`），色值与站点 `packages/web/src/shared/styles/tokens.css` **手工同源**：纸底 `#f2ece0`、墨 `#2a2622`、朱砂 `#b2371f`、圆角 0–2px、宋体；色值只从 `@theme` 取，组件里不写字面色；
 - 竖排只用于正文预览，表单一律横排；
 - **三态联动**：未系地 → 清空 `stop` / `year` 并锁 `precision = uncertain`；只系地待年 → 清空 `year`；已编年 → `year` 必填且落在站点区间内，`month` 保留；已编年时若 `evidence = 未编年` 自动改为「编年结论」，清空编年时「编年结论 / 自证」自动降回「未编年」；
 - **干支/年号提示**：年份输入旁给候选（六十甲子 + 年号区间，限定作者生卒年内；卒年无考按 `birth + 90` 截断），只读辅助数据，不进 schema。

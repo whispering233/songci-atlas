@@ -14,7 +14,7 @@
 | 校验 | 自写数据校验脚本 + ESLint | 数据错误是本项目主要 bug 来源 |
 | 托管 | GitHub Pages（Actions 发布）；Cloudflare 待稳定后评估 | 纯静态、零额外账号；无 CDN 调优与平台侧回滚 |
 
-**不做的事**：不引入**运行时**服务端、不引入数据库、不引入 SSR 框架、不使用地图 CDN；**站点产物**不引组件库（开发期编辑台 `packages/admin` 可引 Radix 原语与 shadcn 源码，见 [`40-data-admin.md`](40-data-admin.md)）。
+**不做的事**：不引入**运行时**服务端、不引入数据库、不引入 SSR 框架、不使用地图 CDN；**站点产物**不引组件库（开发期编辑台 `packages/admin` 按 shadcn 语义自建组件，色值走自己的 `@theme`，见 [`40-data-admin.md`](40-data-admin.md)）。
 
 ## 2. 分包方案
 
@@ -44,8 +44,9 @@ packages/web/
 │   └── data/          运行时 fetch 的数据（地名、站点、词人）
 ├── src/
 │   ├── features/      按功能切分：地图、时间轴、面板、作品卡
-│   ├── shared/        无副作用的可复用层：类型、纯函数、全局样式
-│   └── styles/        全局样式入口与 token
+│   ├── shared/        web 内部无副作用层：纯函数与全局样式（类型与两层校验在 `packages/shared`）
+│   ├── content/       内容页（词人 / 词牌）构建期渲染，零客户端 JS
+│   └── styles/        全局样式入口（token 唯一位于 `src/shared/styles/tokens.css`）
 ├── scripts/           构建期 Node 脚本（烘焙、数据管线、校验），不进产物
 └── tests/             vitest
 ```
@@ -56,7 +57,7 @@ packages/web/
 2. **地图层不参与 React 渲染循环**：地图实例是外部可变对象，由单一组件持有并订阅状态变化；不得让地图状态随每次渲染重建。
 3. **样式归位**：视觉样式一律写在组件的 `*.module.css`；Tailwind utility **只允许布局类**（flex/grid/gap/order/position），禁止用 utility 写色彩、字体、边框、阴影。
 
-   **唯一例外**：开发期编辑台 `packages/admin` 可引 Radix 原语与 shadcn 源码（其颜色写在 Tailwind class 里），但语义色必须映射自 `tokens.css`；该包不进站点产物（见 [`40-data-admin.md`](40-data-admin.md)）。
+   **唯一例外**：开发期编辑台 `packages/admin` 可用 Tailwind utility 写色值（其组件按 shadcn 语义**自建**，不引 Radix），但色值只能取自它自己的 `@theme`（与站点 `tokens.css` 手工同源，见 [`40-data-admin.md`](40-data-admin.md) §7）；该包不进站点产物。
 
 ## 5. 数据加载策略
 

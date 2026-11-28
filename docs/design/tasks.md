@@ -3,7 +3,7 @@
 > 本文件只放**进行中 / 待排期**的任务卡；卡完成后删除，实现记录只进 `CHANGELOG.md`。
 > 不属于任务卡的事项（内容 / 功能 / 工程待办）登记在 [`backlog.md`](backlog.md)。
 
-**当前无待排期卡。** 新卡按 §4 取卡方式写入；未排期事项见 [`backlog.md`](backlog.md)。
+**当前无卡。** 新卡按 §3 写入，取卡来源见 [`backlog.md`](backlog.md)。
 
 ## 1. 执行约束（每张卡都适用）
 
@@ -13,28 +13,17 @@
 4. 单条命令必须有自然终止条件；不允许开一个需要人工终止的长命令。
 5. 卡外的东西写进 [`backlog.md`](backlog.md)，不要当场做。
 6. **大卡必须分段**：一段一次 commit、每段可独立合并；跑不完时**交一个绿的部分并报明缺哪段**，不要留下红的树。
-7. 验数不许靠“看起来对”：能用脚本复算的数字（条数、匹配率、覆盖）必须脚本复算，并在汇报里贴真实输出。
+7. 验数不许靠"看起来对"：能用脚本复算的数字（条数、匹配率、覆盖）必须脚本复算，并在汇报里贴真实输出。
 8. 在托管 worktree 中若嵌套 `pnpm` 报 `ERR_PNPM_UNSAFE_TASK_RUN_STATE_PATH`（node_modules 为符号链接所致），改用 `pnpm -C packages/web run <script>` 与逐包 `tsc --noEmit -p <tsconfig>` 等价执行，并在汇报里写明用了哪个入口。
 
-## 2. 唯一的阻塞项
+## 2. 任务卡
 
-暂无；名胜点位源（9 条）的长期阻塞见 [`backlog.md`](backlog.md) §1。
-
-## 3. 任务卡
-
-### 依赖与并行
-
-```text
 无进行中卡片；新卡的串行 / 并行依赖写在卡内。
-```
 
-每张卡完成后跑一次总闸门：`pnpm typecheck && pnpm lint && pnpm test && pnpm validate:data`。
-改动数据或类型时额外跑 `pnpm -F web build`。
+每张卡完成后跑一次总闸门：`pnpm typecheck && pnpm lint && pnpm test && pnpm validate:data`；改动数据、类型或内容页时额外跑 `pnpm -F web build`。
 
----
+## 3. 取卡方式
 
-## 4. 取卡方式
-
-1. 从 [`backlog.md`](backlog.md) 选一项，按「垂直切片、可独立提交/验证/回滚」拆成卡，写进本节上方；
+1. 从 [`backlog.md`](backlog.md) 选一项，按「垂直切片、可独立提交 / 验证 / 回滚」拆成卡，写进 §2；
 2. 卡里写清**范围 / 验收 / 上限**三件，验收要能一条命令或一次点击验证；
 3. 做完删卡、补 `CHANGELOG.md`，并在相关设计文档里留结论（不留实现过程）。

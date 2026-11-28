@@ -26,7 +26,7 @@
 
 | 文档 | 职责 |
 | :--- | :--- |
-| [`api/url-protocol.md`](api/url-protocol.md) | 深链参数、组合规则、默认值、非法参数降级（本项目无后端接口） |
+| [`api/url-protocol.md`](api/url-protocol.md) | 深链参数、组合规则、默认值、非法参数降级（对外的全部接口是深链；编辑台的本机 `/api` 不是对外协议，见 [`design/40-data-admin.md`](design/40-data-admin.md)） |
 
 ## 参考资料
 
@@ -58,6 +58,6 @@
 
 | 未建 | 原因 |
 | :--- | :--- |
-| `design/config.md` | 本项目只有两个部署 secrets，已并入 `build.md` |
+| `design/config.md` | 部署无 secrets、无环境变量（Pages 用仓库自带 `GITHUB_TOKEN`），已并入 `build.md` |
 | `design/test.md` | 测试流程就是检查链的四步，已并入 `build.md` |
-| `api/00-api-index.md`、`error-code.md`、`tool-calling.md` | 本项目无后端接口，对外接口只有深链协议 |
+| `api/00-api-index.md`、`error-code.md`、`tool-calling.md` | 站点无后端接口，对外接口只有深链协议 |
