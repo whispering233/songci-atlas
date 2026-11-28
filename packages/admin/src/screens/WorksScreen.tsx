@@ -1,13 +1,27 @@
 import { useMemo, useState } from "react";
-import type { Dataset } from "../../../shared/src/types/data";
-import { Badge, Empty, Input, Select, Table, Td, Th } from "../components/ui";
-import { snippet } from "../lib/format";
-import { useLookups } from "../lib/lookups";
+import type { Dataset, Work } from "../../../shared/src/types/data";
+import { PromotionPanel } from "../components/PromotionPanel";
+import { WorkEditor } from "../components/WorkEditor";
+import { WorksTable } from "../components/WorksTable";
+import { Button, ErrorNote, Input, OkNote, Select } from "../components/ui";
+import { putWorks, type TextbasePiece } from "../lib/api";
+import { draftFromTextbase, nextWorkId } from "../lib/work";
 
-export function WorksScreen({ dataset }: { dataset: Dataset }) {
+type Panel =
+  | { kind: "edit"; work: Work; isNew: boolean }
+  | { kind: "promote"; author: string };
+
+interface WorksScreenProps {
+  dataset: Dataset;
+  onSaved: () => void;
+}
+
+export function WorksScreen({ dataset, onSaved }: WorksScreenProps) {
   const [author, setAuthor] = useState("");
   const [query, setQuery] = useState("");
-  const { authorName, stopById, placeById } = useLookups(dataset);
+  const [panel, setPanel] = useState<Panel>();
+  const [saving, setSaving] = useState(false);
+  const [message, setMessage] = useState<{ kind: "ok" | "error"; text: string }>();
 
   const rows = useMemo(
     () =>
@@ -19,73 +33,104 @@ export function WorksScreen({ dataset }: { dataset: Dataset }) {
     [dataset.works, author, query],
   );
 
+  const handlePick = (authorId: string, piece: TextbasePiece, rhythmic: string) => {
+    const work = draftFromTextbase({ author: authorId, piece, rhythmic, works: dataset.works });
+    setMessage(undefined);
+    setPanel({ kind: "edit", work, isNew: true });
+  };
+
+  const handleSave = async (work: Work, isNew: boolean) => {
+    setSaving(true);
+    setMessage(undefined);
+    try {
+      // 新作品草稿先按「未编年」发 id；保存时已定年则换成 {author}-{year}-NN（既有作品不改 id）
+      const finalWork =
+        isNew && work.year !== undefined && work.id.includes("-nc-")
+          ? { ...work, id: nextWorkId(dataset.works, work.author, work.year) }
+          : work;
+      const next = isNew
+        ? [...dataset.works, finalWork]
+        : dataset.works.map((item) => (item.id === finalWork.id ? finalWork : item));
+      const result = await putWorks(next);
+      setPanel(undefined);
+      setMessage({ kind: "ok", text: `已保存 ${finalWork.id}（共 ${result.works} 首）` });
+      onSaved();
+    } catch (cause) {
+      setMessage({ kind: "error", text: cause instanceof Error ? cause.message : String(cause) });
+    } finally {
+      setSaving(false);
+    }
+  };
+
   return (
-    <>
-      <div className="flex flex-wrap items-center gap-2">
-        <Select value={author} onChange={(event) => setAuthor(event.target.value)} className="w-36">
-          <option value="">全部作者</option>
-          {dataset.authors.map((item) => (
-            <option key={item.id} value={item.id}>
-              {item.name}
-            </option>
-          ))}
-        </Select>
-        <Input
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="检索词牌 / 小序 / 正文"
-          className="w-64"
+    <div className="flex min-h-0 flex-1 gap-3">
+      <div className="flex min-w-0 flex-1 flex-col gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <Select value={author} onChange={(event) => setAuthor(event.target.value)} className="w-36">
+            <option value="">全部作者</option>
+            {dataset.authors.map((item) => (
+              <option key={item.id} value={item.id}>
+                {item.name}
+              </option>
+            ))}
+          </Select>
+          <Input
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="检索词牌 / 小序 / 正文"
+            className="w-60"
+          />
+          <Button
+            onClick={() =>
+              setPanel({
+                kind: "promote",
+                author: author !== "" ? author : (dataset.authors[0]?.id ?? ""),
+              })
+            }
+          >
+            从底本晋升
+          </Button>
+          <span className="text-[12px] text-ink-faint">
+            {rows.length} / {dataset.works.length} 首
+          </span>
+        </div>
+
+        {message?.kind === "ok" && <OkNote>{message.text}</OkNote>}
+        {message?.kind === "error" && panel?.kind !== "edit" && <ErrorNote>{message.text}</ErrorNote>}
+
+        <WorksTable
+          dataset={dataset}
+          rows={rows}
+          onSelect={(work) => {
+            setMessage(undefined);
+            setPanel({ kind: "edit", work, isNew: false });
+          }}
         />
-        <span className="text-[12px] text-ink-faint">
-          {rows.length} / {dataset.works.length} 首
-        </span>
       </div>
-      <Table>
-        <thead>
-          <tr>
-            <Th className="w-16">年份</Th>
-            <Th className="w-20">作者</Th>
-            <Th className="w-36">词牌</Th>
-            <Th className="w-28">站点</Th>
-            <Th className="w-20">依据</Th>
-            <Th>小序 / 正文</Th>
-            <Th className="w-36">id</Th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((work) => {
-            const stop = work.stop !== undefined ? stopById.get(work.stop) : undefined;
-            const place = stop !== undefined ? placeById.get(stop.place) : undefined;
-            return (
-              <tr key={work.id} className="hover:bg-paper-deep/60">
-                <Td className="whitespace-nowrap tabular-nums">{work.year ?? "—"}</Td>
-                <Td className="whitespace-nowrap">{authorName.get(work.author) ?? work.author}</Td>
-                <Td className="whitespace-nowrap">
-                  {work.rhythmic}
-                  {work.rhythmic_raw !== undefined && work.rhythmic_raw !== work.rhythmic && (
-                    <span className="ml-1 text-[11px] text-ink-faint">底本作《{work.rhythmic_raw}》</span>
-                  )}
-                </Td>
-                <Td className="whitespace-nowrap">
-                  {place?.song ?? stop?.place ?? <span className="text-ink-faint">未系地</span>}
-                </Td>
-                <Td>
-                  <Badge
-                    tone={
-                      work.evidence === "未编年" ? "muted" : work.evidence === "自证" ? "cinnabar" : "ink"
-                    }
-                  >
-                    {work.evidence}
-                  </Badge>
-                </Td>
-                <Td className="max-w-[30rem] text-ink-soft">{snippet(work.preface ?? work.text)}</Td>
-                <Td className="whitespace-nowrap text-[11px] text-ink-faint">{work.id}</Td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </Table>
-      {rows.length === 0 && <Empty>没有匹配的作品</Empty>}
-    </>
+
+      {panel !== undefined && (
+        <aside className="w-[24rem] shrink-0 overflow-hidden border border-ink/10 bg-paper">
+          {panel.kind === "promote" ? (
+            <PromotionPanel
+              dataset={dataset}
+              works={dataset.works}
+              initialAuthor={panel.author}
+              onPick={handlePick}
+              onClose={() => setPanel(undefined)}
+            />
+          ) : (
+            <WorkEditor
+              key={panel.work.id}
+              work={panel.work}
+              dataset={dataset}
+              saving={saving}
+              message={message?.kind === "error" ? message : undefined}
+              onSave={(work) => void handleSave(work, panel.isNew)}
+              onCancel={() => setPanel(undefined)}
+            />
+          )}
+        </aside>
+      )}
+    </div>
   );
 }

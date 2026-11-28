@@ -1,0 +1,70 @@
+import type { Dataset, Work } from "../../../shared/src/types/data";
+import { snippet } from "../lib/format";
+import { useLookups } from "../lib/lookups";
+import { Badge, Empty, Table, Td, Th } from "./ui";
+
+interface WorksTableProps {
+  dataset: Dataset;
+  rows: Work[];
+  onSelect: (work: Work) => void;
+}
+
+export function WorksTable({ dataset, rows, onSelect }: WorksTableProps) {
+  const { authorName, stopById, placeById } = useLookups(dataset);
+
+  return (
+    <>
+      <Table>
+        <thead>
+          <tr>
+            <Th className="w-16">年份</Th>
+            <Th className="w-20">作者</Th>
+            <Th className="w-36">词牌</Th>
+            <Th className="w-28">站点</Th>
+            <Th className="w-20">依据</Th>
+            <Th>小序 / 正文</Th>
+            <Th className="w-36">id</Th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((work) => {
+            const stop = work.stop !== undefined ? stopById.get(work.stop) : undefined;
+            const place = stop !== undefined ? placeById.get(stop.place) : undefined;
+            return (
+              <tr
+                key={work.id}
+                onClick={() => onSelect(work)}
+                className="cursor-pointer hover:bg-paper-deep/60"
+                title="点击编辑"
+              >
+                <Td className="whitespace-nowrap tabular-nums">{work.year ?? "—"}</Td>
+                <Td className="whitespace-nowrap">{authorName.get(work.author) ?? work.author}</Td>
+                <Td className="whitespace-nowrap">
+                  {work.rhythmic}
+                  {work.rhythmic_raw !== undefined && work.rhythmic_raw !== work.rhythmic && (
+                    <span className="ml-1 text-[11px] text-ink-faint">底本作《{work.rhythmic_raw}》</span>
+                  )}
+                </Td>
+                <Td className="whitespace-nowrap">
+                  {place?.song ?? stop?.place ?? <span className="text-ink-faint">未系地</span>}
+                </Td>
+                <Td>
+                  <Badge
+                    tone={
+                      work.evidence === "未编年" ? "muted" : work.evidence === "自证" ? "cinnabar" : "ink"
+                    }
+                  >
+                    {work.evidence}
+                  </Badge>
+                </Td>
+                <Td className="max-w-[30rem] text-ink-soft">{snippet(work.preface ?? work.text)}</Td>
+                <Td className="whitespace-nowrap text-[11px] text-ink-faint">{work.id}</Td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </Table>
+      {rows.length === 0 && <Empty>没有匹配的作品</Empty>}
+    </>
+  );
+}

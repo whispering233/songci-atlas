@@ -3,6 +3,7 @@ import type {
   InputHTMLAttributes,
   ReactNode,
   SelectHTMLAttributes,
+  TextareaHTMLAttributes,
 } from "react";
 import { cn } from "../lib/cn";
 
@@ -28,6 +29,36 @@ export function Input({ className, ...props }: InputHTMLAttributes<HTMLInputElem
 
 export function Select({ className, ...props }: SelectHTMLAttributes<HTMLSelectElement>) {
   return <select className={cn(FIELD, className)} {...props} />;
+}
+
+export function Textarea({ className, ...props }: TextareaHTMLAttributes<HTMLTextAreaElement>) {
+  return (
+    <textarea
+      className={cn(
+        "w-full rounded-[2px] border border-ink/15 bg-paper px-2.5 py-2 text-[13px] leading-6 text-ink outline-none placeholder:text-ink-faint focus:border-cinnabar/60",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+export function Field({
+  label,
+  hint,
+  children,
+}: {
+  label: string;
+  hint?: string;
+  children: ReactNode;
+}) {
+  return (
+    <label className="block">
+      <span className="mb-1 block text-[11px] tracking-wide text-ink-faint">{label}</span>
+      {children}
+      {hint !== undefined && <span className="mt-1 block text-[11px] leading-4 text-ink-faint">{hint}</span>}
+    </label>
+  );
 }
 
 type Tone = "ink" | "cinnabar" | "water" | "muted";
@@ -87,6 +118,10 @@ export function ErrorNote({ children }: { children: ReactNode }) {
       {children}
     </div>
   );
+}
+
+export function OkNote({ children }: { children: ReactNode }) {
+  return <div className="border border-water/40 bg-water/5 px-3 py-2 text-[13px] text-water">{children}</div>;
 }
 
 export function Empty({ children }: { children: ReactNode }) {

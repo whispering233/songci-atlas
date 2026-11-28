@@ -39,7 +39,7 @@ export function App() {
       {dataset.loading && dataset.data === undefined && <Loading />}
       {dataset.data !== undefined && (
         <>
-          {route === "works" && <WorksScreen dataset={dataset.data} />}
+          {route === "works" && <WorksScreen dataset={dataset.data} onSaved={dataset.reload} />}
           {route === "stops" && <StopsScreen dataset={dataset.data} />}
           {route === "authors" && <AuthorsScreen dataset={dataset.data} />}
           {route === "places" && <PlacesScreen dataset={dataset.data} />}
