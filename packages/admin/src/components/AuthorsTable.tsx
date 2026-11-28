@@ -1,14 +1,21 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import type { Author, Dataset } from "../../../shared/src/types/data";
+import { cn } from "../lib/cn";
 import { lifespan } from "../lib/format";
 import { Empty, Table, Td, Th } from "./ui";
 
 interface AuthorsTableProps {
   dataset: Dataset;
+  focusId?: string;
   onSelect: (author: Author) => void;
 }
 
-export function AuthorsTable({ dataset, onSelect }: AuthorsTableProps) {
+export function AuthorsTable({ dataset, focusId, onSelect }: AuthorsTableProps) {
+  const focusedRow = useRef<HTMLTableRowElement | null>(null);
+
+  useEffect(() => {
+    focusedRow.current?.scrollIntoView({ block: "center" });
+  }, [focusId]);
   const stats = useMemo(() => {
     const stops = new Map<string, number>();
     const works = new Map<string, number>();
@@ -36,8 +43,19 @@ export function AuthorsTable({ dataset, onSelect }: AuthorsTableProps) {
           {dataset.authors.map((author) => (
             <tr
               key={author.id}
+              ref={
+                author.id === focusId
+                  ? (node) => {
+                      focusedRow.current = node;
+                    }
+                  : undefined
+              }
+              data-focus={author.id === focusId ? "true" : undefined}
               onClick={() => onSelect(author)}
-              className="cursor-pointer hover:bg-paper-deep/60"
+              className={cn(
+                "cursor-pointer hover:bg-paper-deep/60",
+                author.id === focusId && "bg-cinnabar/10",
+              )}
             >
               <Td className="whitespace-nowrap text-[11px] text-ink-faint">{author.id}</Td>
               <Td className="whitespace-nowrap">{author.name}</Td>

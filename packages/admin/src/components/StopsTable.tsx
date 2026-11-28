@@ -1,5 +1,6 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import type { Dataset, Stop } from "../../../shared/src/types/data";
+import { cn } from "../lib/cn";
 import { yearRange } from "../lib/format";
 import { useLookups } from "../lib/lookups";
 import { Badge, Empty, Table, Td, Th } from "./ui";
@@ -7,11 +8,17 @@ import { Badge, Empty, Table, Td, Th } from "./ui";
 interface StopsTableProps {
   dataset: Dataset;
   rows: Stop[];
+  focusId?: string;
   onSelect: (stop: Stop) => void;
 }
 
-export function StopsTable({ dataset, rows, onSelect }: StopsTableProps) {
+export function StopsTable({ dataset, rows, focusId, onSelect }: StopsTableProps) {
   const { authorName, placeById } = useLookups(dataset);
+  const focusedRow = useRef<HTMLTableRowElement | null>(null);
+
+  useEffect(() => {
+    focusedRow.current?.scrollIntoView({ block: "center" });
+  }, [focusId]);
 
   const workCount = useMemo(() => {
     const counts = new Map<string, number>();
@@ -43,8 +50,19 @@ export function StopsTable({ dataset, rows, onSelect }: StopsTableProps) {
             return (
               <tr
                 key={stop.id}
+                ref={
+                  stop.id === focusId
+                    ? (node) => {
+                        focusedRow.current = node;
+                      }
+                    : undefined
+                }
+                data-focus={stop.id === focusId ? "true" : undefined}
                 onClick={() => onSelect(stop)}
-                className="cursor-pointer hover:bg-paper-deep/60"
+                className={cn(
+                  "cursor-pointer hover:bg-paper-deep/60",
+                  stop.id === focusId && "bg-cinnabar/10",
+                )}
               >
                 <Td className="whitespace-nowrap">{authorName.get(stop.author) ?? stop.author}</Td>
                 <Td className="whitespace-nowrap">{place?.song ?? stop.place}</Td>

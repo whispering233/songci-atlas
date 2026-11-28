@@ -1,4 +1,6 @@
+import { useEffect, useRef } from "react";
 import type { Dataset, Work } from "../../../shared/src/types/data";
+import { cn } from "../lib/cn";
 import { snippet } from "../lib/format";
 import { useLookups } from "../lib/lookups";
 import { Badge, Empty, Table, Td, Th } from "./ui";
@@ -6,11 +8,17 @@ import { Badge, Empty, Table, Td, Th } from "./ui";
 interface WorksTableProps {
   dataset: Dataset;
   rows: Work[];
+  focusId?: string;
   onSelect: (work: Work) => void;
 }
 
-export function WorksTable({ dataset, rows, onSelect }: WorksTableProps) {
+export function WorksTable({ dataset, rows, focusId, onSelect }: WorksTableProps) {
   const { authorName, stopById, placeById } = useLookups(dataset);
+  const focusedRow = useRef<HTMLTableRowElement | null>(null);
+
+  useEffect(() => {
+    focusedRow.current?.scrollIntoView({ block: "center" });
+  }, [focusId]);
 
   return (
     <>
@@ -33,8 +41,19 @@ export function WorksTable({ dataset, rows, onSelect }: WorksTableProps) {
             return (
               <tr
                 key={work.id}
+                ref={
+                  work.id === focusId
+                    ? (node) => {
+                        focusedRow.current = node;
+                      }
+                    : undefined
+                }
+                data-focus={work.id === focusId ? "true" : undefined}
                 onClick={() => onSelect(work)}
-                className="cursor-pointer hover:bg-paper-deep/60"
+                className={cn(
+                  "cursor-pointer hover:bg-paper-deep/60",
+                  work.id === focusId && "bg-cinnabar/10",
+                )}
                 title="点击编辑"
               >
                 <Td className="whitespace-nowrap tabular-nums">{work.year ?? "—"}</Td>

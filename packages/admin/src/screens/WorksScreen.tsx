@@ -5,6 +5,7 @@ import { WorkEditor } from "../components/WorkEditor";
 import { WorksTable } from "../components/WorksTable";
 import { Button, ErrorNote, Input, OkNote, Select } from "../components/ui";
 import { putWorks, type TextbasePiece } from "../lib/api";
+import { useFocusTarget } from "../lib/focus";
 import { draftFromTextbase, nextWorkId } from "../lib/work";
 
 type Panel =
@@ -22,6 +23,7 @@ export function WorksScreen({ dataset, onSaved }: WorksScreenProps) {
   const [panel, setPanel] = useState<Panel>();
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<{ kind: "ok" | "error"; text: string }>();
+  const focusId = useFocusTarget("works");
 
   const rows = useMemo(
     () =>
@@ -101,6 +103,7 @@ export function WorksScreen({ dataset, onSaved }: WorksScreenProps) {
         <WorksTable
           dataset={dataset}
           rows={rows}
+          focusId={focusId}
           onSelect={(work) => {
             setMessage(undefined);
             setPanel({ kind: "edit", work, isNew: false });

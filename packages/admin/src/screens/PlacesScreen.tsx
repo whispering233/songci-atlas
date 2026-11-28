@@ -1,5 +1,7 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Dataset } from "../../../shared/src/types/data";
+import { cn } from "../lib/cn";
+import { useFocusTarget } from "../lib/focus";
 import { Empty, Input, Select, Table, Td, Th } from "../components/ui";
 
 const ADMIN_LEVELS = ["路", "州", "县", "名胜"] as const;
@@ -7,6 +9,12 @@ const ADMIN_LEVELS = ["路", "州", "县", "名胜"] as const;
 export function PlacesScreen({ dataset }: { dataset: Dataset }) {
   const [admin, setAdmin] = useState("");
   const [query, setQuery] = useState("");
+  const focusId = useFocusTarget("places");
+  const focusedRow = useRef<HTMLTableRowElement | null>(null);
+
+  useEffect(() => {
+    focusedRow.current?.scrollIntoView({ block: "center" });
+  }, [focusId]);
 
   const usage = useMemo(() => {
     const counts = new Map<string, number>();
@@ -67,7 +75,18 @@ export function PlacesScreen({ dataset }: { dataset: Dataset }) {
         </thead>
         <tbody>
           {rows.map((place) => (
-            <tr key={place.id} className="hover:bg-paper-deep/60">
+            <tr
+              key={place.id}
+              ref={
+                place.id === focusId
+                  ? (node) => {
+                      focusedRow.current = node;
+                    }
+                  : undefined
+              }
+              data-focus={place.id === focusId ? "true" : undefined}
+              className={cn("hover:bg-paper-deep/60", place.id === focusId && "bg-cinnabar/10")}
+            >
               <Td className="whitespace-nowrap">{place.song}</Td>
               <Td className="whitespace-nowrap">{place.admin ?? "—"}</Td>
               <Td className="whitespace-nowrap">{place.road ?? "—"}</Td>

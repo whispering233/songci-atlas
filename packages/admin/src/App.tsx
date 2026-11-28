@@ -45,7 +45,7 @@ export function App() {
           {route === "places" && <PlacesScreen dataset={dataset.data} />}
         </>
       )}
-      {route === "issues" && <IssuesScreen />}
+      {route === "issues" && <IssuesScreen dataset={dataset.data} />}
     </AppShell>
   );
 }

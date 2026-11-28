@@ -5,6 +5,7 @@ import { AuthorsTable } from "../components/AuthorsTable";
 import { Button, ErrorNote, OkNote } from "../components/ui";
 import { useAsync } from "../hooks/useAsync";
 import { fetchTextbaseSummaries, putAuthors } from "../lib/api";
+import { useFocusTarget } from "../lib/focus";
 
 interface Panel {
   author: Author;
@@ -21,6 +22,7 @@ export function AuthorsScreen({ dataset, onSaved }: AuthorsScreenProps) {
   const [panel, setPanel] = useState<Panel>();
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<{ kind: "ok" | "error"; text: string }>();
+  const focusId = useFocusTarget("authors");
 
   const startNew = () => {
     setMessage(undefined);
@@ -63,6 +65,7 @@ export function AuthorsScreen({ dataset, onSaved }: AuthorsScreenProps) {
 
         <AuthorsTable
           dataset={dataset}
+          focusId={focusId}
           onSelect={(author) => {
             setMessage(undefined);
             setPanel({ author, isNew: false });

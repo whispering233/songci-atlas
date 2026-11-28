@@ -4,6 +4,7 @@ import { StopEditor } from "../components/StopEditor";
 import { StopsTable } from "../components/StopsTable";
 import { Button, ErrorNote, OkNote, Select } from "../components/ui";
 import { putStops } from "../lib/api";
+import { useFocusTarget } from "../lib/focus";
 import { newStopDraft, nextStopId } from "../lib/stop";
 
 interface Panel {
@@ -21,6 +22,7 @@ export function StopsScreen({ dataset, onSaved }: StopsScreenProps) {
   const [panel, setPanel] = useState<Panel>();
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<{ kind: "ok" | "error"; text: string }>();
+  const focusId = useFocusTarget("stops");
 
   const rows = useMemo(
     () =>
@@ -84,6 +86,7 @@ export function StopsScreen({ dataset, onSaved }: StopsScreenProps) {
         <StopsTable
           dataset={dataset}
           rows={rows}
+          focusId={focusId}
           onSelect={(stop) => {
             setMessage(undefined);
             setPanel({ stop, isNew: false });
