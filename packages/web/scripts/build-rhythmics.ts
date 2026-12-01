@@ -13,12 +13,11 @@
  *
  * 用法：pnpm -F web build:rhythmics
  */
-import { readFile, readdir, writeFile } from "node:fs/promises";
+import { readdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
 import { mergeAuthorWorks, type AuthorInput, type TextbaseWork } from "@/shared/lib/content-pages";
-import { RHYTHMIC_PAGE_MIN_COUNT, type RhythmicEntry } from "@/shared/lib/rhythmics";
-import type { Work } from "@songci/shared/types/data";
+import { RHYTHMIC_PAGE_MIN_COUNT } from "@/shared/lib/rhythmics";
+import type { RhythmicEntry, Work } from "@songci/shared/types/data";
 import {
   KEY_SPELLINGS,
   PINYIN,
@@ -27,10 +26,9 @@ import {
   VARIANT_TO_STANDARD,
   WORD_SLUG_READINGS,
 } from "./rhythmics-map";
-import { TEXTBASE_TO_AUTHOR } from "@songci/shared/lib/textbase";
+import { authorIdOfTextbaseFile, isTextbaseFile } from "@songci/shared/lib/textbase";
+import { dataRoot, readJson } from "./_io";
 
-const repoRoot = fileURLToPath(new URL("../../..", import.meta.url));
-const dataRoot = join(repoRoot, "data");
 const outFile = join(dataRoot, "compiled/rhythmics.json");
 
 type NormalizeMap = Record<string, string>;
@@ -98,13 +96,9 @@ function noteOf(key: string, raws: string[], map: NormalizeMap): string | undefi
   return unique.length === 0 ? undefined : unique.join("；");
 }
 
-const readJson = async <T>(path: string): Promise<T> => JSON.parse(await readFile(path, "utf8")) as T;
-
 const normalizeMap = await readJson<NormalizeMap>(join(dataRoot, "textbase/normalize-map.json"));
 const works = await readJson<Work[]>(join(dataRoot, "compiled/works.json"));
-const textbaseFiles = (await readdir(join(dataRoot, "textbase"))).filter(
-  (name) => name.endsWith(".json") && name !== "normalize-map.json",
-);
+const textbaseFiles = (await readdir(join(dataRoot, "textbase"))).filter(isTextbaseFile);
 
 /** 词牌 → 作品数与原始写法 */
 const spellings = new Map<string, { raws: Set<string>; count: number }>();
@@ -132,7 +126,7 @@ const inconsistent = new Set<string>();
 
 for (const name of textbaseFiles) {
   const fileKey = name.replace(/\.json$/, "");
-  const authorId = TEXTBASE_TO_AUTHOR[fileKey] ?? fileKey;
+  const authorId = authorIdOfTextbaseFile(fileKey);
   const textbase = await readJson<TextbaseWork[]>(join(dataRoot, "textbase", name));
   const input: AuthorInput = {
     profile: { id: authorId, name: authorId },

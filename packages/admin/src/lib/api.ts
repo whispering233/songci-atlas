@@ -1,5 +1,8 @@
 import type { Issue } from "@songci/shared/lib/validate";
-import type { Author, Dataset, Stop, Work } from "@songci/shared/types/data";
+import type { Author, Dataset, RhythmicEntry, Stop, TextbasePiece, TextbaseSummary, Work } from "@songci/shared/types/data";
+
+/** 这三个形状的定义在 packages/shared/src/types/data.ts，这里转出给编辑台组件用 */
+export type { RhythmicEntry, TextbasePiece, TextbaseSummary };
 import { ADMIN_REQUEST_HEADER, ADMIN_REQUEST_VALUE } from "./config";
 
 /** 所有 /api 请求都带这个头：服务端的 Host / Origin / 自定义头三重校验之一 */
@@ -24,26 +27,11 @@ export interface ValidateResult {
 
 export const fetchValidate = (): Promise<ValidateResult> => getJson<ValidateResult>("/api/validate");
 
-/** 底本条目：与 server 的 TextbasePiece 同形；正文、小序、词牌原字只读 */
-export interface TextbasePiece {
-  rhythmic: string;
-  preface?: string;
-  text: string;
-  juan: string;
-  source: string;
-  mode?: string;
-}
-
+/** 底本条目：与 server 同形（定义在 packages/shared/src/types/data.ts）；正文、小序、词牌原字只读 */
 export interface TextbaseAuthor {
   file: string;
   authorId: string;
   pieces: TextbasePiece[];
-}
-
-export interface TextbaseSummary {
-  file: string;
-  authorId: string;
-  count: number;
 }
 
 export const fetchTextbaseSummaries = (): Promise<TextbaseSummary[]> =>
@@ -52,13 +40,6 @@ export const fetchTextbaseSummaries = (): Promise<TextbaseSummary[]> =>
 export const fetchTextbase = (authorId: string): Promise<TextbaseAuthor> =>
   getJson<TextbaseAuthor>(`/api/textbase/${encodeURIComponent(authorId)}`);
 
-export interface RhythmicEntry {
-  key: string;
-  slug: string;
-  raw: string[];
-  count: number;
-  note?: string;
-}
 
 export const fetchRegistry = (): Promise<RhythmicEntry[]> => getJson<RhythmicEntry[]>("/api/registry");
 

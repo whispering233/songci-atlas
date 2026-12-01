@@ -3,12 +3,12 @@
 > 本文件只放**进行中 / 待排期**的任务卡；卡完成后删除，实现记录只进 `CHANGELOG.md`。
 > 不属于任务卡的事项（内容 / 功能 / 工程待办）登记在 [`backlog.md`](backlog.md)。
 
-**当前 6 张卡：T05–T10。** 本轮不含结构性 UX 升级（播放 / 双层时间轴 / 移动端抽屉 / 圆点无障碍），它们已在 `backlog.md`。
+**当前 5 张卡：T06–T10。** 本轮不含结构性 UX 升级（播放 / 双层时间轴 / 移动端抽屉 / 圆点无障碍），它们已在 `backlog.md`。
 
 **依赖顺序**（按「改动范围有交集即串行」判定）：
 
 ```text
-T05 → T07 → T06 → T08 → T09 → T10
+T07 → T06 → T08 → T09 → T10
 ```
 
 T04 改动 `packages/web/src/**` 的 import 说明符，与其余各卡都有文件级交集，因此必须先去。T09 与 T10 都改 `App.tsx` / `App.module.css`，串行。
@@ -77,7 +77,7 @@ T04 改动 `packages/web/src/**` 的 import 说明符，与其余各卡都有文
 
 - **目标**：作者模式时间轴收窄到其创作区间；单作者视图可上一站/下一站；侧栏作者名可进词人页；首屏右栏不再空着；载入与失败都有可操作反馈。
 - **改动范围**：`packages/web/src/App.tsx`、`App.module.css`、`packages/web/src/shared/lib/url.ts`（只新增派生函数，**不改** `parseState` 签名）。不改地图图层与内容页。
-- **依赖**：T05（年份常量）、T08（同改 `App.module.css`）
+- **依赖**：T08（同改 `App.module.css`）
 - **上限**：3 个文件、≤8 条验收项；≤2 组浏览器验证（共 ≤3 张截图、≤12 次操作）。
 - **验收**：
   1. **区间回退规则**：`span = birth ?? 首站 from` 到 `death ?? 末站 to`。`/?author=sushi` 得 1037–1101；`/?author=liqingzhao`（无 `death`）得 1084–末站 `to`。URL 带显式 `span` 时以 `span` 为准

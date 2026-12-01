@@ -14,36 +14,18 @@ import { Hono } from "hono";
 import { writeFile } from "atomically";
 import { ADMIN_REQUEST_HEADER, ADMIN_REQUEST_VALUE } from "../src/lib/config";
 import { validateProvenance } from "../../shared/src/lib/provenance";
-import { TEXTBASE_TO_AUTHOR } from "../../shared/src/lib/textbase";
+import { authorIdOfTextbaseFile, isTextbaseFile } from "../../shared/src/lib/textbase";
 import { validateDataset, type Issue, type KnownGaps } from "../../shared/src/lib/validate";
-import type { Author, Dataset, Place, Stop, Work } from "../../shared/src/types/data";
-
-/** 底本条目（`data/textbase/*.json` 的一条）：正文、词牌与出处原样透传，界面只读 */
-export interface TextbasePiece {
-  /** 底本原字，未归一 */
-  rhythmic: string;
-  preface?: string;
-  text: string;
-  juan: string;
-  source: string;
-  mode?: string;
-}
-
-/** 词牌登记表一条（`data/compiled/rhythmics.json`），字段口径见 30-content-pages.md §2.1 */
-export interface RegistryEntry {
-  key: string;
-  slug: string;
-  raw: string[];
-  count: number;
-  note?: string;
-}
-
-/** 一部底本的清单行：文件名只用于读文本，authorId 用于关联编年数据 */
-export interface TextbaseSummary {
-  file: string;
-  authorId: string;
-  count: number;
-}
+import type {
+  Author,
+  Dataset,
+  Place,
+  RhythmicEntry,
+  Stop,
+  TextbasePiece,
+  TextbaseSummary,
+  Work,
+} from "../../shared/src/types/data";
 
 const compiledDir = new URL("../../../data/compiled/", import.meta.url);
 const textbaseDir = new URL("../../../data/textbase/", import.meta.url);
@@ -69,16 +51,13 @@ const loadKnownGaps = (): KnownGaps => {
 };
 
 /** `normalize-map.json` 是归一表、不是底本；清单不缓存，新增底本文件后刷页即可见 */
-const textbaseFiles = (): string[] =>
-  readdirSync(textbaseDir)
-    .filter((name) => name.endsWith(".json") && name !== "normalize-map.json")
-    .sort();
+const textbaseFiles = (): string[] => readdirSync(textbaseDir).filter(isTextbaseFile).sort();
 
 const textbaseSummaries = (): TextbaseSummary[] =>
   textbaseFiles().map((name) => {
     const file = name.replace(/\.json$/, "");
     const pieces = readJson<TextbasePiece[]>(new URL(name, textbaseDir));
-    return { file, authorId: TEXTBASE_TO_AUTHOR[file] ?? file, count: pieces.length };
+    return { file, authorId: authorIdOfTextbaseFile(file), count: pieces.length };
   });
 
 const loadDataset = (): Dataset => ({
@@ -88,14 +67,14 @@ const loadDataset = (): Dataset => ({
   works: readJson<Work[]>(new URL("works.json", compiledDir)),
 });
 
-const loadRegistry = (): RegistryEntry[] => readJson<RegistryEntry[]>(new URL("rhythmics.json", compiledDir));
+const loadRegistry = (): RhythmicEntry[] => readJson<RhythmicEntry[]>(new URL("rhythmics.json", compiledDir));
 
 /** L2 的输入：22 部底本，按 authorId 归位（与 validate:data 同口径） */
 const loadTextbase = () =>
   textbaseFiles().map((name) => {
     const file = name.replace(/\.json$/, "");
     const pieces = readJson<TextbasePiece[]>(new URL(name, textbaseDir));
-    return { file, authorId: TEXTBASE_TO_AUTHOR[file] ?? file, pieces };
+    return { file, authorId: authorIdOfTextbaseFile(file), pieces };
   });
 
 /** L1 + L2 与 `validate:data` 同口径；只读校验与写入闸门共用 */

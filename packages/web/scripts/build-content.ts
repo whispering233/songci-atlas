@@ -7,7 +7,7 @@
  * 2. `vite build -c vite.content.config.ts`（SSR 段）——`dist-ssr/entry-ssr.js`。
  */
 import { existsSync } from "node:fs";
-import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { mkdir, readdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { gzipSync } from "node:zlib";
@@ -27,16 +27,14 @@ import {
   buildRhythmicIndex,
   pageWorthyEntries,
   RHYTHMIC_PAGE_MIN_COUNT,
-  type RhythmicEntry,
   type RhythmicIndexRow,
 } from "@/shared/lib/rhythmics";
 import { SITE_ORIGIN } from "../site.config";
-import type { Author, Work } from "@songci/shared/types/data";
-import { resolveTextbaseAuthors } from "@songci/shared/lib/textbase";
+import type { Author, RhythmicEntry, Work } from "@songci/shared/types/data";
+import { dataRoot, readJson } from "./_io";
+import { isTextbaseFile, resolveTextbaseAuthors } from "@songci/shared/lib/textbase";
 
-const repoRoot = fileURLToPath(new URL("../../..", import.meta.url));
 const webRoot = fileURLToPath(new URL("..", import.meta.url));
-const dataRoot = join(repoRoot, "data");
 const outRoot = join(webRoot, "dist");
 const ssrRoot = join(webRoot, "dist-ssr");
 
@@ -51,10 +49,6 @@ const CONTENT_CSS_SOURCE = "src/content/content.css";
 /** 报告里的体积写法（每页 HTML 的字节数） */
 const kilobytes = (bytes: number) => `${(bytes / 1024).toFixed(1)} KB`;
 
-async function readJson<T>(path: string): Promise<T> {
-  return JSON.parse(await readFile(path, "utf8")) as T;
-}
-
 /**
  * 词人页的输入：每家在各自词集文件里取 textbase 侧全量文本，再按 `authors.id` 取 compiled 侧编年数据
  * （两套命名经 TEXTBASE_TO_AUTHOR 一一对应）。作者名与生卒优先取 authors.json；
@@ -64,7 +58,7 @@ async function loadInputs(): Promise<AuthorInput[]> {
   const authors = await readJson<Author[]>(join(dataRoot, "compiled/authors.json"));
   const works = await readJson<Work[]>(join(dataRoot, "compiled/works.json"));
   const files = (await readdir(join(dataRoot, "textbase"))).filter(
-    (name) => name.endsWith(".json") && name !== "normalize-map.json",
+    (name) => isTextbaseFile(name),
   );
 
   const resolved = resolveTextbaseAuthors({

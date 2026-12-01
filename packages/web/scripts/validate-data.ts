@@ -3,9 +3,8 @@
  * 用法：pnpm -F web validate:data [数据目录]，默认 data/compiled（自定义目录只跑 L1）
  */
 import { existsSync } from "node:fs";
-import { readFile, readdir } from "node:fs/promises";
+import { readdir } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import {
   validateProvenance,
   type ProvenanceRegistryEntry,
@@ -18,7 +17,8 @@ import {
   type KnownGaps,
 } from "@songci/shared/lib/validate";
 import type { Dataset } from "@songci/shared/types/data";
-import { TEXTBASE_TO_AUTHOR } from "@songci/shared/lib/textbase";
+import { authorIdOfTextbaseFile, isTextbaseFile } from "@songci/shared/lib/textbase";
+import { repoRoot, readJson } from "./_io";
 
 const FILES = {
   authors: "authors.json",
@@ -28,7 +28,6 @@ const FILES = {
 } as const satisfies Record<keyof Dataset, string>;
 
 // 脚本在 packages/web 下执行（pnpm -F web），路径基准必须是仓库根目录
-const repoRoot = fileURLToPath(new URL("../../..", import.meta.url));
 const DEFAULT_DIR = join(repoRoot, "data/compiled");
 const dataDir = resolve(repoRoot, process.argv[2] ?? "data/compiled");
 /** 自定义目录是测试夹具：作品不来自真实底本，只跑 L1 */
@@ -38,15 +37,6 @@ const KNOWN_GAPS_FILE = join(repoRoot, "data/known-gaps.json");
 /** 来源校验的输入：22 部底本 + 词牌登记表，位置固定（不随 [数据目录] 参数移动） */
 const TEXTBASE_DIR = join(repoRoot, "data/textbase");
 const REGISTRY_FILE = join(dataDir, "rhythmics.json");
-
-async function readJson<T>(path: string): Promise<T> {
-  const raw = await readFile(path, "utf8");
-  try {
-    return JSON.parse(raw) as T;
-  } catch (cause) {
-    throw new Error(`${path} 不是合法 JSON：${(cause as Error).message}`, { cause });
-  }
-}
 
 async function loadKnownGaps(): Promise<KnownGaps> {
   if (!existsSync(KNOWN_GAPS_FILE)) return {};
@@ -70,7 +60,7 @@ async function loadProvenance(): Promise<
 > {
   if (!existsSync(REGISTRY_FILE) || !existsSync(TEXTBASE_DIR)) return undefined;
   const names = (await readdir(TEXTBASE_DIR)).filter(
-    (name) => name.endsWith(".json") && name !== "normalize-map.json",
+    (name) => isTextbaseFile(name),
   );
   const textbase = await Promise.all(
     names.map(async (name) => {
@@ -78,7 +68,7 @@ async function loadProvenance(): Promise<
       const pieces = await readJson<{ rhythmic: string; text: string }[]>(join(TEXTBASE_DIR, name));
       return {
         file,
-        authorId: TEXTBASE_TO_AUTHOR[file] ?? file,
+        authorId: authorIdOfTextbaseFile(file),
         pieces: pieces.map((piece) => ({ rhythmic: piece.rhythmic, text: piece.text })),
       };
     }),

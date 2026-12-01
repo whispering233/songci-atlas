@@ -84,3 +84,20 @@ export function resolveTextbaseAuthors(options: TextbaseAuthorOptions): Textbase
   if (problems.length > 0) throw new Error(`textbase 与作者 id 未一一对应：\n${problems.join("\n")}`);
   return resolved;
 }
+
+/** 底本清单的判定：`data/textbase/` 下的底本 JSON（排除检索用的归一表） */
+export const isTextbaseFile = (name: string): boolean => name.endsWith(".json") && name !== "normalize-map.json";
+
+/**
+ * 底本文件名 → 作者 id。未登记直接报错，**不静默退化为文件名**：
+ * 退化会把“忘了登记”变成一个查不出来的空页，正是 resolveTextbaseAuthors 第一条要防的错。
+ */
+export const authorIdOfTextbaseFile = (file: string): string => {
+  const id = TEXTBASE_TO_AUTHOR[file];
+  if (id === undefined) {
+    throw new Error(
+      `data/textbase/${file}.json 没有登记作者 id：补 packages/shared/src/lib/textbase.ts 的 TEXTBASE_TO_AUTHOR`,
+    );
+  }
+  return id;
+};

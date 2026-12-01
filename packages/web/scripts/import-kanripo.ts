@@ -18,15 +18,7 @@
 import { access, readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-
-export interface TextbaseWork {
-  rhythmic: string;
-  preface?: string;
-  mode?: string;
-  text: string;
-  juan: string;
-  source: string;
-}
+import type { TextbasePiece } from "@songci/shared/types/data";
 
 export interface Book {
   /** 词人 id，即产物文件名 */
@@ -296,12 +288,12 @@ function junctionOf(body: string): number {
 }
 
 /** 把轉踏拆成單首；任一組定位失敗或長度誇張就整條回退，不冒險切。 */
-function splitZhuanTa(work: TextbaseWork): TextbaseWork[] {
+function splitZhuanTa(work: TextbasePiece): TextbasePiece[] {
   if (!work.rhythmic.includes(ZHUANTA.rhythmic) || !work.text.includes("右")) return [work];
   const parts = work.text.split(/右([^\u3000]{1,10})/);
   if (parts.length < 3) return [work];
 
-  const out: TextbaseWork[] = [];
+  const out: TextbasePiece[] = [];
   for (let i = 0; i + 1 < parts.length; i += 2) {
     const body = (parts[i] ?? "").replace(/\u3000/g, "");
     const name = (parts[i + 1] ?? "").trim();
@@ -316,7 +308,7 @@ function splitZhuanTa(work: TextbaseWork): TextbaseWork[] {
   return out.length === ZHUANTA.units ? out : [work];
 }
 
-export function toWorks(drafts: Draft[], book: Book, juan: string): { works: TextbaseWork[]; stats: ParseStats } {
+export function toWorks(drafts: Draft[], book: Book, juan: string): { works: TextbasePiece[]; stats: ParseStats } {
   const source = `《${book.title}》四庫本 ${book.repo} 卷${book.volumes?.[juan] ?? Number(juan)}`;
   const stats: ParseStats = { gloss: 0, notes: 0, modeFromParen: 0, modeFromHeading: 0 };
   const works = drafts.flatMap((draft) => {
@@ -339,7 +331,7 @@ export function toWorks(drafts: Draft[], book: Book, juan: string): { works: Tex
 }
 
 export async function parseBook(root: string, book: Book) {
-  const works: TextbaseWork[] = [];
+  const works: TextbasePiece[] = [];
   const notes: string[] = [];
   const stats: ParseStats = { gloss: 0, notes: 0, modeFromParen: 0, modeFromHeading: 0 };
   let reused = 0;
@@ -361,7 +353,7 @@ export async function parseBook(root: string, book: Book) {
   return { works, reused, notes, stats };
 }
 
-export function summarize(name: string, works: TextbaseWork[], reused: number, stats: ParseStats) {
+export function summarize(name: string, works: TextbasePiece[], reused: number, stats: ParseStats) {
   const withPreface = works.filter((work) => work.preface).length;
   const withMode = works.filter((work) => work.mode).length;
   const empty = works.filter((work) => !work.text).length;
@@ -382,7 +374,7 @@ export function summarize(name: string, works: TextbaseWork[], reused: number, s
 }
 
 /** 产物自检：空正文或残留标记都说明切分或清洗出了问题 */
-function assertSanity(name: string, works: TextbaseWork[]) {
+function assertSanity(name: string, works: TextbasePiece[]) {
   for (const work of works) {
     if (!work.rhythmic) throw new Error(`${name}：有词条缺词牌`);
     if (!work.text) throw new Error(`${name}：${work.rhythmic} 正文为空`);
