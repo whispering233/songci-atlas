@@ -93,4 +93,4 @@
 
 - 断点**无法写成 CSS 变量**（media query 不接受 `var()`），因此用 MQ4 range 语法表达：`@media (width < 1200px)`，不要写 `max-width: 1199px`（会在 1199.5px 处留 1px 缝隙）。
 - 改断点必须同时改 **5 个** `@media`：`App.module.css` ×2、`Timeline.module.css`、`content.css`、`site-head.css`。
-- 640px 是实测的顶栏折行点（顶栏与时间轴两个文件同时用它）；768px 曾作为命名分档写进本表，但从未对应任何独立布局，已删除。
+- 640px 是实测的顶栏折行点（顶栏与时间轴两个文件同时用它）。**不设没有对应布局的命名分档**：加一档就必须同时给出它改变的行为。
