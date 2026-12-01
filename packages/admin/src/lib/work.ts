@@ -1,13 +1,10 @@
 import type { Stop, Work, WorkEvidence } from "../../../shared/src/types/data";
+import { workState, type WorkState } from "../../../shared/src/lib/work-state";
 import type { TextbasePiece } from "./api";
 
-/** 作品三态：由 stop / year 推导（schema §5），不另设字段 */
-export type WorkState = "dated" | "placedUndated" | "undated";
-
-export const workState = (work: Pick<Work, "stop" | "year">): WorkState => {
-  if (work.stop === undefined) return "undated";
-  return work.year === undefined ? "placedUndated" : "dated";
-};
+/** 三态判定只有一份实现（`packages/shared/src/lib/work-state.ts`）；这里只做转发，供编辑台组件使用 */
+export { workState };
+export type { WorkState };
 
 /** 已编年时「未编年」升级为「编年结论」；清空编年时「编年结论/自证」降回「未编年」 */
 const syncEvidence = (work: Work, dated: boolean): WorkEvidence => {

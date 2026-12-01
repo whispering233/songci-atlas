@@ -3,6 +3,7 @@
  * 组件只管画，不做任何取数判断；口径见 docs/design/30-content-pages.md。
  */
 import type { Work } from "@shared/types/data";
+import { workState } from "@shared/lib/work-state";
 
 /** `data/textbase/*.json` 的条目形状（文本层，未经编年系地） */
 export interface TextbaseWork {
@@ -85,14 +86,6 @@ export interface AuthorProfile {
   source?: string[];
 }
 
-/**
- * 作品的三种状态（docs/db/schema.md §5）：三栏各取其一，不合并。
- * - 已编年：`year` 存在 → 按年排序，投影到地图；
- * - 只系地待年：有 `stop` 无 `year` → 标「年期不详」，只进十年及以上粒度视图；
- * - 未编年：无 `stop` → 不显示年份、不投影到地图，按词牌排序。
- */
-export type WorkState = "dated" | "placedUndated" | "undated";
-
 /** 已编年 / 未编年共用的条目形状：组件不再关心数据来自哪一侧 */
 export interface ContentEntry {
   /** 简体规范词牌；无映射时回退底本原字 */
@@ -173,13 +166,6 @@ export interface MergedWorks {
 /** 按 `spec.raws`（全部原始写法）或 `spec.name` 认词牌；都不认得就返回 undefined */
 function findSpec(rhythmic: string, specs: RhythmicSpec[]): RhythmicSpec | undefined {
   return specs.find((spec) => spec.name === rhythmic || spec.raws.includes(rhythmic));
-}
-
-/** 作品三态（schema §5）：由 `year` / `stop` 推导，不另设字段 */
-export function workState(work: Work): WorkState {
-  if (work.year !== undefined) return "dated";
-  if (work.stop !== undefined) return "placedUndated";
-  return "undated";
 }
 
 /**

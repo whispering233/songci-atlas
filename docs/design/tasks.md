@@ -3,12 +3,12 @@
 > 本文件只放**进行中 / 待排期**的任务卡；卡完成后删除，实现记录只进 `CHANGELOG.md`。
 > 不属于任务卡的事项（内容 / 功能 / 工程待办）登记在 [`backlog.md`](backlog.md)。
 
-**当前 9 张卡：T02–T10。** 本轮不含结构性 UX 升级（播放 / 双层时间轴 / 移动端抽屉 / 圆点无障碍），它们已在 `backlog.md`。
+**当前 8 张卡：T03–T10。** 本轮不含结构性 UX 升级（播放 / 双层时间轴 / 移动端抽屉 / 圆点无障碍），它们已在 `backlog.md`。
 
 **依赖顺序**（按「改动范围有交集即串行」判定）：
 
 ```text
-T02 → T04 → (T03 ∥ T05) → T07 → T06 → T08 → T09 → T10
+T04 → (T03 ∥ T05) → T07 → T06 → T08 → T09 → T10
 ```
 
 T04 改动 `packages/web/src/**` 的 import 说明符，与其余各卡都有文件级交集，因此必须先去。T09 与 T10 都改 `App.tsx` / `App.module.css`，串行。
@@ -28,19 +28,6 @@ T04 改动 `packages/web/src/**` 的 import 说明符，与其余各卡都有文
 
 ## 2. 任务卡
 
-### T02 作品三态单一实现
-
-- **目标**：`workState` 只有一份实现，且以 `stop` 为主键（未系地 ⟺ 无 `stop`），web 与编辑台结论不再分叉。
-- **改动范围**：新增 `packages/shared/src/lib/work-state.ts`；`packages/web/src/shared/lib/content-pages.ts`、`packages/admin/src/lib/work.ts` 改为引用；新增 `packages/web/tests/work-state.test.ts`。不改三态定义本身。
-- **依赖**：无
-- **上限**：1 个新文件 + 2 处引用 + ≤6 条用例。
-- **验收**：
-  1. `git grep -nE "(function|const) workState" packages/` 只有 1 处定义
-  2. 用例覆盖：`{year:1100}`（无 stop）→ `undated`；`{stop:"x"}` → `placedUndated`；`{stop:"x",year:1100}` → `dated`
-  3. `pnpm typecheck && pnpm test && pnpm validate:data` 绿
-- **回滚**：`git revert <sha>`；无数据迁移
-- **参考**：[`../db/schema.md`](../db/schema.md) §5、`packages/shared/src/lib/validate.ts:218-236`
-
 ### T03 地图与时间轴可读性修复
 
 - **目标**：时间轴刻度满足 `DESIGN.md` 的字号与对比度下限；地图容器对读屏可见；键盘焦点落到地名注记时看得见；地图上的浅色压底不再用纯白。
@@ -59,7 +46,7 @@ T04 改动 `packages/web/src/**` 的 import 说明符，与其余各卡都有文
 
 - **目标**：`@songci/shared` 是真实 workspace 依赖（`exports` + `workspace:*`），全仓引用写法只有一种；`admin/server/app.ts` 是唯一保留相对路径的例外并写明原因。
 - **改动范围**：`packages/shared/package.json`、`packages/web/package.json`、`packages/admin/package.json`、`packages/web/{vite.config.ts,vite.content.config.ts,tsconfig.json}`、`packages/web/src/**`、`packages/web/scripts/**`、`packages/web/tests/**`、`packages/admin/src/**`、`packages/admin/server/app.ts`（仅注释）、`pnpm-lock.yaml`。**只改 import 说明符与包元数据**，不改任何运行逻辑。
-- **依赖**：T02（同改 `content-pages.ts` 与 `admin/lib/work.ts`）
+- **依赖**：无
 - **上限**：import 改写 ≤60 处；`pnpm install` 1 次；admin API 探针 1 次。
 - **验收**：
   1. `git grep -n "@shared/" packages/` 0 命中；`git grep -n "shared/src" packages/admin/server/app.ts` 恰 4 处且文件头写明「Vite 解析器就绪前 import，alias 不生效」
