@@ -1,9 +1,11 @@
 /* 内容页专用样式（词人页 / 词牌页 / 两个索引页）。
    这些页面零客户端 JS，样式只由 HTML 里的 <link> 引入：因此用普通类名而不是 CSS Modules——
    SSR 产物与客户端产物不会各算一套哈希，类名与样式表天然对齐。
-   首两行与 styles/global.css 一致：tokens.css 里的 `@theme` 只在 Tailwind 入口下被编译成
-   `:root` 变量，少了 `@import "tailwindcss"` 这行，`var(--color-*)` 会全部落空。 */
-@import "tailwindcss";
+   头几行与 styles/global.css 一致：tokens.css 里的 `@theme` 只在 Tailwind 入口下被编译成
+   `:root` 变量，少了 `theme.css` 这行 `var(--color-*)` 会全部落空。
+   只取 theme 与 preflight，不取 utilities——站点侧零 utility（architecture.md §4）。 */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
 @import "../shared/styles/tokens.css";
 @import "../shared/styles/base.css";
 @import "../shared/styles/site-head.css";
@@ -180,7 +182,7 @@
   column-gap: var(--spacing-5);
 }
 
-@media (max-width: 40rem) {
+@media (width < 640px) {
   .content__index {
     columns: 1;
   }

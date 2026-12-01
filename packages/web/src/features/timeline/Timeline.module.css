@@ -71,7 +71,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 640px) {
+@media (width < 640px) {
   .bar {
     grid-template-columns: auto minmax(0, 1fr);
     grid-template-areas:

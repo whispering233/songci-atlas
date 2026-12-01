@@ -3,12 +3,12 @@
 > 本文件只放**进行中 / 待排期**的任务卡；卡完成后删除，实现记录只进 `CHANGELOG.md`。
 > 不属于任务卡的事项（内容 / 功能 / 工程待办）登记在 [`backlog.md`](backlog.md)。
 
-**当前 4 张卡：T06、T08–T10。** 本轮不含结构性 UX 升级（播放 / 双层时间轴 / 移动端抽屉 / 圆点无障碍），它们已在 `backlog.md`。
+**当前 3 张卡：T08–T10。** 本轮不含结构性 UX 升级（播放 / 双层时间轴 / 移动端抽屉 / 圆点无障碍），它们已在 `backlog.md`。
 
 **依赖顺序**（按「改动范围有交集即串行」判定）：
 
 ```text
-T06 → T08 → T09 → T10
+T08 → T09 → T10
 ```
 
 T04 改动 `packages/web/src/**` 的 import 说明符，与其余各卡都有文件级交集，因此必须先去。T09 与 T10 都改 `App.tsx` / `App.module.css`，串行。
@@ -28,24 +28,11 @@ T04 改动 `packages/web/src/**` 的 import 说明符，与其余各卡都有文
 
 ## 2. 任务卡
 
-### T06 断点对齐与 Tailwind 显式化
-
-- **目标**：断点只有两个阈值且写法统一（`(width < 1200px)` / `(width < 640px)`）；Tailwind 的依赖从一句 `@import "tailwindcss"` 变成两个具名 import。
-- **改动范围**：`packages/web/src/App.module.css`、`packages/web/src/features/timeline/Timeline.module.css`、`packages/web/src/content/content.css`、`packages/web/src/styles/global.css`、`packages/web/src/shared/styles/site-head.css`（只改它的 `@media` 写法，由 T07 新建）。不改任何布局规则本身。
-- **依赖**：无
-- **上限**：4 个文件、4 处 `@media`、2 处 import 改写。
-- **验收**：
-  1. `git grep -n "@media" packages/web/src` 5 处（含 T07 新建的 `site-head.css`），阈值为 `(width < 1200px)` 与 `(width < 640px)`，无 `1199px` / `40rem` / `768`
-  2. `git grep -n '@import "tailwindcss"' packages/web/src` 0 命中；`theme.css` 与 `preflight.css` 各 2 处
-  3. `pnpm -F web build` 绿；`dist/assets/content-*.css` 体积变化 ≤ ±5%；关于页布局无变化（`ui-verifier` 1 张截图）
-- **回滚**：`git revert <sha>`；无数据迁移
-- **参考**：[`../ui/DESIGN.md`](../ui/DESIGN.md) §6、[`architecture.md`](architecture.md) §4
-
 ### T08 间距归一、字族去重与编辑台字阶
 
 - **目标**：站点侧结构性间距全部走 `--spacing-*`，行内微调按规则保留；冗余 `font-family` 去掉；编辑台不再出现 `text-[Npx]` 任意值。
 - **改动范围**：`packages/web/src/App.module.css`、`Timeline.module.css`、`features/work/WorkRow.module.css`、`about.module.css`、`packages/admin/src/index.css`、`packages/admin/src/components/*.tsx`、`packages/admin/src/screens/*.tsx`。**不动** `MapCanvas.module.css`（其 `font-family` 是竖排图面元素的例外）、不改布局结构、断点与内容页样式。
-- **依赖**：T06（同改 `App.module.css` / `Timeline.module.css`）
+- **依赖**：无
 - **上限**：站点 4 个文件、admin 全量 ≤60 处 arbitrary 值；≤4 组浏览器验证（共 ≤4 张截图）。
 - **验收**：
   1. `git grep -nE "(padding|margin|gap)[^:]*:\s*[0-9.]+rem" packages/web/src` 只剩行内微调，且每个文件取值 ≤2 种（清单贴进汇报）
