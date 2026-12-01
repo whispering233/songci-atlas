@@ -72,7 +72,7 @@ export function StopsTable({ dataset, rows, focusId, onSelect }: StopsTableProps
                 </Td>
                 <Td className="tabular-nums">{count === 0 ? "—" : count}</Td>
                 <Td className="max-w-[32rem] text-ink-soft">{stop.note ?? "—"}</Td>
-                <Td className="whitespace-nowrap text-[11px] text-ink-faint">{stop.id}</Td>
+                <Td className="whitespace-nowrap text-2xs text-ink-faint">{stop.id}</Td>
               </tr>
             );
           })}

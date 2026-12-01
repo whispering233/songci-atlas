@@ -5,15 +5,14 @@
 .row {
   display: flex;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: var(--spacing-2);
   width: 100%;
-  padding: 0.25rem 0;
+  padding: var(--spacing-1) 0;
   border: 0;
   background: none;
   color: inherit;
   font: inherit;
   font-size: var(--text-note);
-  font-family: var(--font-serif);
   text-align: left;
   cursor: pointer;
 }
@@ -32,11 +31,11 @@
 }
 
 .card {
-  padding: 0 0 0.75rem;
+  padding: 0 0 var(--spacing-3);
 }
 
 .preface {
-  margin: 0 0 0.5rem;  /* 颜色与字号走 .note */
+  margin: 0 0 var(--spacing-2);  /* 颜色与字号走 .note */
 }
 
 .line {
@@ -47,7 +46,7 @@
 }
 
 .meta {
-  margin: 0.5rem 0 0.25rem;  /* 颜色与字号走 .note */
+  margin: var(--spacing-2) 0 var(--spacing-1);  /* 颜色与字号走 .note */
 }
 
 .sources {

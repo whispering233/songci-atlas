@@ -92,7 +92,7 @@ export function WorksScreen({ dataset, onSaved }: WorksScreenProps) {
           >
             从底本晋升
           </Button>
-          <span className="text-[12px] text-ink-faint">
+          <span className="text-xs text-ink-faint">
             {rows.length} / {dataset.works.length} 首
           </span>
         </div>

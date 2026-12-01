@@ -8,14 +8,14 @@ import type {
 import { cn } from "../lib/cn";
 
 const FIELD =
-  "h-8 rounded-[2px] border border-ink/15 bg-paper px-2.5 text-[13px] text-ink outline-none placeholder:text-ink-faint focus:border-cinnabar/60";
+  "h-8 rounded-[2px] border border-ink/15 bg-paper px-2.5 text-sm text-ink outline-none placeholder:text-ink-faint focus:border-cinnabar/60";
 
 export function Button({ className, ...props }: ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button
       type="button"
       className={cn(
-        "inline-flex h-8 items-center gap-1.5 rounded-[2px] border border-ink/15 bg-paper-deep px-2.5 text-[13px] text-ink transition-colors hover:border-ink/35 hover:bg-paper disabled:cursor-not-allowed disabled:opacity-50",
+        "inline-flex h-8 items-center gap-1.5 rounded-[2px] border border-ink/15 bg-paper-deep px-2.5 text-sm text-ink transition-colors hover:border-ink/35 hover:bg-paper disabled:cursor-not-allowed disabled:opacity-50",
         className,
       )}
       {...props}
@@ -35,7 +35,7 @@ export function Textarea({ className, ...props }: TextareaHTMLAttributes<HTMLTex
   return (
     <textarea
       className={cn(
-        "w-full rounded-[2px] border border-ink/15 bg-paper px-2.5 py-2 text-[13px] leading-6 text-ink outline-none placeholder:text-ink-faint focus:border-cinnabar/60",
+        "w-full rounded-[2px] border border-ink/15 bg-paper px-2.5 py-2 text-sm leading-6 text-ink outline-none placeholder:text-ink-faint focus:border-cinnabar/60",
         className,
       )}
       {...props}
@@ -54,9 +54,9 @@ export function Field({
 }) {
   return (
     <label className="block">
-      <span className="mb-1 block text-[11px] tracking-wide text-ink-faint">{label}</span>
+      <span className="mb-1 block text-2xs tracking-wide text-ink-faint">{label}</span>
       {children}
-      {hint !== undefined && <span className="mt-1 block text-[11px] leading-4 text-ink-faint">{hint}</span>}
+      {hint !== undefined && <span className="mt-1 block text-2xs leading-4 text-ink-faint">{hint}</span>}
     </label>
   );
 }
@@ -74,7 +74,7 @@ export function Badge({ children, tone = "ink" }: { children: ReactNode; tone?: 
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-[2px] border px-1.5 py-0.5 text-[11px] leading-none whitespace-nowrap",
+        "inline-flex items-center rounded-[2px] border px-1.5 py-0.5 text-2xs leading-none whitespace-nowrap",
         TONES[tone],
       )}
     >
@@ -86,7 +86,7 @@ export function Badge({ children, tone = "ink" }: { children: ReactNode; tone?: 
 export function Table({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-0 flex-1 overflow-auto border border-ink/10 bg-paper">
-      <table className="w-full border-collapse text-[13px]">{children}</table>
+      <table className="w-full border-collapse text-sm">{children}</table>
     </div>
   );
 }
@@ -109,21 +109,21 @@ export function Td({ children, className }: { children?: ReactNode; className?: 
 }
 
 export function Loading() {
-  return <div className="p-6 text-[13px] text-ink-faint">读取数据中…</div>;
+  return <div className="p-6 text-sm text-ink-faint">读取数据中…</div>;
 }
 
 export function ErrorNote({ children }: { children: ReactNode }) {
   return (
-    <div className="border border-cinnabar/40 bg-cinnabar/5 px-3 py-2 text-[13px] text-cinnabar">
+    <div className="border border-cinnabar/40 bg-cinnabar/5 px-3 py-2 text-sm text-cinnabar">
       {children}
     </div>
   );
 }
 
 export function OkNote({ children }: { children: ReactNode }) {
-  return <div className="border border-water/40 bg-water/5 px-3 py-2 text-[13px] text-water">{children}</div>;
+  return <div className="border border-water/40 bg-water/5 px-3 py-2 text-sm text-water">{children}</div>;
 }
 
 export function Empty({ children }: { children: ReactNode }) {
-  return <div className="border border-dashed border-ink/15 px-3 py-8 text-center text-[13px] text-ink-faint">{children}</div>;
+  return <div className="border border-dashed border-ink/15 px-3 py-8 text-center text-sm text-ink-faint">{children}</div>;
 }

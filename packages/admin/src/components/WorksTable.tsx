@@ -61,7 +61,7 @@ export function WorksTable({ dataset, rows, focusId, onSelect }: WorksTableProps
                 <Td className="whitespace-nowrap">
                   {work.rhythmic}
                   {work.rhythmic_raw !== undefined && work.rhythmic_raw !== work.rhythmic && (
-                    <span className="ml-1 text-[11px] text-ink-faint">底本作《{work.rhythmic_raw}》</span>
+                    <span className="ml-1 text-2xs text-ink-faint">底本作《{work.rhythmic_raw}》</span>
                   )}
                 </Td>
                 <Td className="whitespace-nowrap">
@@ -77,7 +77,7 @@ export function WorksTable({ dataset, rows, focusId, onSelect }: WorksTableProps
                   </Badge>
                 </Td>
                 <Td className="max-w-[30rem] text-ink-soft">{snippet(work.preface ?? work.text)}</Td>
-                <Td className="whitespace-nowrap text-[11px] text-ink-faint">{work.id}</Td>
+                <Td className="whitespace-nowrap text-2xs text-ink-faint">{work.id}</Td>
               </tr>
             );
           })}

@@ -58,8 +58,8 @@ export function StopEditor({ stop, dataset, isNew, saving, message, onSave, onCa
     <div className="flex h-full flex-col">
       <div className="flex items-start justify-between gap-2 border-b border-ink/10 px-3 py-2">
         <div className="min-w-0">
-          <div className="text-[13px]">{isNew ? "新增站点" : "编辑站点"}</div>
-          <div className="mt-0.5 truncate font-mono text-[11px] text-ink-faint">
+          <div className="text-sm">{isNew ? "新增站点" : "编辑站点"}</div>
+          <div className="mt-0.5 truncate font-mono text-2xs text-ink-faint">
             {isNew ? "保存时生成 id" : draft.id}
           </div>
         </div>
@@ -77,7 +77,7 @@ export function StopEditor({ stop, dataset, isNew, saving, message, onSave, onCa
               ))}
             </Select>
           ) : (
-            <div className="rounded-[2px] border border-ink/15 bg-paper-deep/40 px-2 py-1 text-[12px] text-ink-soft">
+            <div className="rounded-[2px] border border-ink/15 bg-paper-deep/40 px-2 py-1 text-xs text-ink-soft">
               {author?.name ?? draft.author}
             </div>
           )}
@@ -90,7 +90,7 @@ export function StopEditor({ stop, dataset, isNew, saving, message, onSave, onCa
             onChange={(placeId) => update({ place: placeId })}
           />
           {place !== undefined && (
-            <span className="mt-1 block text-[11px] text-ink-faint">
+            <span className="mt-1 block text-2xs text-ink-faint">
               {place.song} · {place.road ?? "路级地名"}
             </span>
           )}

@@ -4,7 +4,6 @@
   margin: 0 auto;
   padding: var(--spacing-6) var(--spacing-4);
   color: var(--color-ink);
-  font-family: var(--font-serif);
 }
 
 .title {

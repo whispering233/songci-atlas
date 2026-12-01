@@ -36,7 +36,7 @@ export function WorkYearField({ year, hints, onChange }: WorkYearFieldProps) {
               key={hint.year}
               type="button"
               onClick={() => onChange(hint.year)}
-              className="rounded-[2px] border border-water/40 px-1.5 py-0.5 text-[11px] text-water transition-colors hover:bg-water/10"
+              className="rounded-[2px] border border-water/40 px-1.5 py-0.5 text-2xs text-water transition-colors hover:bg-water/10"
             >
               {hint.year}（{hint.label}）
             </button>
@@ -44,7 +44,7 @@ export function WorkYearField({ year, hints, onChange }: WorkYearFieldProps) {
         </div>
       )}
       {year !== undefined && (
-        <span className="mt-1 block text-[11px] text-ink-faint">
+        <span className="mt-1 block text-2xs text-ink-faint">
           {ganzhiOf(year)} · {eraOf(year)?.name ?? "—"}
         </span>
       )}

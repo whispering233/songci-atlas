@@ -37,16 +37,16 @@ export function IssuesScreen({ dataset }: { dataset?: Dataset }) {
 
   return (
     <>
-      <div className="flex flex-wrap items-center gap-3 text-[13px]">
+      <div className="flex flex-wrap items-center gap-3 text-sm">
         <Badge tone={errors > 0 ? "cinnabar" : "water"}>{errors} 错误</Badge>
         <Badge tone="muted">{warnings} 警告</Badge>
         <Button onClick={result.reload}>重跑</Button>
-        <span className="text-[12px] text-ink-faint">
+        <span className="text-xs text-ink-faint">
           L1 数据集 + L2 来源（正文 / 词牌对底本与登记表）· 可定位的行可点击
         </span>
       </div>
       {issues.length === 0 ? (
-        <div className="border border-water/40 bg-water/5 px-3 py-10 text-center text-[13px] text-water">
+        <div className="border border-water/40 bg-water/5 px-3 py-10 text-center text-sm text-water">
           两层校验全部通过
         </div>
       ) : (
@@ -73,7 +73,7 @@ export function IssuesScreen({ dataset }: { dataset?: Dataset }) {
                       {issue.level === "error" ? "错误" : "警告"}
                     </Badge>
                   </Td>
-                  <Td className="font-mono text-[12px] text-ink-soft">{issue.path}</Td>
+                  <Td className="font-mono text-xs text-ink-soft">{issue.path}</Td>
                   <Td>{issue.message}</Td>
                 </tr>
               );

@@ -54,11 +54,11 @@ export function PlacesScreen({ dataset }: { dataset: Dataset }) {
           placeholder="检索宋名 / 别名 / 今地"
           className="w-64"
         />
-        <span className="text-[12px] text-ink-faint">
+        <span className="text-xs text-ink-faint">
           {rows.length} / {dataset.places.length} 条 · 只读
         </span>
       </div>
-      <div className="border border-ink/10 bg-paper-deep/50 px-3 py-2 text-[12px] text-ink-soft">
+      <div className="border border-ink/10 bg-paper-deep/50 px-3 py-2 text-xs text-ink-soft">
         地名只读：新增须先过坐标核对（GeoNames CN）与建置沿革出处（《宋史·地理志》），不在录入台随手加。
       </div>
       <Table>
@@ -91,11 +91,11 @@ export function PlacesScreen({ dataset }: { dataset: Dataset }) {
               <Td className="whitespace-nowrap">{place.admin ?? "—"}</Td>
               <Td className="whitespace-nowrap">{place.road ?? "—"}</Td>
               <Td className="max-w-[24rem] text-ink-soft">{place.modern}</Td>
-              <Td className="whitespace-nowrap tabular-nums text-[12px] text-ink-faint">
+              <Td className="whitespace-nowrap tabular-nums text-xs text-ink-faint">
                 {place.lon.toFixed(2)}, {place.lat.toFixed(2)}
               </Td>
               <Td className="tabular-nums">{usage.get(place.id) ?? 0}</Td>
-              <Td className="max-w-[20rem] text-[11px] text-ink-faint">{place.source.join("；")}</Td>
+              <Td className="max-w-[20rem] text-2xs text-ink-faint">{place.source.join("；")}</Td>
             </tr>
           ))}
         </tbody>

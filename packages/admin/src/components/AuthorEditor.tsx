@@ -106,8 +106,8 @@ export function AuthorEditor({
     <div className="flex h-full flex-col">
       <div className="flex items-start justify-between gap-2 border-b border-ink/10 px-3 py-2">
         <div className="min-w-0">
-          <div className="text-[13px]">{isNew ? "新增作者" : "编辑作者"}</div>
-          <div className="mt-0.5 truncate font-mono text-[11px] text-ink-faint">
+          <div className="text-sm">{isNew ? "新增作者" : "编辑作者"}</div>
+          <div className="mt-0.5 truncate font-mono text-2xs text-ink-faint">
             {draft.id === "" ? "先选底本文件" : draft.id}
           </div>
         </div>
@@ -130,18 +130,18 @@ export function AuthorEditor({
                 ))}
               </Select>
               {available.length === 0 && (
-                <span className="mt-1 block text-[11px] text-ink-faint">所有底本文件都已有作者档案</span>
+                <span className="mt-1 block text-2xs text-ink-faint">所有底本文件都已有作者档案</span>
               )}
             </>
           ) : (
-            <div className="rounded-[2px] border border-ink/15 bg-paper-deep/40 px-2 py-1 text-[12px] text-ink-soft">
+            <div className="rounded-[2px] border border-ink/15 bg-paper-deep/40 px-2 py-1 text-xs text-ink-soft">
               {file === "" ? "无对应底本文件（保存会被构建拒绝）" : `data/textbase/${file}.json`}
             </div>
           )}
         </Field>
 
         <Field label="id" hint="由 TEXTBASE_TO_AUTHOR 决定；要与文件名不同，先改映射并重启">
-          <div className="rounded-[2px] border border-ink/15 bg-paper-deep/40 px-2 py-1 font-mono text-[12px] text-ink-soft">
+          <div className="rounded-[2px] border border-ink/15 bg-paper-deep/40 px-2 py-1 font-mono text-xs text-ink-soft">
             {draft.id === "" ? "先选底本文件" : draft.id}
           </div>
         </Field>
@@ -222,7 +222,7 @@ export function AuthorEditor({
             value={draft.bio_short ?? ""}
             onChange={(event) => update({ bio_short: event.target.value })}
           />
-          <span className="mt-1 block text-right text-[11px] text-ink-faint">
+          <span className="mt-1 block text-right text-2xs text-ink-faint">
             {(draft.bio_short ?? "").length} / {BIO_LIMIT}
           </span>
         </Field>

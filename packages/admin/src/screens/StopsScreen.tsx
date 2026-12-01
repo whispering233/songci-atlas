@@ -75,7 +75,7 @@ export function StopsScreen({ dataset, onSaved }: StopsScreenProps) {
             ))}
           </Select>
           <Button onClick={startNew}>新增站点</Button>
-          <span className="text-[12px] text-ink-faint">
+          <span className="text-xs text-ink-faint">
             {rows.length} / {dataset.stops.length} 站
           </span>
         </div>

@@ -55,13 +55,13 @@ export function WorkEditor({ work, dataset, saving, message, onSave, onCancel }:
     <div className="flex h-full flex-col">
       <div className="flex items-start justify-between gap-2 border-b border-ink/10 px-3 py-2">
         <div className="min-w-0">
-          <div className="truncate text-[13px]">
+          <div className="truncate text-sm">
             {draft.rhythmic}
             {draft.rhythmic_raw !== undefined && draft.rhythmic_raw !== draft.rhythmic && (
-              <span className="ml-1 text-[11px] text-ink-faint">底本作《{draft.rhythmic_raw}》</span>
+              <span className="ml-1 text-2xs text-ink-faint">底本作《{draft.rhythmic_raw}》</span>
             )}
           </div>
-          <div className="mt-0.5 truncate font-mono text-[11px] text-ink-faint">{draft.id}</div>
+          <div className="mt-0.5 truncate font-mono text-2xs text-ink-faint">{draft.id}</div>
         </div>
         <Button onClick={onCancel}>关闭</Button>
       </div>
@@ -106,7 +106,7 @@ export function WorkEditor({ work, dataset, saving, message, onSave, onCancel }:
           >
             {saving ? "保存中…" : "保存"}
           </Button>
-          <span className="text-[11px] text-ink-faint">保存前跑 L1 + L2；失败不落盘</span>
+          <span className="text-2xs text-ink-faint">保存前跑 L1 + L2；失败不落盘</span>
         </div>
       </div>
     </div>

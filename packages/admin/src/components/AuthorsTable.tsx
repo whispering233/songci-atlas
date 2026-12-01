@@ -57,14 +57,14 @@ export function AuthorsTable({ dataset, focusId, onSelect }: AuthorsTableProps) 
                 author.id === focusId && "bg-cinnabar/10",
               )}
             >
-              <Td className="whitespace-nowrap text-[11px] text-ink-faint">{author.id}</Td>
+              <Td className="whitespace-nowrap text-2xs text-ink-faint">{author.id}</Td>
               <Td className="whitespace-nowrap">{author.name}</Td>
               <Td className="whitespace-nowrap tabular-nums">{lifespan(author.birth, author.death)}</Td>
               <Td className="whitespace-nowrap">{author.dynasty_stage ?? "—"}</Td>
               <Td className="tabular-nums">{stats.stops.get(author.id) ?? 0}</Td>
               <Td className="tabular-nums">{stats.works.get(author.id) ?? 0}</Td>
               <Td className="max-w-[26rem] text-ink-soft">{author.bio_short ?? "—"}</Td>
-              <Td className="max-w-[20rem] text-[11px] text-ink-faint">{author.source.join("；")}</Td>
+              <Td className="max-w-[20rem] text-2xs text-ink-faint">{author.source.join("；")}</Td>
             </tr>
           ))}
         </tbody>

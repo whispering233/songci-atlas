@@ -49,7 +49,7 @@ export function PromotionPanel({ dataset, works, initialAuthor, onPick, onClose 
   return (
     <div className="flex h-full flex-col">
       <div className="flex items-center justify-between border-b border-ink/10 px-3 py-2">
-        <div className="text-[13px]">从底本晋升</div>
+        <div className="text-sm">从底本晋升</div>
         <Button onClick={onClose}>关闭</Button>
       </div>
 
@@ -66,7 +66,7 @@ export function PromotionPanel({ dataset, works, initialAuthor, onPick, onClose 
           onChange={(event) => setQuery(event.target.value)}
           placeholder="检索词牌 / 小序 / 正文"
         />
-        <div className="text-[11px] text-ink-faint">
+        <div className="text-2xs text-ink-faint">
           {pieces.length} 条 · 已晋升置灰 · 正文与词牌原样来自底本
         </div>
       </div>
@@ -78,7 +78,7 @@ export function PromotionPanel({ dataset, works, initialAuthor, onPick, onClose 
             <ErrorNote>{textbase.error}</ErrorNote>
           </div>
         )}
-        {registry.loading && <div className="px-3 py-2 text-[11px] text-ink-faint">读取词牌登记表…</div>}
+        {registry.loading && <div className="px-3 py-2 text-2xs text-ink-faint">读取词牌登记表…</div>}
         {registry.error !== undefined && (
           <div className="p-3">
             <ErrorNote>{registry.error}</ErrorNote>
@@ -99,19 +99,19 @@ export function PromotionPanel({ dataset, works, initialAuthor, onPick, onClose 
               }}
               className="block w-full border-b border-ink/5 px-3 py-2 text-left transition-colors hover:bg-paper-deep/60 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              <div className="flex items-center gap-2 text-[12px]">
+              <div className="flex items-center gap-2 text-xs">
                 <span className="truncate">{piece.rhythmic}</span>
                 {isPromoted && <Badge tone="muted">已晋升</Badge>}
                 {rhythmic === undefined && <Badge tone="cinnabar">未登记</Badge>}
-                <span className="ml-auto shrink-0 text-[11px] text-ink-faint">卷{piece.juan}</span>
+                <span className="ml-auto shrink-0 text-2xs text-ink-faint">卷{piece.juan}</span>
               </div>
-              <div className="mt-0.5 text-[12px] text-ink-soft">{snippet(piece.preface ?? piece.text, 36)}</div>
+              <div className="mt-0.5 text-xs text-ink-soft">{snippet(piece.preface ?? piece.text, 36)}</div>
             </button>
           );
         })}
 
         {textbase.data !== undefined && pieces.length === 0 && (
-          <div className="p-3 text-[12px] text-ink-faint">没有匹配的底本条目</div>
+          <div className="p-3 text-xs text-ink-faint">没有匹配的底本条目</div>
         )}
       </div>
     </div>

@@ -54,7 +54,7 @@ export function AuthorsScreen({ dataset, onSaved }: AuthorsScreenProps) {
           <Button onClick={startNew} disabled={textbase.data === undefined}>
             新增作者
           </Button>
-          <span className="text-[12px] text-ink-faint">
+          <span className="text-xs text-ink-faint">
             {dataset.authors.length} 家有档案 · {textbase.data?.length ?? "…"} 部底本
           </span>
         </div>
