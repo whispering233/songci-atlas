@@ -3,13 +3,7 @@
 > 本文件只放**进行中 / 待排期**的任务卡；卡完成后删除，实现记录只进 `CHANGELOG.md`。
 > 不属于任务卡的事项（内容 / 功能 / 工程待办）登记在 [`backlog.md`](backlog.md)。
 
-**当前 1 张卡：T10。** 本轮不含结构性 UX 升级（播放 / 双层时间轴 / 移动端抽屉 / 圆点无障碍），它们已在 `backlog.md`。
-
-**依赖顺序**（按「改动范围有交集即串行」判定）：
-
-```text
-T10
-```
+**当前无卡。** 本轮（UI/UX 与代码治理）已全部完成；结构性 UX 升级（播放 / 双层时间轴 / 移动端抽屉 / 圆点无障碍）在 `backlog.md`。
 
 T04 改动 `packages/web/src/**` 的 import 说明符，与其余各卡都有文件级交集，因此必须先去。T09 与 T10 都改 `App.tsx` / `App.module.css`，串行。
 
@@ -27,20 +21,6 @@ T04 改动 `packages/web/src/**` 的 import 说明符，与其余各卡都有文
 10. **UI 类验收一律交给 `ui-verifier` subagent 实测**，卡内写明操作次数与截图张数上限；不在主会话里堆截图。
 
 ## 2. 任务卡
-
-### T10 URL 降级提示与地图语义修正
-
-- **目标**：非法深链不再静默降级（`year` 越界、`stop` 越界、生卒年外、`author`+`place` 互斥）；空心标记同时表达「当前年段无作品」与「年不确定」。
-- **改动范围**：`packages/web/src/shared/lib/url.ts`（新增 `readState`，`parseState` 保留）、`App.tsx`、`App.module.css`、`features/map/MapCanvas.tsx`、`packages/web/tests/url.test.ts`（**只新增用例，既有用例不改**）。
-- **依赖**：无
-- **上限**：5 个文件、新增 ≥4 条用例；≤4 次浏览器验证（共 ≤4 张截图）。
-- **验收**：
-  1. `?year=9999` → 页头一行提示，地址栏被规范为 `?year=1279`（`serializeState` 会省略 implied 的 `granularity=year`，见 `url.ts:71-78`）；`?year=abc` → 视为未写 year（**不提升粒度**），规范形式回到 `?`，同样给提示
-  2. `?author=sushi&stop=99` → 回落到第 1 站并提示；`?author=sushi&place=huangzhou` → 提示「地名筛选未生效」
-  3. `?author=sushi&year=1200`（超出卒年 1101）→ 提示「该年不在其生卒年内」
-  4. `pnpm test` 绿，新增 ≥4 条用例；`pnpm -F web build` 绿
-- **回滚**：`git revert <sha>`；无数据迁移
-- **参考**：[`../api/url-protocol.md`](../api/url-protocol.md) §3、[`20-map.md`](20-map.md) §4
 
 ## 3. 取卡方式
 

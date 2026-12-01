@@ -23,6 +23,10 @@
   white-space: nowrap;
 }
 
+.subtitleWrap {
+  min-width: 0;
+}
+
 .subtitle {
   margin: 0;
   color: var(--color-ink-soft);
@@ -84,6 +88,13 @@
   min-height: 0;
   /* 隔离成层叠上下文：不然 Leaflet 内部 z-index 200–700 的图层会盖住浮层侧栏 */
   isolation: isolate;
+}
+
+.notices {
+  margin: 0.15rem 0 0;
+  color: var(--color-cinnabar);
+  font-size: var(--text-note);
+  line-height: var(--leading-ui);
 }
 
 .notice {
@@ -195,9 +206,12 @@
     font-size: var(--text-body);
   }
 
-  .subtitle {
+  .subtitleWrap {
     grid-column: 1 / -1;
     grid-row: 2;
+  }
+
+  .subtitle {
     white-space: normal;
   }
 

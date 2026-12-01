@@ -15,14 +15,19 @@ import {
   type MapView,
   type PlaceCluster,
 } from "@/shared/lib/timeline";
-import { parseState, serializeState, type AtlasState } from "@/shared/lib/url";
+import { readState, serializeState, type AtlasState } from "@/shared/lib/url";
 import type { Dataset } from "@songci/shared/types/data";
 
 /** 数据未到时地图层的空输入 */
 const NO_VIEW: MapView = { stops: [], clusters: [], trajectory: [], stopCount: 0, workCount: 0 };
 
 export default function App() {
-  const [state, setState] = useState<AtlasState>(() => parseState(window.location.search));
+  const initial = readState(window.location.search);
+  const [state, setState] = useState<AtlasState>(initial.state);
+  // 语法层降级提示（越界 / 非数字 / author 与 place 互斥）：交互后清空
+  const [syntaxNotices, setSyntaxNotices] = useState<string[]>(initial.notices);
+  // 站点序号越界的一次性提示：规范化 URL 后仍保留，直到下一次交互
+  const [stopNotice, setStopNotice] = useState<string | null>(null);
   const [dataset, setDataset] = useState<Dataset | null>(null);
   const [error, setError] = useState<string | null>(null);
   // 侧栏打开的作品卡（同一时刻只开一首）
@@ -45,12 +50,18 @@ export default function App() {
   }, [state]);
 
   useEffect(() => {
-    const onPop = () => setState(parseState(window.location.search));
+    const onPop = () => {
+      const next = readState(window.location.search);
+      setState(next.state);
+      setSyntaxNotices(next.notices);
+    };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
 
   const update = useCallback((patch: Partial<AtlasState>) => {
+    setSyntaxNotices([]);
+    setStopNotice(null);
     setState((prev) => {
       // 在「全宋」下拖动时间轴 = 表示要看时段，自动落到十年粒度（再点「全宋」可退回）
       const next = { ...prev, ...patch };
@@ -85,10 +96,29 @@ export default function App() {
     () => (dataset && authorId ? plotStops(dataset, authorId, { ...state, granularity: "all" }) : []),
     [dataset, authorId, state],
   );
-  const ordinal = state.stop ?? 0;
+  const ordinalRaw = state.stop ?? 0;
+  // stop 越界回落到第一站（url-protocol.md §3）。这里同步夹取，避免首帧用越界序号渲染按钮
+  const ordinal = ordinalRaw > 0 && allStops.length > 0 ? (ordinalRaw > allStops.length ? 1 : ordinalRaw) : 0;
   const selected = ordinal > 0 ? allStops[ordinal - 1] : undefined;
   // 滑杆区间：显式 ?span= 优先，其次作者的创作区间（李清照、姜夔无卒年时取末站）
   const span = state.span ?? (author ? authorSpan(author, allStops) : undefined);
+  // 越界序号规范化：写回 ?stop=1，提示留在页头
+  useEffect(() => {
+    if (state.stop !== undefined && allStops.length > 0 && state.stop > allStops.length) {
+      setStopNotice(`第 ${state.stop} 站不存在，已回到第 1 站`);
+      setState((prev) => ({ ...prev, stop: 1 }));
+    }
+  }, [state.stop, allStops.length, setState, setStopNotice]);
+  // 语义层降级提示：需要数据集（站点总数、作者生卒年）
+  const yearOutsideLife =
+    author !== undefined &&
+    state.granularity !== "all" &&
+    ((author.birth !== undefined && state.year < author.birth) || (author.death !== undefined && state.year > author.death));
+  const notices = [
+    ...syntaxNotices,
+    ...(stopNotice === null ? [] : [stopNotice]),
+    ...(yearOutsideLife ? ["该年不在其生卒年内"] : []),
+  ];
   /** 点聚合标记：作者模式点自己的站写 ?stop，跨作者视图写 ?place（url-protocol.md §2） */
   const selectCluster = (cluster: PlaceCluster) => {
     const stop = authorId ? cluster.stops.find((item) => item.author === authorId) : undefined;
@@ -157,13 +187,20 @@ export default function App() {
             </button>
           )}
         </div>
-        <p className={styles.subtitle}>
-          {author
-            ? (author.bio_short ?? "")
-            : state.author
-              ? `未收录该词人：${state.author}`
-              : "拖动时间轴，看某个年代散落在宋境上的词。"}
-        </p>
+        <div className={styles.subtitleWrap}>
+          <p className={styles.subtitle}>
+            {author
+              ? (author.bio_short ?? "")
+              : state.author
+                ? `未收录该词人：${state.author}`
+                : "拖动时间轴，看某个年代散落在宋境上的词。"}
+          </p>
+          {notices.length > 0 && (
+            <p className={styles.notices} role="status">
+              {notices.join("；")}
+            </p>
+          )}
+        </div>
         <SiteNav hrefs={ROOT_NAV_HREFS} current="map" self="map" />
       </header>
 

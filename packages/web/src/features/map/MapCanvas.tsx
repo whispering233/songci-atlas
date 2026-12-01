@@ -198,14 +198,15 @@ export default function MapCanvas({
         (selectedStopId !== undefined && cluster.stops.some((stop) => stop.id === selectedStopId));
       const style = KIND_STYLE[cluster.kind];
       const works = cluster.works.length;
+      // 空心标记同时表达两种情形：当前年段无作品，或整簇站点都只到「年不确定」（20-map.md §4）
+      const hollow = works === 0 || cluster.stops.every((stop) => stop.precision === "uncertain");
       const marker = L.circleMarker([cluster.lat, cluster.lon], {
         radius: selected ? 7 : works > 0 ? Math.min(6, 4 + Math.log2(works)) : 3,
         color: ink,
         weight: selected ? 2.4 : style.weight,
         dashArray: style.dashArray,
         fillColor: cinnabar,
-        // 空站（当前年段内无作品）仍要出现在图上，只是画成空心
-        fillOpacity: works > 0 ? style.fillOpacity : 0.12,
+        fillOpacity: hollow ? 0.12 : style.fillOpacity,
       }).addTo(group);
       marker.bindTooltip(`${cluster.song}\u3000${cluster.kind}\u3000此地 ${cluster.authors.length} 人 · ${works} 首`, {
         direction: "top",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_YEAR, isStopVisible, parseState, serializeState } from "@/shared/lib/url";
+import { DEFAULT_YEAR, isStopVisible, parseState, readState, serializeState } from "@/shared/lib/url";
 import type { Stop } from "@songci/shared/types/data";
 
 const stop = (patch: Partial<Stop> = {}): Stop => ({
@@ -92,5 +92,37 @@ describe("URL 协议（docs/api/url-protocol.md）", () => {
     expect(isStopVisible(stop(), { year: 1085, granularity: "decade" })).toBe(true);
     expect(isStopVisible(stop(), { year: 1089, granularity: "decade" })).toBe(true);
     expect(isStopVisible(stop(), { year: 1090, granularity: "decade" })).toBe(false);
+  });
+});
+
+describe("readState 的降级提示（url-protocol.md §3）", () => {
+  it("无参数时不产生提示", () => {
+    expect(readState("").notices).toEqual([]);
+  });
+
+  it("year 越界：夹到边界并给提示", () => {
+    const { state, notices } = readState("?year=9999");
+    expect(state.year).toBe(1279);
+    expect(state.granularity).toBe("year");
+    expect(notices).toHaveLength(1);
+    expect(notices[0]).toContain("超出");
+  });
+
+  it("year 非数字：按未写 year 处理，不提升粒度", () => {
+    const { state, notices } = readState("?year=abc");
+    expect(state.year).toBe(DEFAULT_YEAR);
+    expect(state.granularity).toBe("all");
+    expect(notices).toHaveLength(1);
+    expect(notices[0]).toContain("不是数字");
+  });
+
+  it("author 与 place 同时出现：提示地名未生效", () => {
+    expect(readState("?author=sushi&place=huangzhou").notices).toContain("地名筛选未生效：作者模式优先");
+  });
+
+  it("跨作者视图的 stop 被忽略并提示", () => {
+    const { state, notices } = readState("?stop=3");
+    expect(state.stop).toBeUndefined();
+    expect(notices).toHaveLength(1);
   });
 });
