@@ -26,9 +26,11 @@ import {
 import {
   buildRhythmicIndex,
   pageWorthyEntries,
+  RHYTHMIC_PAGE_MIN_COUNT,
   type RhythmicEntry,
   type RhythmicIndexRow,
 } from "@/shared/lib/rhythmics";
+import { SITE_ORIGIN } from "../site.config";
 import type { Author, Work } from "@songci/shared/types/data";
 import { resolveTextbaseAuthors } from "@songci/shared/lib/textbase";
 
@@ -195,7 +197,7 @@ pages.push(
   await writePage(
     "rhythmic",
     ssr.renderRhythmicIndexPage(indexRows, indexPathFor("rhythmics")),
-    `${indexRows.length} 个词牌（≥5 首 ${indexRows.filter((row) => row.pageWorthy).length} 个可点进详情）`,
+    `${indexRows.length} 个词牌（≥${RHYTHMIC_PAGE_MIN_COUNT} 首 ${indexRows.filter((row) => row.pageWorthy).length} 个可点进详情）`,
   ),
 );
 sitemap.push("rhythmic/");
@@ -203,7 +205,7 @@ sitemap.push("rhythmic/");
 // 4) 词牌页：只给达到门槛的词牌建页，全部从算好的词人页取数，不重复合并
 for (const spec of specs) {
   const entry = entries.find((item) => item.slug === spec.slug);
-  if (entry === undefined || entry.count < 5) continue;
+  if (entry === undefined || entry.count < RHYTHMIC_PAGE_MIN_COUNT) continue;
   const data = buildRhythmicPage(spec, authorPages);
   pages.push(
     await writePage(`rhythmic/${spec.slug}`, ssr.renderRhythmicPage(data, pagePaths), `${data.count} 首 / ${data.groups.length} 家`),
@@ -214,13 +216,10 @@ for (const spec of specs) {
 const indexCount = pageWorthyEntries(entries).length;
 
 /**
- * 生产站点基址。GitHub Pages 项目站点固定为 `https://<user>.github.io/<repo>/`；
- * 换平台或接自定义域名时只改这一处。
- *
  * sitemaps.org 协议要求 `loc` 是绝对 URL，相对路径虽能表达站内路径，但不会被搜索引擎收录——
  * 因此这里拼前缀；页面内部的链接与资源仍全部相对，保证子路径部署不 404。
+ * 基址本身在 `../site.config.ts`（唯一事实源）。
  */
-const SITE_ORIGIN = "https://whispering233.github.io/songci-atlas/";
 const absoluteLoc = (loc: string) => new URL(loc === "./" ? "." : loc.replace(/^\.\//, ""), SITE_ORIGIN).href;
 const sitemapXml = [
   '<?xml version="1.0" encoding="UTF-8"?>',

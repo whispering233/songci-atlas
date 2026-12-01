@@ -49,6 +49,7 @@ export default function Timeline({ state, stopCount, workCount, onChange }: Prop
           aria-label="年代"
           onChange={(event) => onChange({ year: Number(event.target.value) })}
         />
+        {/* 中间三点是叙事锚点（变法之后 / 靖康 / 稼轩盛年），首尾取数据边界常量 */}
         <div className={styles.ticks} aria-hidden="true">
           {state.span ? (
             <>
@@ -57,11 +58,11 @@ export default function Timeline({ state, stopCount, workCount, onChange }: Prop
             </>
           ) : (
             <>
-              <span>960</span>
+              <span>{YEAR_MIN}</span>
               <span>1060</span>
               <span>1127</span>
               <span>1180</span>
-              <span>1279</span>
+              <span>{YEAR_MAX}</span>
             </>
           )}
         </div>

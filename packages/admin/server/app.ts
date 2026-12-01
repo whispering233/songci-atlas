@@ -12,6 +12,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { Hono } from "hono";
 import { writeFile } from "atomically";
+import { ADMIN_REQUEST_HEADER, ADMIN_REQUEST_VALUE } from "../src/lib/config";
 import { validateProvenance } from "../../shared/src/lib/provenance";
 import { TEXTBASE_TO_AUTHOR } from "../../shared/src/lib/textbase";
 import { validateDataset, type Issue, type KnownGaps } from "../../shared/src/lib/validate";
@@ -108,7 +109,7 @@ const validateAll = (dataset: Dataset): Issue[] => [
 const LOCAL_HOSTNAMES = new Set(["127.0.0.1", "localhost"]);
 /** 浏览器发 Origin 必带端口；只接受 http（dev server 不跑 https） */
 const LOCAL_ORIGIN = /^http:\/\/(127\.0\.0\.1|localhost):\d+$/;
-const ADMIN_HEADER = "x-admin-request";
+const ADMIN_HEADER = ADMIN_REQUEST_HEADER.toLowerCase();
 
 const hostnameOf = (host: string): string => host.replace(/:\d+$/, "").toLowerCase();
 
@@ -123,8 +124,8 @@ app.use("/api/*", async (c, next) => {
   if (origin !== undefined && !LOCAL_ORIGIN.test(origin)) {
     return c.json({ error: `拒绝访问：Origin「${origin}」不在本机白名单` }, 403);
   }
-  if (c.req.header(ADMIN_HEADER) !== "1") {
-    return c.json({ error: "拒绝访问：缺少 X-Admin-Request: 1" }, 403);
+  if (c.req.header(ADMIN_HEADER) !== ADMIN_REQUEST_VALUE) {
+    return c.json({ error: `拒绝访问：缺少 ${ADMIN_REQUEST_HEADER}: ${ADMIN_REQUEST_VALUE}` }, 403);
   }
   await next();
 });

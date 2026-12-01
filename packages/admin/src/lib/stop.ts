@@ -1,4 +1,4 @@
-import type { Dataset, Stop } from "@songci/shared/types/data";
+import { YEAR_MAX, type Dataset, type Stop } from "@songci/shared/types/data";
 
 /** `{author}-{place}-{from}`；同段重复时追加 -2、-3 */
 export function nextStopId(stops: Stop[], author: string, place: string, from: number): string {
@@ -26,7 +26,7 @@ export function newStopDraft(dataset: Dataset, authorId: string, placeId: string
   const last = dataset.stops
     .filter((stop) => stop.author === authorId)
     .reduce((max, stop) => Math.max(max, stop.to), 0);
-  const from = last === 0 ? 1060 : Math.min(last + 1, 1279);
+  const from = last === 0 ? 1060 : Math.min(last + 1, YEAR_MAX);
   return {
     id: "",
     author: authorId,

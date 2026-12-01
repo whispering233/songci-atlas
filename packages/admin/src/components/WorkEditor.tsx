@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { type Dataset, type Work } from "@songci/shared/types/data";
+import { YEAR_MAX, YEAR_MIN, type Dataset, type Work } from "@songci/shared/types/data";
 import { suggestYears } from "@songci/shared/lib/era";
 import { yearRange } from "../lib/format";
 import { applyState, buildSource, workState, type WorkState } from "../lib/work";
@@ -39,7 +39,7 @@ export function WorkEditor({ work, dataset, saving, message, onSave, onCancel }:
   const birth = profile?.birth;
   const death = profile?.death ?? (birth === undefined ? undefined : birth + 90);
   const hints = useMemo(
-    () => suggestYears(draft.preface ?? "", birth ?? 960, death ?? 1279),
+    () => suggestYears(draft.preface ?? "", birth ?? YEAR_MIN, death ?? YEAR_MAX),
     [draft.preface, birth, death],
   );
 

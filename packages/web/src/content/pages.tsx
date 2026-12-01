@@ -11,7 +11,7 @@ import type {
   PoetIndexRow,
   RhythmicPageData,
 } from "@/shared/lib/content-pages";
-import type { RhythmicIndexRow } from "@/shared/lib/rhythmics";
+import { RHYTHMIC_PAGE_MIN_COUNT, type RhythmicIndexRow } from "@/shared/lib/rhythmics";
 import { splitQuatrains } from "@/shared/lib/text";
 
 interface DocumentProps {
@@ -208,7 +208,7 @@ export function RhythmicPage({ data, paths }: { data: RhythmicPageData; paths: P
 
 /**
  * 词牌索引页：只列词牌名、收录数与收录作者数。
- * 达到门槛（≥5 首）的可点进词牌页，其余只在页内列名——正文一律不进索引页。
+ * 达到门槛（`RHYTHMIC_PAGE_MIN_COUNT`，当前 5 首）的可点进词牌页，其余只在页内列名——正文一律不进索引页。
  */
 export function RhythmicIndexPage({ rows, paths }: { rows: RhythmicIndexRow[]; paths: PagePaths }) {
   const paged = rows.filter((row) => row.pageWorthy);
@@ -239,13 +239,13 @@ export function RhythmicIndexPage({ rows, paths }: { rows: RhythmicIndexRow[]; p
             共 {rows.length} 个词牌 · {total} 首
           </p>
           <p className="content__note">
-            {paged.length} 个词牌收录 ≥5 首，可点进详情；其余 {listed.length} 个只在此列名与计数，不内嵌正文。
+            {paged.length} 个词牌收录 ≥{RHYTHMIC_PAGE_MIN_COUNT} 首，可点进详情；其余 {listed.length} 个只在此列名与计数，不内嵌正文。
           </p>
         </header>
 
         <section className="content__section">
           <h2 className="content__heading">
-            ≥5 首<span className="content__count">{paged.length} 个</span>
+            ≥{RHYTHMIC_PAGE_MIN_COUNT} 首<span className="content__count">{paged.length} 个</span>
           </h2>
           <ul className="content__index">{paged.map(row)}</ul>
         </section>

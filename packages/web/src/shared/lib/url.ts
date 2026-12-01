@@ -1,4 +1,4 @@
-import type { Stop } from "@songci/shared/types/data";
+import { YEAR_MAX, YEAR_MIN, type Stop } from "@songci/shared/types/data";
 
 export type Granularity = "year" | "decade" | "all";
 
@@ -17,8 +17,8 @@ export interface AtlasState {
 export const DEFAULT_YEAR = 1082;
 /** 首屏默认粒度取「全宋」：稀疏数据下按年切片只剩一个点，看不到轨迹 */
 export const DEFAULT_GRANULARITY: Granularity = "all";
-export const YEAR_MIN = 960;
-export const YEAR_MAX = 1279;
+// 数据覆盖区间只在数据层定义（packages/shared/src/types/data.ts），这里转发给站点内部用
+export { YEAR_MAX, YEAR_MIN };
 const GRANULARITIES: Granularity[] = ["year", "decade", "all"];
 
 const clampYear = (value: number) => Math.min(YEAR_MAX, Math.max(YEAR_MIN, Math.round(value)));

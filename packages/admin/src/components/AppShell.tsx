@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { BookOpen, Landmark, MapPin, ShieldCheck, User } from "lucide-react";
 import { cn } from "../lib/cn";
+import { ADMIN_ORIGIN } from "../lib/config";
 import { Button } from "./ui";
 
 export type RouteKey = "works" | "stops" | "authors" | "places" | "issues";
@@ -48,7 +49,7 @@ export function AppShell({ route, title, subtitle, onRefresh, children }: AppShe
           ))}
         </nav>
         <div className="border-t border-ink/10 px-4 py-3 text-[11px] leading-5 text-ink-faint">
-          127.0.0.1:5174
+          {ADMIN_ORIGIN}
           <br />
           写入前跑两层校验；提交仍由人做
         </div>

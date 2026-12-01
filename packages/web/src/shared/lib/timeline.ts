@@ -1,4 +1,5 @@
 import { isStopVisible, type AtlasState } from "@/shared/lib/url";
+import { yearRange } from "@songci/shared/lib/format";
 import type { Dataset, Place, Stop, StopKind, Work } from "@songci/shared/types/data";
 
 /** 站点 + 其地名解析结果，地图层只认这个结构 */
@@ -168,7 +169,7 @@ export function placeWorkGroups(dataset: Dataset, placeId: string, state: AtlasS
 export function stopYearLabel(stop: Stop, state: AtlasState): string {
   if (stop.precision === "uncertain") return "约";
   if (state.granularity === "all") return String(stop.from);
-  return stop.from === stop.to ? String(stop.from) : `${stop.from}–${stop.to}`;
+  return yearRange(stop.from, stop.to);
 }
 
 /** 聚合标记的年份标注：一站就照旧，多站取可见站点的年份跨度 */
@@ -176,5 +177,5 @@ export function clusterYearLabel(cluster: PlaceCluster, state: AtlasState): stri
   if (cluster.stops.length === 1) return stopYearLabel(cluster.stops[0], state);
   const from = Math.min(...cluster.stops.map((stop) => stop.from));
   const to = Math.max(...cluster.stops.map((stop) => stop.to));
-  return from === to ? String(from) : `${from}–${to}`;
+  return yearRange(from, to);
 }

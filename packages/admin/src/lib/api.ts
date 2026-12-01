@@ -1,8 +1,9 @@
 import type { Issue } from "@songci/shared/lib/validate";
 import type { Author, Dataset, Stop, Work } from "@songci/shared/types/data";
+import { ADMIN_REQUEST_HEADER, ADMIN_REQUEST_VALUE } from "./config";
 
 /** 所有 /api 请求都带这个头：服务端的 Host / Origin / 自定义头三重校验之一 */
-const ADMIN_HEADERS = { "X-Admin-Request": "1" } as const;
+const ADMIN_HEADERS = { [ADMIN_REQUEST_HEADER]: ADMIN_REQUEST_VALUE } as const;
 
 async function getJson<T>(path: string): Promise<T> {
   const response = await fetch(path, { headers: ADMIN_HEADERS });

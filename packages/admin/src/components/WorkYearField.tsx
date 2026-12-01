@@ -1,4 +1,5 @@
 import { eraOf, ganzhiOf, type YearHint } from "@songci/shared/lib/era";
+import { YEAR_MAX, YEAR_MIN } from "@songci/shared/types/data";
 import { Field, Input } from "./ui";
 
 interface WorkYearFieldProps {
@@ -20,8 +21,8 @@ export function WorkYearField({ year, hints, onChange }: WorkYearFieldProps) {
     >
       <Input
         type="number"
-        min={960}
-        max={1279}
+        min={YEAR_MIN}
+        max={YEAR_MAX}
         value={year ?? ""}
         onChange={(event) => {
           const value = Number(event.target.value);

@@ -1,6 +1,7 @@
-/** 年份区间：单年不写破折号，跨年用 en dash（与站点一致） */
-export const yearRange = (from: number, to: number): string =>
-  from === to ? `${from}` : `${from}–${to}`;
+import { yearRange } from "@songci/shared/lib/format";
+
+/** 年份区间：单一实现在 packages/shared/src/lib/format.ts，这里转发给编辑台 */
+export { yearRange };
 
 /** 列表里的正文摘要：按字数截断，不做句读 */
 export const snippet = (text: string, max = 28): string =>

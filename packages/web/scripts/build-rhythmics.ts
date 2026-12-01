@@ -17,7 +17,7 @@ import { readFile, readdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { mergeAuthorWorks, type AuthorInput, type TextbaseWork } from "@/shared/lib/content-pages";
-import type { RhythmicEntry } from "@/shared/lib/rhythmics";
+import { RHYTHMIC_PAGE_MIN_COUNT, type RhythmicEntry } from "@/shared/lib/rhythmics";
 import type { Work } from "@songci/shared/types/data";
 import {
   KEY_SPELLINGS,
@@ -209,9 +209,9 @@ if (problems.length > 0) throw new Error(`词牌登记表有冲突：\n${problem
 await writeFile(outFile, `${JSON.stringify(entries, null, 2)}\n`, "utf8");
 
 const total = entries.reduce((sum, entry) => sum + entry.count, 0);
-const pageWorthy = entries.filter((entry) => entry.count >= 5);
+const pageWorthy = entries.filter((entry) => entry.count >= RHYTHMIC_PAGE_MIN_COUNT);
 console.log(`[rhythmics] ${entries.length} 个词牌 · ${total} 首 · 原字写法 ${seenRaw.size} 种`);
-console.log(`[rhythmics] ≥5 首 ${pageWorthy.length} 个 · ≥10 首 ${entries.filter((entry) => entry.count >= 10).length} 个`);
+console.log(`[rhythmics] ≥${RHYTHMIC_PAGE_MIN_COUNT} 首 ${pageWorthy.length} 个 · ≥10 首 ${entries.filter((entry) => entry.count >= 10).length} 个`);
 console.log(
   `[rhythmics] 多种写法 ${entries.filter((entry) => entry.raw.length > 1).length} 个（其中带归并依据 ${entries.filter((entry) => entry.note !== undefined).length} 个）→ ${outFile}`,
 );

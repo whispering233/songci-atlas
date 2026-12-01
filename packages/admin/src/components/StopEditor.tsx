@@ -7,6 +7,7 @@ import {
   type StopKind,
   type StopPrecision,
 } from "@songci/shared/types/data";
+import { YEAR_MAX, YEAR_MIN } from "@songci/shared/types/data";
 import { yearRange } from "../lib/format";
 import { overlappingStops } from "../lib/stop";
 import { PlaceSelect } from "./PlaceSelect";
@@ -41,8 +42,8 @@ export function StopEditor({ stop, dataset, isNew, saving, message, onSave, onCa
       setLocalError("出处必填：写原典（书名 + 卷/篇）");
       return;
     }
-    if (draft.from < 960 || draft.to > 1279) {
-      setLocalError("年份须在 960–1279");
+    if (draft.from < YEAR_MIN || draft.to > YEAR_MAX) {
+      setLocalError(`年份须在 ${YEAR_MIN}–${YEAR_MAX}`);
       return;
     }
     if (draft.from > draft.to) {
@@ -99,8 +100,8 @@ export function StopEditor({ stop, dataset, isNew, saving, message, onSave, onCa
           <Field label="起始年">
             <Input
               type="number"
-              min={960}
-              max={1279}
+              min={YEAR_MIN}
+              max={YEAR_MAX}
               value={draft.from === 0 ? "" : draft.from}
               onChange={(event) => update({ from: Number(event.target.value) || 0 })}
             />
@@ -108,8 +109,8 @@ export function StopEditor({ stop, dataset, isNew, saving, message, onSave, onCa
           <Field label="结束年" hint="单年时与起始年相同">
             <Input
               type="number"
-              min={960}
-              max={1279}
+              min={YEAR_MIN}
+              max={YEAR_MAX}
               value={draft.to === 0 ? "" : draft.to}
               onChange={(event) => update({ to: Number(event.target.value) || 0 })}
             />

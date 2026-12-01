@@ -7,14 +7,15 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { getRequestListener } from "@hono/node-server";
 import { app } from "./server/app";
+import { ADMIN_HOST, ADMIN_ORIGIN, ADMIN_PORT } from "./src/lib/config";
 
 export default defineConfig({
   server: {
-    host: "127.0.0.1",
-    port: 5174,
+    host: ADMIN_HOST,
+    port: ADMIN_PORT,
     strictPort: true,
     // 双重保险：即使有人用 --host 覆盖，Host 头也只认本机（40-data-admin.md §6）
-    allowedHosts: ["127.0.0.1", "localhost"],
+    allowedHosts: [ADMIN_HOST, "localhost"],
   },
   plugins: [
     react(),
@@ -28,7 +29,7 @@ export default defineConfig({
           req.url?.startsWith("/api/") ? listener(req, res) : next(),
         );
         server.httpServer?.once("listening", () => {
-          console.log("[admin] 仅本机可访问 http://127.0.0.1:5174");
+          console.log(`[admin] 仅本机可访问 ${ADMIN_ORIGIN}`);
         });
       },
     },
