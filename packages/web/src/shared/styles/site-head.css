@@ -1,0 +1,44 @@
+/* 全站导航与品牌的唯一样式（普通类名，三条构建支线共用：SPA / SSR 内容页 / 关于页）。
+   为什么不用 CSS Modules：内容页零客户端 JS、只链一张样式表，哈希无法跨支线对齐
+   （architecture.md §4「跨构建支线的样式例外」）。
+   容器（宽度、栅格、留白）留在各页：地图页是 grid 三列、内容页是 44rem 居中、关于页是 52rem。 */
+
+.site__brand {
+  font-size: var(--text-heading);
+  letter-spacing: 0.12em;
+  color: var(--color-ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site__nav {
+  display: flex;
+  gap: var(--spacing-4);
+  font-size: var(--text-note);
+  white-space: nowrap;
+}
+
+.site__nav-link {
+  color: var(--color-ink-soft);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.site__nav-link:hover,
+.site__nav-link:focus-visible {
+  border-bottom-color: var(--color-cinnabar);
+}
+
+.site__nav-link[aria-current] {
+  color: var(--color-cinnabar);
+  border-bottom-color: var(--color-cinnabar);
+}
+
+/* 小屏：导航折行不溢出（与 App/Timeline/content 共用 640 这个实测折行点） */
+@media (width < 640px) {
+  .site__nav {
+    flex-wrap: wrap;
+    gap: var(--spacing-2) var(--spacing-3);
+    white-space: normal;
+  }
+}

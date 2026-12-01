@@ -3,6 +3,8 @@ import { createRoot } from "react-dom/client";
 import type { ReactNode } from "react";
 import "./styles/global.css";
 import styles from "./about.module.css";
+import SiteNav from "@/shared/components/SiteNav";
+import { ROOT_NAV_HREFS } from "@/shared/lib/site-nav";
 
 interface Layer {
   layer: string;
@@ -91,26 +93,13 @@ const layers: Layer[] = [
 
 export default function About() {
   return (
-    <main className={`${styles.shell} mx-auto`}>
-      <nav className={styles.siteNav} aria-label="站内导航">
-        <a className={styles.siteBrand} href="./">
+    <main className={styles.shell}>
+      <header className={styles.siteHead}>
+        <a className="site__brand" href="./">
           宋词舆图
         </a>
-        <span className={styles.siteNavLinks}>
-          <a className={styles.siteNavLink} href="./">
-            舆图
-          </a>
-          <a className={styles.siteNavLink} href="author/">
-            词人
-          </a>
-          <a className={styles.siteNavLink} href="rhythmic/">
-            词牌
-          </a>
-          <a className={styles.siteNavLink} href="about.html" aria-current="page">
-            关于
-          </a>
-        </span>
-      </nav>
+        <SiteNav hrefs={ROOT_NAV_HREFS} current="about" self="about" />
+      </header>
 
       <h1 className={styles.title}>数据出处与许可</h1>
 

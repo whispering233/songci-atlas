@@ -1,5 +1,7 @@
 .shell {
   max-width: 52rem;
+  /* 原先靠 Tailwind 的 mx-auto（唯一一个 utility）；去 utilities 层后收进本类 */
+  margin: 0 auto;
   padding: var(--spacing-6) var(--spacing-4);
   color: var(--color-ink);
   font-family: var(--font-serif);
@@ -9,7 +11,7 @@
   margin: 0 0 var(--spacing-4);
   font-size: var(--text-title);
   letter-spacing: 0.08em;
-  border-bottom: 1px solid var(--color-ink-faint);
+  border-bottom: var(--rule);
   padding-bottom: var(--spacing-3);
 }
 
@@ -30,7 +32,7 @@
 .th {
   text-align: left;
   padding: var(--spacing-2) var(--spacing-3);
-  border-bottom: 1px solid var(--color-ink-faint);
+  border-bottom: var(--rule);
   color: var(--color-ink-soft);
   font-weight: normal;
   letter-spacing: 0.04em;
@@ -38,7 +40,7 @@
 
 .td {
   padding: var(--spacing-2) var(--spacing-3);
-  border-bottom: 1px solid var(--color-paper-deep);
+  border-bottom: var(--rule-soft);
   vertical-align: top;
 }
 
@@ -53,7 +55,7 @@
   font-size: var(--text-heading);
   font-weight: normal;
   letter-spacing: 0.06em;
-  border-bottom: 1px solid var(--color-ink-faint);
+  border-bottom: var(--rule);
   padding-bottom: var(--spacing-2);
 }
 
@@ -88,43 +90,13 @@
   border-bottom: 1px solid currentColor;
 }
 
-/* 与内容页 site__head 同一组入口，保证从任一页都能走到词人 / 词牌 / 舆图 */
-.siteNav {
+/* 与内容页 site__head 同一组入口；品牌与导航条本体在 shared/styles/site-head.css */
+.siteHead {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: var(--spacing-4);
   margin-bottom: var(--spacing-5);
   padding-bottom: var(--spacing-3);
-  border-bottom: 1px solid var(--color-ink-faint);
-}
-
-.siteBrand {
-  font-size: var(--text-heading);
-  letter-spacing: 0.12em;
-  color: var(--color-ink);
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.siteNavLinks {
-  display: flex;
-  gap: var(--spacing-4);
-  font-size: var(--text-note);
-}
-
-.siteNavLink {
-  color: var(--color-ink-soft);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-}
-
-.siteNavLink:hover,
-.siteNavLink:focus-visible {
-  border-bottom-color: var(--color-cinnabar);
-}
-
-.siteNavLink[aria-current="page"] {
-  color: var(--color-cinnabar);
-  border-bottom-color: var(--color-cinnabar);
+  border-bottom: var(--rule);
 }

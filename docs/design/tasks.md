@@ -3,12 +3,12 @@
 > 本文件只放**进行中 / 待排期**的任务卡；卡完成后删除，实现记录只进 `CHANGELOG.md`。
 > 不属于任务卡的事项（内容 / 功能 / 工程待办）登记在 [`backlog.md`](backlog.md)。
 
-**当前 5 张卡：T06–T10。** 本轮不含结构性 UX 升级（播放 / 双层时间轴 / 移动端抽屉 / 圆点无障碍），它们已在 `backlog.md`。
+**当前 4 张卡：T06、T08–T10。** 本轮不含结构性 UX 升级（播放 / 双层时间轴 / 移动端抽屉 / 圆点无障碍），它们已在 `backlog.md`。
 
 **依赖顺序**（按「改动范围有交集即串行」判定）：
 
 ```text
-T07 → T06 → T08 → T09 → T10
+T06 → T08 → T09 → T10
 ```
 
 T04 改动 `packages/web/src/**` 的 import 说明符，与其余各卡都有文件级交集，因此必须先去。T09 与 T10 都改 `App.tsx` / `App.module.css`，串行。
@@ -28,29 +28,11 @@ T04 改动 `packages/web/src/**` 的 import 说明符，与其余各卡都有文
 
 ## 2. 任务卡
 
-### T07 共享导航组件与样式原子化
-
-> 编号顺序保留（T06 依赖本卡），执行顺序见文首依赖图。
-
-- **目标**：导航的 DOM、CSS 与链接表各只有一份（三条构建支线共用）；注记文字、链接、分隔线三类视觉语义各只有一处定义；导航在小屏折行。
-- **改动范围**：新增 `packages/web/src/shared/components/SiteNav.tsx`、`packages/web/src/shared/lib/site-nav.ts`（`SiteNavHrefs` + `SITE_NAV` + `navHrefsFrom(PagePaths)`）、`packages/web/src/shared/styles/{site-head.css,base.css}`；`packages/web/src/App.tsx`（含删 `styles.scopeName`）、`about.tsx`、`content/pages.tsx`、`App.module.css`、`about.module.css`、`content/content.css`、`shared/styles/tokens.css`（新增 `--radius-1`/`--shadow-panel`/`--rule`/`--rule-soft`）、`styles/global.css`。
-  边界：组件**只管导航条**，不管各页的顶栏容器与宽度（三处栅格不同：地图页 `grid` 三列且无 `max-width`、内容页 `flex` + `44rem`、关于页 `flex` + 外壳 `52rem`）。容器与副标题留在各页，品牌位也不进组件（地图页是 `<h1>` + 作用域按钮，内容页/关于页是 `<a class="site__brand">`，只共享类名）。
-  签名：`SiteNav({ hrefs, current, self? })`，`current ∈ map|poets|rhythmics|about`。`self` 表示「当前页即该栏目自身」：是则渲染 `<span aria-current="page">`（不导航，避免点「舆图」丢掉查询串），否则渲染 `<a aria-current="true">` 指回栏目索引。
-- **依赖**：无
-- **上限**：3 个新文件 + 8 个既有文件；≤4 组浏览器验证（每组 ≤4 次操作、共 ≤5 张截图）。
-- **验收**：
-  1. `git grep -nE "siteNav|navLink|site__head|site__brand|site__nav" packages/web/src` 中，除 `shared/components/SiteNav.tsx` 与 `shared/styles/site-head.css` 外 0 命中
-  2. `pnpm -F web build` 后 `dist/index.html`、`dist/about.html`、`dist/author/sushi/index.html` 三处的**导航条**结构与类名一致，且**各页顶栏容器的栅格与宽度不变**（与改前截图对比，只允许导航链接自身 ≤1px 位移）；内容页仍只链 1 张样式表
-  3. 四个位置的 `aria-current` 各验一次（地图页「舆图」为 `page` 且是 `span`；词人页「词人」为 `true` 且是 `a`；词牌页「词牌」同；关于页「关于」为 `page`）；375px 宽下导航折行不溢出（`ui-verifier` 实测，共 5 张截图）
-  4. `git grep -cE "var\(--rule\)|var\(--rule-soft\)" packages/web/src` ≥ 8（分隔线确实走了 token）；`git grep -cE "^\s*color: var\(--color-ink-soft\)" packages/web/src -- "*.css"` 比改动前下降（重复的次要文字色被 `.note` 收掉）
-- **回滚**：`git revert <sha>`；无数据迁移
-- **参考**：[`architecture.md`](architecture.md) §4、[`../ui/DESIGN.md`](../ui/DESIGN.md) §4 §6
-
 ### T06 断点对齐与 Tailwind 显式化
 
 - **目标**：断点只有两个阈值且写法统一（`(width < 1200px)` / `(width < 640px)`）；Tailwind 的依赖从一句 `@import "tailwindcss"` 变成两个具名 import。
 - **改动范围**：`packages/web/src/App.module.css`、`packages/web/src/features/timeline/Timeline.module.css`、`packages/web/src/content/content.css`、`packages/web/src/styles/global.css`、`packages/web/src/shared/styles/site-head.css`（只改它的 `@media` 写法，由 T07 新建）。不改任何布局规则本身。
-- **依赖**：T07（`about.tsx` 的 `mx-auto` 必须先由 T07 收进 CSS，否则去掉 utilities 层会破版）
+- **依赖**：无
 - **上限**：4 个文件、4 处 `@media`、2 处 import 改写。
 - **验收**：
   1. `git grep -n "@media" packages/web/src` 5 处（含 T07 新建的 `site-head.css`），阈值为 `(width < 1200px)` 与 `(width < 640px)`，无 `1199px` / `40rem` / `768`
@@ -63,7 +45,7 @@ T04 改动 `packages/web/src/**` 的 import 说明符，与其余各卡都有文
 
 - **目标**：站点侧结构性间距全部走 `--spacing-*`，行内微调按规则保留；冗余 `font-family` 去掉；编辑台不再出现 `text-[Npx]` 任意值。
 - **改动范围**：`packages/web/src/App.module.css`、`Timeline.module.css`、`features/work/WorkRow.module.css`、`about.module.css`、`packages/admin/src/index.css`、`packages/admin/src/components/*.tsx`、`packages/admin/src/screens/*.tsx`。**不动** `MapCanvas.module.css`（其 `font-family` 是竖排图面元素的例外）、不改布局结构、断点与内容页样式。
-- **依赖**：T06（同改 `App.module.css` / `Timeline.module.css`）、T07（同改 `about.module.css`）
+- **依赖**：T06（同改 `App.module.css` / `Timeline.module.css`）
 - **上限**：站点 4 个文件、admin 全量 ≤60 处 arbitrary 值；≤4 组浏览器验证（共 ≤4 张截图）。
 - **验收**：
   1. `git grep -nE "(padding|margin|gap)[^:]*:\s*[0-9.]+rem" packages/web/src` 只剩行内微调，且每个文件取值 ≤2 种（清单贴进汇报）

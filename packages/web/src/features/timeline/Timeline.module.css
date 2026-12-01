@@ -4,7 +4,7 @@
   align-items: center;
   gap: 1.25rem;
   padding: 0.7rem 1.25rem;
-  border-top: 1px solid var(--color-ink-faint);
+  border-top: var(--rule);
   background: var(--color-paper);
 }
 

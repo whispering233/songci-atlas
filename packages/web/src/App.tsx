@@ -3,6 +3,8 @@ import styles from "./App.module.css";
 import MapCanvas from "@/features/map/MapCanvas";
 import Timeline from "@/features/timeline/Timeline";
 import WorkRow from "@/features/work/WorkRow";
+import SiteNav from "@/shared/components/SiteNav";
+import { ROOT_NAV_HREFS } from "@/shared/lib/site-nav";
 import { loadDataset } from "@/shared/lib/load";
 import { buildMapView, placeWorkGroups, plotStops, stopYearLabel, type MapView, type PlaceCluster } from "@/shared/lib/timeline";
 import { parseState, serializeState, type AtlasState } from "@/shared/lib/url";
@@ -125,7 +127,7 @@ export default function App() {
               aria-label={`取消只看${author.name}，回到全部词人`}
               title="回到全部词人"
             >
-              <span className={styles.scopeName}>{author.name}</span>
+              <span>{author.name}</span>
               <span className={styles.scopeCross} aria-hidden="true">
                 ×
               </span>
@@ -139,20 +141,7 @@ export default function App() {
               ? `未收录该词人：${state.author}`
               : "拖动时间轴，看某个年代散落在宋境上的词。"}
         </p>
-        <nav className={styles.nav} aria-label="站内导航">
-          <span className={styles.navLink} aria-current="page">
-            舆图
-          </span>
-          <a className={styles.navLink} href="author/">
-            词人
-          </a>
-          <a className={styles.navLink} href="rhythmic/">
-            词牌
-          </a>
-          <a className={styles.navLink} href="about.html">
-            关于
-          </a>
-        </nav>
+        <SiteNav hrefs={ROOT_NAV_HREFS} current="map" self="map" />
       </header>
 
       <main className={styles.stage}>

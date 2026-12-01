@@ -33,3 +33,12 @@
   --spacing-5: 24px;
   --spacing-6: 32px;
 }
+
+/* 线条、圆角与阴影：不是 Tailwind 的主题项（无对应 utility），放在 @theme 外。
+   分隔线两档与圆角、浮层阴影原先散在 4 个文件里手写（ui/DESIGN.md §4）。 */
+:root {
+  --rule: 1px solid var(--color-ink-faint);
+  --rule-soft: 1px solid var(--color-paper-deep);
+  --radius-1: 2px;
+  --shadow-panel: 0 2px 10px rgb(60 45 30 / 12%);
+}

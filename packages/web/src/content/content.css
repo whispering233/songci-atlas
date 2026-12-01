@@ -5,12 +5,8 @@
    `:root` 变量，少了 `@import "tailwindcss"` 这行，`var(--color-*)` 会全部落空。 */
 @import "tailwindcss";
 @import "../shared/styles/tokens.css";
-
-html {
-  background: var(--color-paper);
-  color: var(--color-ink);
-  font-family: var(--font-serif);
-}
+@import "../shared/styles/base.css";
+@import "../shared/styles/site-head.css";
 
 .content {
   max-width: 44rem;
@@ -20,7 +16,8 @@ html {
   line-height: var(--leading-body);
 }
 
-/* 全站顶栏：与地图页的 masthead 同一组四个入口，内容页与索引页共用 */
+/* 内容页顶栏容器：宽度与栅格归本页（地图页是 grid 三列、关于页是 52rem）；
+   品牌与导航条本身在 shared/styles/site-head.css */
 .site__head {
   display: flex;
   align-items: baseline;
@@ -29,37 +26,7 @@ html {
   max-width: 44rem;
   margin: 0 auto;
   padding: var(--spacing-4) var(--spacing-4) var(--spacing-3);
-  border-bottom: 1px solid var(--color-ink-faint);
-}
-
-.site__brand {
-  font-size: var(--text-heading);
-  letter-spacing: 0.12em;
-  color: var(--color-ink);
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.site__nav {
-  display: flex;
-  gap: var(--spacing-4);
-  font-size: var(--text-note);
-}
-
-.site__nav-link {
-  color: var(--color-ink-soft);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-}
-
-.site__nav-link:hover,
-.site__nav-link:focus-visible {
-  border-bottom-color: var(--color-cinnabar);
-}
-
-.site__nav-link[aria-current="page"] {
-  color: var(--color-cinnabar);
-  border-bottom-color: var(--color-cinnabar);
+  border-bottom: var(--rule);
 }
 
 /* 索引行里的生卒，夹在姓名与计数之间，比计数稍淡 */
@@ -71,7 +38,7 @@ html {
 }
 
 .content__head {
-  border-bottom: 1px solid var(--color-ink-faint);
+  border-bottom: var(--rule);
   padding-bottom: var(--spacing-4);
   margin-bottom: var(--spacing-5);
 }
@@ -122,7 +89,7 @@ html {
   font-size: var(--text-heading);
   font-weight: normal;
   letter-spacing: 0.06em;
-  border-bottom: 1px solid var(--color-paper-deep);
+  border-bottom: var(--rule-soft);
   padding-bottom: var(--spacing-2);
 }
 
@@ -135,9 +102,6 @@ html {
 
 .content__note {
   margin: 0 0 var(--spacing-3);
-  color: var(--color-ink-soft);
-  font-size: var(--text-note);
-  line-height: var(--leading-ui);
 }
 
 .content__list {
@@ -147,7 +111,7 @@ html {
 }
 
 .content__entry {
-  border-bottom: 1px solid var(--color-paper-deep);
+  border-bottom: var(--rule-soft);
 }
 
 .content__summary {
@@ -196,7 +160,7 @@ html {
 
 .content__foot {
   margin-top: var(--spacing-6);
-  border-top: 1px solid var(--color-ink-faint);
+  border-top: var(--rule);
   padding-top: var(--spacing-3);
   color: var(--color-ink-soft);
   font-size: var(--text-note);
@@ -228,7 +192,7 @@ html {
   justify-content: space-between;
   gap: var(--spacing-2);
   padding: var(--spacing-1) 0;
-  border-bottom: 1px solid var(--color-paper-deep);
+  border-bottom: var(--rule-soft);
   break-inside: avoid;
 }
 

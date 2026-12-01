@@ -1,13 +1,9 @@
 @import "tailwindcss";
 @import "../shared/styles/tokens.css";
+@import "../shared/styles/base.css";
+@import "../shared/styles/site-head.css";
 
-/* 全局只有纸底与墨色两件事；组件样式一律走各自的 CSS Modules */
-html {
-  background: var(--color-paper);
-  color: var(--color-ink);
-  font-family: var(--font-serif);
-}
-
+/* 纸底与墨色在 base.css 的 html 基准里；这里只留 body 的默认外边距复位 */
 body {
   margin: 0;
 }

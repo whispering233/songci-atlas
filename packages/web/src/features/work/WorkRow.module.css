@@ -36,10 +36,7 @@
 }
 
 .preface {
-  margin: 0 0 0.5rem;
-  color: var(--color-ink-soft);
-  font-size: var(--text-note);
-  line-height: var(--leading-ui);
+  margin: 0 0 0.5rem;  /* 颜色与字号走 .note */
 }
 
 .line {
@@ -50,10 +47,7 @@
 }
 
 .meta {
-  margin: 0.5rem 0 0.25rem;
-  color: var(--color-ink-soft);
-  font-size: var(--text-note);
-  line-height: var(--leading-ui);
+  margin: 0.5rem 0 0.25rem;  /* 颜色与字号走 .note */
 }
 
 .sources {

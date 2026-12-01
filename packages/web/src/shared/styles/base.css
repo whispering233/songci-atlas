@@ -1,0 +1,49 @@
+/* 跨组件重复的视觉语义（普通类名，三条构建支线共用）。
+   这里只放"文字/链接/分隔线"三类，不放布局，不带响应式前缀；
+   组件用 className="note" 这样的字面类名引用（architecture.md §4）。 */
+
+/* html 基准：内容页是独立样式表入口，必须自带一份（见 content.css 头注释） */
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+}
+
+/* 次要文字：注记、出处、时间 */
+.note {
+  color: var(--color-ink-soft);
+  font-size: var(--text-note);
+  line-height: var(--leading-ui);
+}
+
+/* 链接两档：朱砂（可点的主链）与次要（导航、目录项） */
+.link {
+  color: var(--color-cinnabar);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.link:hover,
+.link:focus-visible {
+  border-bottom-color: var(--color-cinnabar);
+}
+
+.link--quiet {
+  color: var(--color-ink-soft);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.link--quiet:hover,
+.link--quiet:focus-visible {
+  border-bottom-color: var(--color-cinnabar);
+}
+
+/* 分隔线两档：区块用 ink-faint，列表内用 paper-deep */
+.rule {
+  border-bottom: var(--rule);
+}
+
+.rule-soft {
+  border-bottom: var(--rule-soft);
+}

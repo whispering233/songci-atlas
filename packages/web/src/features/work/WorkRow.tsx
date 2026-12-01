@@ -21,13 +21,13 @@ export default function WorkRow({ work, context, open, onToggle }: Props) {
       </button>
       {open && (
         <div id={panelId} className={styles.card}>
-          {work.preface && <p className={styles.preface}>{work.preface}</p>}
+          {work.preface && <p className={`${styles.preface} note`}>{work.preface}</p>}
           {splitQuatrains(work.text).map((line, index) => (
             <p key={index} className={styles.line}>
               {line}
             </p>
           ))}
-          <p className={styles.meta}>
+          <p className={`${styles.meta} note`}>
             {context.author} · {context.place}
             {context.modern ? `（今${context.modern}）` : ""} · {context.year}
           </p>

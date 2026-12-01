@@ -14,7 +14,7 @@
   align-items: baseline;
   gap: 0.6rem 1.25rem;
   padding: 0.7rem 1.25rem;
-  border-bottom: 1px solid var(--color-ink-faint);
+  border-bottom: var(--rule);
 }
 
 .title {
@@ -68,29 +68,6 @@
   line-height: 1;
 }
 
-.nav {
-  display: flex;
-  gap: 1rem;
-  font-size: var(--text-note);
-  white-space: nowrap;
-}
-
-.navLink {
-  color: var(--color-ink-soft);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-}
-
-.navLink:hover,
-.navLink:focus-visible {
-  border-bottom-color: var(--color-cinnabar);
-}
-
-.navLink[aria-current="page"] {
-  color: var(--color-cinnabar);
-  border-bottom-color: var(--color-cinnabar);
-}
-
 /* 桌面：图幅占满左列，右列固定宽放站点与作品 */
 .stage {
   position: relative;
@@ -120,7 +97,7 @@
   min-height: 0;
   overflow: auto;
   padding: 0.9rem 1rem;
-  border-left: 1px solid var(--color-ink-faint);
+  border-left: var(--rule);
   background: var(--color-paper);
 }
 
@@ -175,7 +152,7 @@
   gap: 0.5rem;
   margin: 0 0 0.2rem;
   padding-bottom: 0.15rem;
-  border-bottom: 1px solid var(--color-ink-faint);
+  border-bottom: var(--rule);
   color: var(--color-ink-soft);
   font-size: var(--text-note);
   font-weight: 400;

@@ -12,6 +12,8 @@ import type {
   RhythmicPageData,
 } from "@/shared/lib/content-pages";
 import { RHYTHMIC_PAGE_MIN_COUNT, type RhythmicIndexRow } from "@/shared/lib/rhythmics";
+import SiteNav from "@/shared/components/SiteNav";
+import { navHrefsFrom } from "@/shared/lib/site-nav";
 import { splitQuatrains } from "@/shared/lib/text";
 
 interface DocumentProps {
@@ -38,34 +40,18 @@ export function Document({ title, paths, children }: DocumentProps) {
 type SiteSection = "poets" | "rhythmics";
 
 /**
- * 全站顶栏：地图页与内容页共用同一组入口（舆图 / 词人 / 词牌 / 关于）。
- * 内容页在构建期烤成静态 HTML，所以这里拿不到 history，当前页靠 `section` 参数传进来。
+ * 内容页顶栏：品牌 + 全站导航条。导航条本身是共享组件（`shared/components/SiteNav`），
+ * 地图页、内容页、关于页共用同一份 DOM 与样式。
+ * 内容页在构建期烤成静态 HTML，当前栏目靠 `section` 传进来；
+ * 索引页本身即栏目页时传 `self`，当前项渲染成 span 而不是指向自己的链接。
  */
-function SiteHead({ paths, section }: { paths: PagePaths; section: SiteSection }) {
-  const items: { key: string; label: string; href: string }[] = [
-    { key: "map", label: "舆图", href: paths.rootPrefix },
-    { key: "poets", label: "词人", href: paths.poetsIndexHref },
-    { key: "rhythmics", label: "词牌", href: paths.rhythmicIndexHref },
-    { key: "about", label: "关于", href: paths.aboutHref },
-  ];
+function SiteHead({ paths, section, self }: { paths: PagePaths; section: SiteSection; self?: SiteSection }) {
   return (
     <header className="site__head">
       <a className="site__brand" href={paths.rootPrefix}>
         宋词舆图
       </a>
-      <nav className="site__nav" aria-label="站内导航">
-        {items.map((item) =>
-          item.key === section ? (
-            <a className="site__nav-link" href={item.href} aria-current="page" key={item.key}>
-              {item.label}
-            </a>
-          ) : (
-            <a className="site__nav-link" href={item.href} key={item.key}>
-              {item.label}
-            </a>
-          ),
-        )}
-      </nav>
+      <SiteNav hrefs={navHrefsFrom(paths)} current={section} self={self} />
     </header>
   );
 }
@@ -144,7 +130,7 @@ export function AuthorPage({ data, paths }: { data: AuthorPageData; paths: PageP
             已编年<span className="content__count">{data.dated.length} 首</span>
           </h2>
           {data.dated.length === 0 ? (
-            <p className="content__note">尚无作品完成编年系地。</p>
+            <p className="content__note note">尚无作品完成编年系地。</p>
           ) : (
             <EntryList entries={data.dated} />
           )}
@@ -154,16 +140,16 @@ export function AuthorPage({ data, paths }: { data: AuthorPageData; paths: PageP
           <h2 className="content__heading">
             只系地待年<span className="content__count">{data.placedUndated.length} 首</span>
           </h2>
-          <p className="content__note">已知作于何地、创作年份待考，标「年期不详」；只进十年及以上粒度的图层，不标单年。</p>
-          {data.placedUndated.length === 0 ? <p className="content__note">无。</p> : <EntryList entries={data.placedUndated} />}
+          <p className="content__note note">已知作于何地、创作年份待考，标「年期不详」；只进十年及以上粒度的图层，不标单年。</p>
+          {data.placedUndated.length === 0 ? <p className="content__note note">无。</p> : <EntryList entries={data.placedUndated} />}
         </section>
 
         <section className="content__section">
           <h2 className="content__heading">
             未编年<span className="content__count">{data.undated.length} 首</span>
           </h2>
-          <p className="content__note">未编年、不投影到地图：不显示年份，按词牌排序。</p>
-          {data.undated.length === 0 ? <p className="content__note">无。</p> : <EntryList entries={data.undated} />}
+          <p className="content__note note">未编年、不投影到地图：不显示年份，按词牌排序。</p>
+          {data.undated.length === 0 ? <p className="content__note note">无。</p> : <EntryList entries={data.undated} />}
         </section>
 
         <Foot sources={data.source} />
@@ -183,9 +169,9 @@ export function RhythmicPage({ data, paths }: { data: RhythmicPageData; paths: P
             词牌 · 收录 {data.count} 首 · {data.groups.length} 家
           </p>
           {data.rawSpellings.length > 0 && (
-            <p className="content__note">底本又作{data.rawSpellings.map((raw) => `《${raw}》`).join("")}。</p>
+            <p className="content__note note">底本又作{data.rawSpellings.map((raw) => `《${raw}》`).join("")}。</p>
           )}
-          {data.note !== undefined && <p className="content__note">{data.note}。</p>}
+          {data.note !== undefined && <p className="content__note note">{data.note}。</p>}
         </header>
 
         {data.groups.map((group) => (
@@ -231,14 +217,14 @@ export function RhythmicIndexPage({ rows, paths }: { rows: RhythmicIndexRow[]; p
 
   return (
     <Document title="词牌索引 · 宋词舆图" paths={paths}>
-      <SiteHead paths={paths} section="rhythmics" />
+      <SiteHead paths={paths} section="rhythmics" self="rhythmics" />
       <main className="content">
         <header className="content__head">
           <h1 className="content__title">词牌索引</h1>
           <p className="content__life">
             共 {rows.length} 个词牌 · {total} 首
           </p>
-          <p className="content__note">
+          <p className="content__note note">
             {paged.length} 个词牌收录 ≥{RHYTHMIC_PAGE_MIN_COUNT} 首，可点进详情；其余 {listed.length} 个只在此列名与计数，不内嵌正文。
           </p>
         </header>
@@ -254,7 +240,7 @@ export function RhythmicIndexPage({ rows, paths }: { rows: RhythmicIndexRow[]; p
           <h2 className="content__heading">
             其余<span className="content__count">{listed.length} 个</span>
           </h2>
-          <p className="content__note">收录不足 5 首，暂不单独建页。</p>
+          <p className="content__note note">收录不足 5 首，暂不单独建页。</p>
           <ul className="content__index">{listed.map(row)}</ul>
         </section>
 
@@ -292,14 +278,14 @@ export function PoetsIndexPage({ rows, paths }: { rows: PoetIndexRow[]; paths: P
 
   return (
     <Document title="词人索引 · 宋词舆图" paths={paths}>
-      <SiteHead paths={paths} section="poets" />
+      <SiteHead paths={paths} section="poets" self="poets" />
       <main className="content">
         <header className="content__head">
           <h1 className="content__title">词人索引</h1>
           <p className="content__life">
             共 {rows.length} 家 · {totalWorks} 首 · 已编年 {totalDated} 首
           </p>
-          <p className="content__note">
+          <p className="content__note note">
             底本为四库本词集 22 部，正文不改字。已编年系地的家可点「在地图上重走」；其余只有文本层，作品按词牌列在各自页面。
           </p>
         </header>
@@ -317,7 +303,7 @@ export function PoetsIndexPage({ rows, paths }: { rows: PoetIndexRow[]; paths: P
           <h2 className="content__heading">
             只有文本层<span className="content__count">{textOnly.length} 家</span>
           </h2>
-          <p className="content__note">尚未编年系地，不投影到地图，只有词作文本。</p>
+          <p className="content__note note">尚未编年系地，不投影到地图，只有词作文本。</p>
           <ul className="content__index">{textOnly.map(row)}</ul>
         </section>
 
