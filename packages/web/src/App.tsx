@@ -6,7 +6,15 @@ import WorkRow from "@/features/work/WorkRow";
 import SiteNav from "@/shared/components/SiteNav";
 import { ROOT_NAV_HREFS } from "@/shared/lib/site-nav";
 import { loadDataset } from "@/shared/lib/load";
-import { buildMapView, placeWorkGroups, plotStops, stopYearLabel, type MapView, type PlaceCluster } from "@/shared/lib/timeline";
+import {
+  authorSpan,
+  buildMapView,
+  placeWorkGroups,
+  plotStops,
+  stopYearLabel,
+  type MapView,
+  type PlaceCluster,
+} from "@/shared/lib/timeline";
 import { parseState, serializeState, type AtlasState } from "@/shared/lib/url";
 import type { Dataset } from "@songci/shared/types/data";
 
@@ -20,9 +28,15 @@ export default function App() {
   // 侧栏打开的作品卡（同一时刻只开一首）
   const [openWork, setOpenWork] = useState<string | null>(null);
 
-  useEffect(() => {
+  /** 取数；骨架屏的显示条件是「没数据且没报错」，所以不需要额外的 loading 状态 */
+  const load = useCallback(() => {
+    setError(null);
     loadDataset().then(setDataset, (reason: unknown) => setError(String(reason)));
   }, []);
+
+  useEffect(() => {
+    load();
+  }, [load]);
 
   // URL 是唯一事实来源（docs/api/url-protocol.md）：每次状态变更替换历史条目，不新增
   useEffect(() => {
@@ -47,7 +61,13 @@ export default function App() {
         delete next.stop;
       }
       // 时间粒度或年份变化后，原选中站点可能已不可见，直接丢弃选中
-      if (patch.year !== undefined || patch.granularity !== undefined || patch.author !== undefined) delete next.stop;
+      // 显式给了 stop 就保留：上一站/下一站要同时写 stop 与 year
+      if (
+        patch.stop === undefined &&
+        (patch.year !== undefined || patch.granularity !== undefined || patch.author !== undefined)
+      ) {
+        delete next.stop;
+      }
       return next;
     });
   }, []);
@@ -65,7 +85,10 @@ export default function App() {
     () => (dataset && authorId ? plotStops(dataset, authorId, { ...state, granularity: "all" }) : []),
     [dataset, authorId, state],
   );
-  const selected = state.stop ? allStops[state.stop - 1] : undefined;
+  const ordinal = state.stop ?? 0;
+  const selected = ordinal > 0 ? allStops[ordinal - 1] : undefined;
+  // 滑杆区间：显式 ?span= 优先，其次作者的创作区间（李清照、姜夔无卒年时取末站）
+  const span = state.span ?? (author ? authorSpan(author, allStops) : undefined);
   /** 点聚合标记：作者模式点自己的站写 ?stop，跨作者视图写 ?place（url-protocol.md §2） */
   const selectCluster = (cluster: PlaceCluster) => {
     const stop = authorId ? cluster.stops.find((item) => item.author === authorId) : undefined;
@@ -147,7 +170,12 @@ export default function App() {
       <main className={styles.stage}>
         <div className={styles.mapWrap}>
           {error ? (
-            <p className={styles.notice}>数据读取失败：{error}</p>
+            <div className={styles.notice} role="alert">
+              <p>数据读取失败：{error}</p>
+              <button type="button" className={styles.retry} onClick={load}>
+                重试
+              </button>
+            </div>
           ) : dataset ? (
             <MapCanvas
               clusters={view.clusters}
@@ -160,7 +188,11 @@ export default function App() {
               onSelectPlace={(placeId) => update({ place: placeId })}
             />
           ) : (
-            <p className={styles.notice}>载入中……</p>
+            <div className={styles.skeleton} role="status" aria-label="载入中">
+              <span />
+              <span />
+              <span />
+            </div>
           )}
         </div>
 
@@ -180,7 +212,9 @@ export default function App() {
                 placeGroups.map((group) => (
                   <section key={group.author} className={styles.group}>
                     <h3 className={styles.groupTitle}>
-                      {authorName(group.author)}
+                      <a className="link" href={`author/${group.author}/`}>
+                        {authorName(group.author)}
+                      </a>
                       <span className={styles.panelYear}>{group.works.length} 首</span>
                     </h3>
                     <ul className={styles.workList}>
@@ -204,6 +238,29 @@ export default function App() {
             </>
           ) : selected ? (
             <>
+              {author && ordinal > 0 && (
+                <nav className={styles.stopNav} aria-label="站点导航">
+                  <button
+                    type="button"
+                    className={styles.stopNavButton}
+                    disabled={ordinal <= 1}
+                    onClick={() => update({ stop: ordinal - 1, year: allStops[ordinal - 2].from })}
+                  >
+                    上一站
+                  </button>
+                  <span className={styles.stopNavCount}>
+                    第 {ordinal} / {allStops.length} 站
+                  </span>
+                  <button
+                    type="button"
+                    className={styles.stopNavButton}
+                    disabled={ordinal >= allStops.length}
+                    onClick={() => update({ stop: ordinal + 1, year: allStops[ordinal].from })}
+                  >
+                    下一站
+                  </button>
+                </nav>
+              )}
               <h2 className={styles.panelTitle}>
                 {selected.song}
                 <span className={styles.panelYear}>{stopYearLabel(selected, state)}</span>
@@ -248,12 +305,40 @@ export default function App() {
               )}
             </>
           ) : (
-            <p className={styles.panelHint}>点地图上的站点或地名，看此地的词。</p>
+            <div className={styles.overview}>
+              <p className={styles.panelHint}>点地图上的站点或地名，看此地的词。</p>
+              <dl className={styles.overviewStats}>
+                <div>
+                  <dt>站点</dt>
+                  <dd>{view.stopCount}</dd>
+                </div>
+                <div>
+                  <dt>作品</dt>
+                  <dd>{view.workCount}</dd>
+                </div>
+                <div>
+                  <dt>词人</dt>
+                  <dd>{dataset?.authors.length ?? 0}</dd>
+                </div>
+              </dl>
+              <ul className={styles.overviewLinks}>
+                <li>
+                  <a className="link" href="?author=sushi">
+                    从苏轼黄州开始
+                  </a>
+                </li>
+                <li>
+                  <a className="link" href="author/">
+                    词人索引
+                  </a>
+                </li>
+              </ul>
+            </div>
           )}
         </aside>
       </main>
 
-      <Timeline state={state} stopCount={view.stopCount} workCount={view.workCount} onChange={update} />
+      <Timeline state={state} stopCount={view.stopCount} workCount={view.workCount} span={span} onChange={update} />
     </div>
   );
 }

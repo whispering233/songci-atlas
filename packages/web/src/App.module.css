@@ -88,8 +88,15 @@
 
 .notice {
   margin: var(--spacing-6);
+  display: grid;
+  justify-items: start;
+  gap: var(--spacing-2);
   color: var(--color-ink-soft);
   font-size: var(--text-body);
+}
+
+.notice p {
+  margin: 0;
 }
 
 .panel {
@@ -204,4 +211,123 @@
     width: min(15rem, calc(100% - 0.8rem));
     max-height: 45%;
   }
+}
+
+/* 上一站 / 下一站：只在 ?author= 模式出现（20-map.md §5）。
+   不绑全局 ←/→：时间轴 range 已占用这两个键。 */
+.stopNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+  margin: 0 0 var(--spacing-3);
+  padding-bottom: var(--spacing-2);
+  border-bottom: var(--rule-soft);
+}
+
+.stopNavButton {
+  padding: 0.15rem 0.5rem;
+  border: var(--rule);
+  border-radius: var(--radius-1);
+  background: transparent;
+  color: var(--color-ink-soft);
+  font-family: inherit;
+  font-size: var(--text-note);
+  cursor: pointer;
+}
+
+.stopNavButton:hover:not(:disabled),
+.stopNavButton:focus-visible {
+  color: var(--color-cinnabar);
+  border-color: var(--color-cinnabar);
+}
+
+.stopNavButton:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.stopNavCount {
+  color: var(--color-ink-soft);
+  font-size: var(--text-note);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 首屏空态：把 340px 右栏用起来（原先只有一句「点地图上的站点」） */
+.overview {
+  display: grid;
+  gap: var(--spacing-4);
+}
+
+.overviewStats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-2);
+  margin: 0;
+}
+
+.overviewStats > div {
+  display: grid;
+  gap: 0.1rem;
+  padding-top: var(--spacing-2);
+  border-top: var(--rule);
+}
+
+.overviewStats dt {
+  color: var(--color-ink-soft);
+  font-size: var(--text-note);
+}
+
+.overviewStats dd {
+  margin: 0;
+  font-size: var(--text-heading);
+  font-variant-numeric: tabular-nums;
+}
+
+.overviewLinks {
+  display: grid;
+  gap: var(--spacing-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-note);
+}
+
+/* 载入骨架：三条纸色线，不引动画库 */
+.skeleton {
+  display: grid;
+  gap: var(--spacing-3);
+  padding: var(--spacing-5);
+}
+
+.skeleton span {
+  height: 0.75rem;
+  border-radius: var(--radius-1);
+  background: var(--color-paper-deep);
+}
+
+.skeleton span:nth-child(2) {
+  width: 70%;
+}
+
+.skeleton span:nth-child(3) {
+  width: 45%;
+}
+
+.retry {
+  margin-top: var(--spacing-2);
+  padding: 0.15rem 0.6rem;
+  border: var(--rule);
+  border-radius: var(--radius-1);
+  background: transparent;
+  color: var(--color-ink-soft);
+  font-family: inherit;
+  font-size: var(--text-note);
+  cursor: pointer;
+}
+
+.retry:hover,
+.retry:focus-visible {
+  color: var(--color-cinnabar);
+  border-color: var(--color-cinnabar);
 }

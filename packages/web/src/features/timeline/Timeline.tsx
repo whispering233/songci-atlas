@@ -13,13 +13,15 @@ interface Props {
   stopCount: number;
   /** 当前视图的作品数，口径与 stopCount 一致 */
   workCount: number;
+  /** 滑杆可见区间：显式 ?span= 优先，其次作者创作区间；都无则全宋（不写进 URL） */
+  span?: { from: number; to: number };
   onChange: (patch: Partial<AtlasState>) => void;
 }
 
-export default function Timeline({ state, stopCount, workCount, onChange }: Props) {
+export default function Timeline({ state, stopCount, workCount, span, onChange }: Props) {
   // span 只收窄滑杆范围，不改当前年份（docs/api/url-protocol.md §2）
-  const min = state.span?.from ?? YEAR_MIN;
-  const max = state.span?.to ?? YEAR_MAX;
+  const min = span?.from ?? YEAR_MIN;
+  const max = span?.to ?? YEAR_MAX;
   const value = Math.min(Math.max(state.year, min), max);
   return (
     <section className={styles.bar} aria-label="时间轴">
@@ -51,10 +53,10 @@ export default function Timeline({ state, stopCount, workCount, onChange }: Prop
         />
         {/* 中间三点是叙事锚点（变法之后 / 靖康 / 稼轩盛年），首尾取数据边界常量 */}
         <div className={styles.ticks} aria-hidden="true">
-          {state.span ? (
+          {span ? (
             <>
-              <span>{state.span.from}</span>
-              <span>{state.span.to}</span>
+              <span>{span.from}</span>
+              <span>{span.to}</span>
             </>
           ) : (
             <>

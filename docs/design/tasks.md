@@ -3,12 +3,12 @@
 > 本文件只放**进行中 / 待排期**的任务卡；卡完成后删除，实现记录只进 `CHANGELOG.md`。
 > 不属于任务卡的事项（内容 / 功能 / 工程待办）登记在 [`backlog.md`](backlog.md)。
 
-**当前 2 张卡：T09–T10。** 本轮不含结构性 UX 升级（播放 / 双层时间轴 / 移动端抽屉 / 圆点无障碍），它们已在 `backlog.md`。
+**当前 1 张卡：T10。** 本轮不含结构性 UX 升级（播放 / 双层时间轴 / 移动端抽屉 / 圆点无障碍），它们已在 `backlog.md`。
 
 **依赖顺序**（按「改动范围有交集即串行」判定）：
 
 ```text
-T09 → T10
+T10
 ```
 
 T04 改动 `packages/web/src/**` 的 import 说明符，与其余各卡都有文件级交集，因此必须先去。T09 与 T10 都改 `App.tsx` / `App.module.css`，串行。
@@ -28,26 +28,11 @@ T04 改动 `packages/web/src/**` 的 import 说明符，与其余各卡都有文
 
 ## 2. 任务卡
 
-### T09 UX 补完：导航、空态、加载态
-
-- **目标**：作者模式时间轴收窄到其创作区间；单作者视图可上一站/下一站；侧栏作者名可进词人页；首屏右栏不再空着；载入与失败都有可操作反馈。
-- **改动范围**：`packages/web/src/App.tsx`、`App.module.css`、`packages/web/src/shared/lib/url.ts`（只新增派生函数，**不改** `parseState` 签名）。不改地图图层与内容页。
-- **依赖**：无
-- **上限**：3 个文件、≤8 条验收项；≤2 组浏览器验证（共 ≤3 张截图、≤12 次操作）。
-- **验收**：
-  1. **区间回退规则**：`span = birth ?? 首站 from` 到 `death ?? 末站 to`。`/?author=sushi` 得 1037–1101；`/?author=liqingzhao`（无 `death`）得 1084–末站 `to`。URL 带显式 `span` 时以 `span` 为准
-  2. 侧栏出现「上一站/下一站」；连点两次后 `stop` 从 1 变 3，`year` 等于该站起始年；跨作者视图无此按钮；**不绑定全局 ←/→**
-  3. 首屏（无参数）右栏显示站点 / 作品 / 作者三个数与两个入口（1 张截图）
-  4. 让 `data/works.json` 失败 1 次（`ui-verifier` 拦截该请求）：显示「重试」，点击后恢复
-  5. 侧栏作者名是 `<a href="author/{id}/">`，不是纯文本
-- **回滚**：`git revert <sha>`；无数据迁移
-- **参考**：[`20-map.md`](20-map.md) §5、[`../api/url-protocol.md`](../api/url-protocol.md) §2
-
 ### T10 URL 降级提示与地图语义修正
 
 - **目标**：非法深链不再静默降级（`year` 越界、`stop` 越界、生卒年外、`author`+`place` 互斥）；空心标记同时表达「当前年段无作品」与「年不确定」。
 - **改动范围**：`packages/web/src/shared/lib/url.ts`（新增 `readState`，`parseState` 保留）、`App.tsx`、`App.module.css`、`features/map/MapCanvas.tsx`、`packages/web/tests/url.test.ts`（**只新增用例，既有用例不改**）。
-- **依赖**：T09（同改 `App.tsx` / `App.module.css`）
+- **依赖**：无
 - **上限**：5 个文件、新增 ≥4 条用例；≤4 次浏览器验证（共 ≤4 张截图）。
 - **验收**：
   1. `?year=9999` → 页头一行提示，地址栏被规范为 `?year=1279`（`serializeState` 会省略 implied 的 `granularity=year`，见 `url.ts:71-78`）；`?year=abc` → 视为未写 year（**不提升粒度**），规范形式回到 `?`，同样给提示

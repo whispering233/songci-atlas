@@ -179,3 +179,17 @@ export function clusterYearLabel(cluster: PlaceCluster, state: AtlasState): stri
   const to = Math.max(...cluster.stops.map((stop) => stop.to));
   return yearRange(from, to);
 }
+
+/**
+ * 作者模式的时间轴区间：出生年 → 卒年；缺项用其站点序列的首尾兜底（李清照、姜夔无卒年）。
+ * 显式 `?span=` 优先于它（url-protocol.md §3：span 只约束滑杆范围，不改 year）。
+ */
+export function authorSpan(
+  author: { birth?: number; death?: number },
+  stops: PlotStop[],
+): { from: number; to: number } | undefined {
+  const from = author.birth ?? stops[0]?.from;
+  const to = author.death ?? stops[stops.length - 1]?.to;
+  if (from === undefined || to === undefined) return undefined;
+  return from <= to ? { from, to } : { from: to, to: from };
+}
