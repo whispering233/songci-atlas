@@ -3,12 +3,12 @@
 > 本文件只放**进行中 / 待排期**的任务卡；卡完成后删除，实现记录只进 `CHANGELOG.md`。
 > 不属于任务卡的事项（内容 / 功能 / 工程待办）登记在 [`backlog.md`](backlog.md)。
 
-**当前 10 张卡：T01–T10。** 本轮不含结构性 UX 升级（播放 / 双层时间轴 / 移动端抽屉 / 圆点无障碍），它们已在 `backlog.md`。
+**当前 9 张卡：T02–T10。** 本轮不含结构性 UX 升级（播放 / 双层时间轴 / 移动端抽屉 / 圆点无障碍），它们已在 `backlog.md`。
 
 **依赖顺序**（按「改动范围有交集即串行」判定）：
 
 ```text
-T01 ∥ T02 → T04 → (T03 ∥ T05) → T07 → T06 → T08 → T09 → T10
+T02 → T04 → (T03 ∥ T05) → T07 → T06 → T08 → T09 → T10
 ```
 
 T04 改动 `packages/web/src/**` 的 import 说明符，与其余各卡都有文件级交集，因此必须先去。T09 与 T10 都改 `App.tsx` / `App.module.css`，串行。
@@ -27,19 +27,6 @@ T04 改动 `packages/web/src/**` 的 import 说明符，与其余各卡都有文
 10. **UI 类验收一律交给 `ui-verifier` subagent 实测**，卡内写明操作次数与截图张数上限；不在主会话里堆截图。
 
 ## 2. 任务卡
-
-### T01 清理一次性脚本与过期注释
-
-- **目标**：仓库里不再有已完成的一次性迁移脚本；`import-kanripo.ts`、`app.ts`、`era.ts` 的注释与实现一致，且 `era.ts` 不再有 no-op 表项。
-- **改动范围**：删除 `packages/web/scripts/migrate-evidence.ts`；`packages/web/scripts/import-kanripo.ts`（仅注释）、`packages/admin/server/app.ts`（仅注释）、`packages/shared/src/lib/era.ts`（删自映射表项）。不改任何数据、校验规则与解析行为。
-- **依赖**：无
-- **上限**：删 1 个文件、改 3 处注释、删 1 个表项；不新增文件。
-- **验收**：
-  1. `git grep -n "migrate-evidence" packages/ docs/` 0 命中
-  2. `import-kanripo.ts` 第 209 行注释与第 210 行阈值（`> 10`）一致，并写明 10 的来源；`era.ts` 无自映射表项
-  3. `pnpm typecheck && pnpm lint && pnpm test` 绿
-- **回滚**：`git revert <sha>`；无数据迁移
-- **参考**：[`backlog.md`](backlog.md)、`packages/web/scripts/import-kanripo.ts:209-210`、`packages/admin/server/app.ts:200`
 
 ### T02 作品三态单一实现
 

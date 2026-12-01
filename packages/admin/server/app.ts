@@ -197,7 +197,8 @@ app.put("/api/dataset/:entity", async (c) => {
     return c.json({ error: "校验未通过，未落盘", errors, issues }, 400);
   }
 
-  // 新增作者必须有对应底本文件：与构建期 resolveTextbaseAuthors 的第一条同口径
+  // 新增作者必须有对应底本文件。这里只覆盖 resolveTextbaseAuthors 的一条：
+  // 「authors.json 的 id 没有词集文件」；「底本未登记映射」与「两个文件映射到同一 id」由构建期拦。
   if (entity === "authors") {
     const known = new Set(textbaseSummaries().map((item) => item.authorId));
     const missing = dataset.authors

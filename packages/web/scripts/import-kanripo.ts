@@ -13,7 +13,7 @@
  * - 宫调：词牌括注是宫调的（白石）、卷内独立宫调标题行的（樂章集）都进 `mode`，不进 `preface`；
  * - 校记：小序里从「○」起的部分、整段是校勘语的一律丢弃；
  * - 正文内小字夹注（括号内容）、缺字标记（□/囗）、未定字形（`&KR…;`）一律剥离；
- * - 正文里单个全角空格是上下片分隔，原样保留（不改写）。
+ * - 正文里单个全角空格是上下片分隔；连续的全角空格折叠为一个，首尾去掉（不保留原样）。
  */
 import { access, readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
@@ -206,7 +206,8 @@ export function parseJuan(raw: string, book: Book): { drafts: Draft[]; notes: st
         current = undefined;
         continue;
       }
-      // 词牌名不过七字：长的是正文（于湖詞每首正文首行与词牌同缩进）
+      // 词牌名最长七字（《凤凰台上忆吹箫》），阈值取十字留余量；超过十字的行按正文处理
+      // （于湖詞每首正文首行与词牌同缩进，只能靠长度区分）
       if (match[1].length > 10) {
         current?.text.push(dropBreaks(match[1]) + (match[2] === undefined ? "" : `(${match[2]}`));
         continue;

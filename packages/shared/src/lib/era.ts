@@ -105,7 +105,6 @@ const TRADITIONAL_TO_SIMPLIFIED: Record<string, string> = {
   寳: "宝",
   寜: "宁",
   寕: "宁",
-  祐: "祐",
 };
 
 const normalizeEraText = (text: string): string =>
