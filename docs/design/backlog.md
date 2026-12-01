@@ -25,6 +25,8 @@
 
 | 项 | 说明 |
 | :--- | :--- |
+| 时间轴播放 | F1 原文是「年份滑杆 / 播放」，播放至今未实现；需定播放速度、是否循环、是否写 URL（建议不写） |
+| 双层时间轴 | 上为按年作品数密度条、下为可拖窗口（GitHub contributors 式刷选）；数据稀疏时比单一滑杆表达力强，但需先定交互与无障碍键位 |
 | 全站检索 | 构建期生成倒排索引，客户端加载；含词人、词牌、词句、地名 |
 | 预渲染 / SSG | 内容页已定构建期烤 HTML（见 [`30-content-pages.md`](30-content-pages.md)）；**地图页不做**预渲染——Leaflet 需要真实 DOM 与像素尺寸。剩专题页与 `sitemap.xml` |
 | 繁简与拼音 | 转换表已有公有领域/开源方案；拼音检索可复用 |
@@ -50,13 +52,15 @@
 | web 包内脚本目录与将来 `packages/tools` 的边界 | 等第二个包需要复用烘焙逻辑时再抽 |
 | 把 Actions 固定到 40 位 commit SHA | 现行工作流用可变 tag（如 `actions/checkout@v6`），有供应链风险；需逐个查到 SHA 后替换 |
 | 冒烟测试 | 目前只有单测与数据校验，缺浏览器端冒烟 |
-| 无障碍审查 | 2026-11 实测：站点圆点（33 个 SVG circle）无无障碍名；竖排地名标签是 0×0 的 divIcon 但带 `tabindex=0`，键盘会停在不可见元素上；`aria-label` 计数为 0。需一轮键盘/读屏审查 |
+| 无障碍审查（剩余） | 圆点仍是 `circleMarker`（SVG `<path>`，不可聚焦、无无障碍名）。完整方案：`divIcon` 内真 `<button>` + `aria-label` + 地图外同序等价列表；前置是浏览器冒烟。容器 `role="region"` 与注记焦点框的做法见 [`20-map.md`](20-map.md) §8（由 T03 落地） |
 | 编辑台并发保护 | 整文件 PUT 基于内存快照，两个标签页各自保存会静默覆盖；需 `If-Match` / 内容哈希 → 409 |
 | 编辑台纯函数单测 | `packages/admin/src/lib/work.ts`（`nextWorkId` / `buildSource` / `applyState`）无 vitest 入口；补 admin 测试基建后覆盖三态往返、id 撞号、前缀归一 |
 | 校验 issue 定位到 id | `path` 是 `works[i].year`，不带 id；保存面板只展示前 3 条。跳转已做，补「索引 → id」映射与「查看全部」 |
 | 年号 + 数字年 + 干支 | 「淳熙十三年丙申」的 5 字前缀匹配不到 4 字年号，会回落到生卒年；补数字年解析与测试 |
-| 编辑台提示规则去重 | 站点重叠（`lib/stop.ts` 与 `validate.ts`）、raw→key（`PromotionPanel` 与 `provenance.ts`）各有一份提示实现；服务端仍是唯一闸门，后续抽共享 helper |
-| migrate-evidence 一次性脚本 | `packages/web/scripts/migrate-evidence.ts` 带 `--write`，110 首迁移已完成；删除或改为只读说明 |
+| 编辑台提示规则去重 | 站点重叠（`lib/stop.ts` 与 `validate.ts`）、raw→key（`PromotionPanel` 与 `provenance.ts`）各有一份提示实现，且冲突策略相反（前者取先到者、后者报错）；服务端仍是唯一闸门，后续抽共享 helper |
+| 移动端可上拉抽屉 | 设计要求见 [`20-map.md`](20-map.md) §7；当前实现是固定浮层（`max-height: 45%`）。零依赖方案：原生 `<dialog>` + `::backdrop`；真手势用「滚动容器 + 上下 scroll-snap 点」（不要用 `interpolate-size`，Firefox/Safari 未支持） |
+| 站点侧去 Tailwind | 站点只用了 1 个 utility（`about.tsx` 的 `mx-auto`，已随顶栏组件收进 CSS）；去掉后 `content.css` 可省 1.4 KB gzip/页。代价：`tokens.css` 的 `@theme` 需改 `:root`，并重建一份显式 reset（现由 preflight 隐性承担）—— 属于视觉基线改动，应与冒烟测试一起做 |
+| `works.reviewed` 字段与覆盖缺口 | 站点侧无消费者（110 首中 0 条为 `true`，逐条「已校」印记无数据可显示）；且只有李清照 17 条带 `false`，其余 93 条连字段都没有，与 [`10-data.md`](10-data.md) §3「逐首 `reviewed: false`」不符。要么补校勘流程后启用，要么删字段 |
 
 ## 4. 明确不做
 
