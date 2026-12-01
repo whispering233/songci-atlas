@@ -17,6 +17,7 @@
     "prebuild": "tsx scripts/sync-data.ts"
   },
   "dependencies": {
+    "@songci/shared": "workspace:*",
     "leaflet": "^1.9.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

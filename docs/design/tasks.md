@@ -3,12 +3,12 @@
 > 本文件只放**进行中 / 待排期**的任务卡；卡完成后删除，实现记录只进 `CHANGELOG.md`。
 > 不属于任务卡的事项（内容 / 功能 / 工程待办）登记在 [`backlog.md`](backlog.md)。
 
-**当前 8 张卡：T03–T10。** 本轮不含结构性 UX 升级（播放 / 双层时间轴 / 移动端抽屉 / 圆点无障碍），它们已在 `backlog.md`。
+**当前 7 张卡：T03、T05–T10。** 本轮不含结构性 UX 升级（播放 / 双层时间轴 / 移动端抽屉 / 圆点无障碍），它们已在 `backlog.md`。
 
 **依赖顺序**（按「改动范围有交集即串行」判定）：
 
 ```text
-T04 → (T03 ∥ T05) → T07 → T06 → T08 → T09 → T10
+(T03 ∥ T05) → T07 → T06 → T08 → T09 → T10
 ```
 
 T04 改动 `packages/web/src/**` 的 import 说明符，与其余各卡都有文件级交集，因此必须先去。T09 与 T10 都改 `App.tsx` / `App.module.css`，串行。
@@ -32,7 +32,7 @@ T04 改动 `packages/web/src/**` 的 import 说明符，与其余各卡都有文
 
 - **目标**：时间轴刻度满足 `DESIGN.md` 的字号与对比度下限；地图容器对读屏可见；键盘焦点落到地名注记时看得见；地图上的浅色压底不再用纯白。
 - **改动范围**：`packages/web/src/features/map/MapCanvas.tsx`、`MapCanvas.module.css`、`packages/web/src/features/timeline/Timeline.module.css`、`packages/web/src/shared/styles/tokens.css`（新增 `--text-label: 12px`）。不删 `styles.scopeName`（随 T07 的顶栏改造一起处理）。
-- **依赖**：T04
+- **依赖**：无
 - **上限**：4 个文件、≤2 处色值字面量、1 组浏览器验证（≤6 次操作、≤2 张截图）。
 - **验收**：
   1. `git grep -n "0.68rem" packages/web/src/features/timeline` 0 命中；`git grep -nE "^\s*color: var\(--color-ink-faint\)" packages/web/src/features/timeline` 0 命中（只收紧文字色，`border-color` 不动）
@@ -42,25 +42,11 @@ T04 改动 `packages/web/src/**` 的 import 说明符，与其余各卡都有文
 - **回滚**：`git revert <sha>`；无数据迁移
 - **参考**：[`../ui/DESIGN.md`](../ui/DESIGN.md) §1 §2 §5、[`20-map.md`](20-map.md) §8
 
-### T04 packages/shared 真包化
-
-- **目标**：`@songci/shared` 是真实 workspace 依赖（`exports` + `workspace:*`），全仓引用写法只有一种；`admin/server/app.ts` 是唯一保留相对路径的例外并写明原因。
-- **改动范围**：`packages/shared/package.json`、`packages/web/package.json`、`packages/admin/package.json`、`packages/web/{vite.config.ts,vite.content.config.ts,tsconfig.json}`、`packages/web/src/**`、`packages/web/scripts/**`、`packages/web/tests/**`、`packages/admin/src/**`、`packages/admin/server/app.ts`（仅注释）、`pnpm-lock.yaml`。**只改 import 说明符与包元数据**，不改任何运行逻辑。
-- **依赖**：无
-- **上限**：import 改写 ≤60 处；`pnpm install` 1 次；admin API 探针 1 次。
-- **验收**：
-  1. `git grep -n "@shared/" packages/` 0 命中；`git grep -n "shared/src" packages/admin/server/app.ts` 恰 4 处且文件头写明「Vite 解析器就绪前 import，alias 不生效」
-  2. `pnpm install --frozen-lockfile` 绿；`pnpm typecheck && pnpm lint && pnpm test && pnpm validate:data` 绿
-  3. `pnpm -F admin dev` 起得来；带 `X-Admin-Request: 1` 的 `GET /api/dataset` 返回 200（**上限 1 次请求**）
-  4. `pnpm -F web build` 绿；`dist/author/sushi/index.html` 仍只链 1 张样式表、`<script` 计数 0
-- **回滚**：`git revert <sha>`（含 lockfile）；无数据迁移
-- **参考**：[`architecture.md`](architecture.md) §2、[`40-data-admin.md`](40-data-admin.md) §8
-
 ### T05 常量、门槛、形状、IO 单一源
 
 - **目标**：年份边界、词牌建页门槛、四类数据形状、脚本 IO、底本映射、年份区间格式化、端口/请求头/站点基址各只有一处定义。
 - **改动范围**：`packages/shared/src/{types/*,lib/*}`、`packages/web/scripts/{_io.ts(新增),build-content.ts,build-rhythmics.ts,validate-data.ts,sync-data.ts}`、`packages/web/site.config.ts`（新增）、`packages/web/src/shared/lib/{url.ts,rhythmics.ts,content-pages.ts,timeline.ts}`、`packages/web/src/content/pages.tsx`、`packages/web/src/features/timeline/Timeline.tsx`、`packages/admin/src/{components/*,lib/*}`、`packages/admin/server/app.ts`。不改任何校验规则或数据。
-- **依赖**：T04
+- **依赖**：无
 - **上限**：9 项单一化，每项定义点收敛到 1 处；不改断点、不改样式、不改校验规则。
 - **验收**：
   1. `git grep -nE "export const YEAR_(MIN|MAX)" packages/` 恰 1 处；`git grep -nE "\b(960|1279)\b" packages/web/src packages/admin/src packages/web/scripts` 只余时间轴中间锚点（1060/1127/1180）与测试
@@ -78,7 +64,7 @@ T04 改动 `packages/web/src/**` 的 import 说明符，与其余各卡都有文
 - **改动范围**：新增 `packages/web/src/shared/components/SiteNav.tsx`、`packages/web/src/shared/lib/site-nav.ts`（`SiteNavHrefs` + `SITE_NAV` + `navHrefsFrom(PagePaths)`）、`packages/web/src/shared/styles/{site-head.css,base.css}`；`packages/web/src/App.tsx`（含删 `styles.scopeName`）、`about.tsx`、`content/pages.tsx`、`App.module.css`、`about.module.css`、`content/content.css`、`shared/styles/tokens.css`（新增 `--radius-1`/`--shadow-panel`/`--rule`/`--rule-soft`）、`styles/global.css`。
   边界：组件**只管导航条**，不管各页的顶栏容器与宽度（三处栅格不同：地图页 `grid` 三列且无 `max-width`、内容页 `flex` + `44rem`、关于页 `flex` + 外壳 `52rem`）。容器与副标题留在各页，品牌位也不进组件（地图页是 `<h1>` + 作用域按钮，内容页/关于页是 `<a class="site__brand">`，只共享类名）。
   签名：`SiteNav({ hrefs, current, self? })`，`current ∈ map|poets|rhythmics|about`。`self` 表示「当前页即该栏目自身」：是则渲染 `<span aria-current="page">`（不导航，避免点「舆图」丢掉查询串），否则渲染 `<a aria-current="true">` 指回栏目索引。
-- **依赖**：T03（同改 `tokens.css`）、T04（包名引用）
+- **依赖**：T03（同改 `tokens.css`）
 - **上限**：3 个新文件 + 8 个既有文件；≤4 组浏览器验证（每组 ≤4 次操作、共 ≤5 张截图）。
 - **验收**：
   1. `git grep -nE "siteNav|navLink|site__head|site__brand|site__nav" packages/web/src` 中，除 `shared/components/SiteNav.tsx` 与 `shared/styles/site-head.css` 外 0 命中

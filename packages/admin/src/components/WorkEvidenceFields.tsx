@@ -1,4 +1,4 @@
-import { WORK_EVIDENCES, type WorkEvidence } from "../../../shared/src/types/data";
+import { WORK_EVIDENCES, type WorkEvidence } from "@songci/shared/types/data";
 import { Field, Select, Textarea } from "./ui";
 
 interface WorkEvidenceFieldsProps {

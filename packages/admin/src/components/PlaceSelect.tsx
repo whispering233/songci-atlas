@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import type { Place } from "../../../shared/src/types/data";
+import type { Place } from "@songci/shared/types/data";
 import { Input, Select } from "./ui";
 
 interface PlaceSelectProps {

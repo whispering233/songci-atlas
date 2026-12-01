@@ -4,8 +4,8 @@ import {
   type ProvenanceInput,
   type ProvenanceRegistryEntry,
   type ProvenanceTextbase,
-} from "@shared/lib/provenance";
-import type { Dataset } from "@shared/types/data";
+} from "@songci/shared/lib/provenance";
+import type { Dataset } from "@songci/shared/types/data";
 
 const registry: ProvenanceRegistryEntry[] = [
   { key: "念奴娇", raw: ["念奴娇", "念奴嬌"] },

@@ -1,5 +1,5 @@
-import type { Issue } from "../../../shared/src/lib/validate";
-import type { Author, Dataset, Stop, Work } from "../../../shared/src/types/data";
+import type { Issue } from "@songci/shared/lib/validate";
+import type { Author, Dataset, Stop, Work } from "@songci/shared/types/data";
 
 /** 所有 /api 请求都带这个头：服务端的 Host / Origin / 自定义头三重校验之一 */
 const ADMIN_HEADERS = { "X-Admin-Request": "1" } as const;

@@ -6,7 +6,7 @@ import {
   type Stop,
   type StopKind,
   type StopPrecision,
-} from "../../../shared/src/types/data";
+} from "@songci/shared/types/data";
 import { yearRange } from "../lib/format";
 import { overlappingStops } from "../lib/stop";
 import { PlaceSelect } from "./PlaceSelect";

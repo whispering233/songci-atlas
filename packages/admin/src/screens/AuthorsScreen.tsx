@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { Author, Dataset } from "../../../shared/src/types/data";
+import type { Author, Dataset } from "@songci/shared/types/data";
 import { AuthorEditor } from "../components/AuthorEditor";
 import { AuthorsTable } from "../components/AuthorsTable";
 import { Button, ErrorNote, OkNote } from "../components/ui";

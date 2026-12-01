@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { Dataset } from "../../../shared/src/types/data";
+import type { Dataset } from "@songci/shared/types/data";
 import { cn } from "../lib/cn";
 import { useFocusTarget } from "../lib/focus";
 import { Empty, Input, Select, Table, Td, Th } from "../components/ui";

@@ -10,15 +10,15 @@ import {
   validateProvenance,
   type ProvenanceRegistryEntry,
   type ProvenanceTextbase,
-} from "@shared/lib/provenance";
+} from "@songci/shared/lib/provenance";
 import {
   BASELINE_GAP_PREFIX,
   summarize,
   validateDataset,
   type KnownGaps,
-} from "@shared/lib/validate";
-import type { Dataset } from "@shared/types/data";
-import { TEXTBASE_TO_AUTHOR } from "@shared/lib/textbase";
+} from "@songci/shared/lib/validate";
+import type { Dataset } from "@songci/shared/types/data";
+import { TEXTBASE_TO_AUTHOR } from "@songci/shared/lib/textbase";
 
 const FILES = {
   authors: "authors.json",

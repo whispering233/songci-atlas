@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from "react";
-import type { Dataset, Work } from "../../../shared/src/types/data";
+import type { Dataset, Work } from "@songci/shared/types/data";
 import { useAsync } from "../hooks/useAsync";
 import { fetchRegistry, fetchTextbase, type TextbasePiece } from "../lib/api";
 import { snippet } from "../lib/format";

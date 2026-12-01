@@ -18,7 +18,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { mergeAuthorWorks, type AuthorInput, type TextbaseWork } from "@/shared/lib/content-pages";
 import type { RhythmicEntry } from "@/shared/lib/rhythmics";
-import type { Work } from "@shared/types/data";
+import type { Work } from "@songci/shared/types/data";
 import {
   KEY_SPELLINGS,
   PINYIN,
@@ -27,7 +27,7 @@ import {
   VARIANT_TO_STANDARD,
   WORD_SLUG_READINGS,
 } from "./rhythmics-map";
-import { TEXTBASE_TO_AUTHOR } from "@shared/lib/textbase";
+import { TEXTBASE_TO_AUTHOR } from "@songci/shared/lib/textbase";
 
 const repoRoot = fileURLToPath(new URL("../../..", import.meta.url));
 const dataRoot = join(repoRoot, "data");

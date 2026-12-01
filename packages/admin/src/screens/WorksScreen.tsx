@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import type { Dataset, Work } from "../../../shared/src/types/data";
+import type { Dataset, Work } from "@songci/shared/types/data";
 import { PromotionPanel } from "../components/PromotionPanel";
 import { WorkEditor } from "../components/WorkEditor";
 import { WorksTable } from "../components/WorksTable";

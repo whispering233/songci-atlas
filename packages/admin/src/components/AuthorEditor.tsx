@@ -4,7 +4,7 @@ import {
   type Author,
   type Dataset,
   type DynastyStage,
-} from "../../../shared/src/types/data";
+} from "@songci/shared/types/data";
 import type { TextbaseSummary } from "../lib/api";
 import { Button, ErrorNote, Field, Input, Select, Textarea } from "./ui";
 

@@ -3,8 +3,7 @@
   "compilerOptions": {
     "types": ["vite/client", "node"],
     "paths": {
-      "@/*": ["./src/*"],
-      "@shared/*": ["../shared/src/*"]
+      "@/*": ["./src/*"]
     }
   },
   "include": ["src", "scripts", "tests", "vite.config.ts", "vite.content.config.ts"]

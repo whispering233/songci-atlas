@@ -1,4 +1,4 @@
-import type { Work } from "../../../shared/src/types/data";
+import type { Work } from "@songci/shared/types/data";
 import { Badge } from "./ui";
 
 /** 只读预览：正文、小序、底本卷次、校勘状态，一律来自底本，不允许在编辑器里改 */

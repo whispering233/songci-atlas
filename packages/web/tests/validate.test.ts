@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { summarize, validateDataset, type Issue } from "@shared/lib/validate";
-import type { Dataset } from "@shared/types/data";
+import { summarize, validateDataset, type Issue } from "@songci/shared/lib/validate";
+import type { Dataset } from "@songci/shared/types/data";
 
 const valid: Dataset = {
   authors: [{ id: "sushi", name: "苏轼", birth: 1037, death: 1101, source: ["《宋史》卷338"] }],

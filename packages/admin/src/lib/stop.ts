@@ -1,4 +1,4 @@
-import type { Dataset, Stop } from "../../../shared/src/types/data";
+import type { Dataset, Stop } from "@songci/shared/types/data";
 
 /** `{author}-{place}-{from}`；同段重复时追加 -2、-3 */
 export function nextStopId(stops: Stop[], author: string, place: string, from: number): string {

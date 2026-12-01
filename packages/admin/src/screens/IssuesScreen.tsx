@@ -1,4 +1,4 @@
-import type { Dataset } from "../../../shared/src/types/data";
+import type { Dataset } from "@songci/shared/types/data";
 import { Badge, Button, ErrorNote, Loading, Table, Td, Th } from "../components/ui";
 import { useAsync } from "../hooks/useAsync";
 import { fetchValidate } from "../lib/api";

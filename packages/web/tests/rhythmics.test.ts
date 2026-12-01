@@ -10,7 +10,7 @@ import {
   VARIANT_TO_STANDARD,
   WORD_SLUG_READINGS,
 } from "../scripts/rhythmics-map";
-import { TEXTBASE_TO_AUTHOR } from "@shared/lib/textbase";
+import { TEXTBASE_TO_AUTHOR } from "@songci/shared/lib/textbase";
 import {
   buildAuthorPage,
   mergeAuthorWorks,
@@ -24,7 +24,7 @@ import {
   RHYTHMIC_PAGE_MIN_COUNT,
   type RhythmicEntry,
 } from "@/shared/lib/rhythmics";
-import type { Work } from "@shared/types/data";
+import type { Work } from "@songci/shared/types/data";
 
 const dataRoot = fileURLToPath(new URL("../../../data", import.meta.url));
 const readJson = <T>(path: string): T => JSON.parse(readFileSync(path, "utf8")) as T;

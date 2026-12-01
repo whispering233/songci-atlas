@@ -1,4 +1,4 @@
-import { eraOf, ganzhiOf, type YearHint } from "../../../shared/src/lib/era";
+import { eraOf, ganzhiOf, type YearHint } from "@songci/shared/lib/era";
 import { Field, Input } from "./ui";
 
 interface WorkYearFieldProps {

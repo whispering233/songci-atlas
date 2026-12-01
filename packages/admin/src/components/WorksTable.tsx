@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import type { Dataset, Work } from "../../../shared/src/types/data";
+import type { Dataset, Work } from "@songci/shared/types/data";
 import { cn } from "../lib/cn";
 import { snippet } from "../lib/format";
 import { useLookups } from "../lib/lookups";

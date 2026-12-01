@@ -3,6 +3,10 @@
  * 路由与安全边界见 docs/design/40-data-admin.md §5–§6。
  *
  * 依赖方向：admin → shared（相对路径），不得引用 packages/web（architecture.md §2）。
+ *
+ * 为什么这里是全仓唯一保留相对路径的地方：`vite.config.ts` 在 Vite 解析器就绪之前就
+ * `import { app } from "./server/app"`，那时 `resolve.alias` 尚未生效，只能靠相对路径。
+ * `src/**` 一律用包名 `@songci/shared/...`。
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";

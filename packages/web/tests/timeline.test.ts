@@ -9,7 +9,7 @@ import {
   plotAllStops,
   plotStops,
 } from "@/shared/lib/timeline";
-import type { Dataset } from "@shared/types/data";
+import type { Dataset } from "@songci/shared/types/data";
 
 const dataset: Dataset = {
   authors: [

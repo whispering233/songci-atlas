@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from "react";
-import type { Author, Dataset } from "../../../shared/src/types/data";
+import type { Author, Dataset } from "@songci/shared/types/data";
 import { cn } from "../lib/cn";
 import { lifespan } from "../lib/format";
 import { Empty, Table, Td, Th } from "./ui";

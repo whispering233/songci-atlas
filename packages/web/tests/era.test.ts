@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { eraOf, ganzhiOf, suggestYears } from "@shared/lib/era";
+import { eraOf, ganzhiOf, suggestYears } from "@songci/shared/lib/era";
 
 describe("干支与年号（era）", () => {
   it("六十甲子：公元 4 年为甲子", () => {

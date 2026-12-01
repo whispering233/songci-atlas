@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import type { Dataset, Stop } from "../../../shared/src/types/data";
+import type { Dataset, Stop } from "@songci/shared/types/data";
 import { StopEditor } from "../components/StopEditor";
 import { StopsTable } from "../components/StopsTable";
 import { Button, ErrorNote, OkNote, Select } from "../components/ui";

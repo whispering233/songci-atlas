@@ -2,9 +2,9 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { resolveTextbaseAuthors, TEXTBASE_TO_AUTHOR } from "@shared/lib/textbase";
+import { resolveTextbaseAuthors, TEXTBASE_TO_AUTHOR } from "@songci/shared/lib/textbase";
 import { AUTHOR_NAMES } from "@/content/author-names";
-import type { Author } from "@shared/types/data";
+import type { Author } from "@songci/shared/types/data";
 
 const dataRoot = fileURLToPath(new URL("../../../data", import.meta.url));
 const authors = JSON.parse(readFileSync(join(dataRoot, "compiled/authors.json"), "utf8")) as Author[];

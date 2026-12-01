@@ -14,7 +14,7 @@ export default defineConfig({
   base: "./",
   plugins: [react(), tailwindcss()],
   resolve: {
-    alias: { "@": entry("./src"), "@shared": entry("../shared/src") },
+    alias: { "@": entry("./src") },
   },
   build: {
     ssr: entry("./src/content/entry-ssr.tsx"),

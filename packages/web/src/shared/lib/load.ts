@@ -1,4 +1,4 @@
-import type { Dataset } from "@shared/types/data";
+import type { Dataset } from "@songci/shared/types/data";
 
 /** 并行取三份数据；缺失文件当作空集合（与校验脚本一致） */
 export async function loadDataset(base = "data"): Promise<Dataset> {

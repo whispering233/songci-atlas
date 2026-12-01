@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
-import { type Dataset, type Work } from "../../../shared/src/types/data";
-import { suggestYears } from "../../../shared/src/lib/era";
+import { type Dataset, type Work } from "@songci/shared/types/data";
+import { suggestYears } from "@songci/shared/lib/era";
 import { yearRange } from "../lib/format";
 import { applyState, buildSource, workState, type WorkState } from "../lib/work";
 import { Button, ErrorNote, Field, Select } from "./ui";

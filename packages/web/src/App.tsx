@@ -6,7 +6,7 @@ import WorkRow from "@/features/work/WorkRow";
 import { loadDataset } from "@/shared/lib/load";
 import { buildMapView, placeWorkGroups, plotStops, stopYearLabel, type MapView, type PlaceCluster } from "@/shared/lib/timeline";
 import { parseState, serializeState, type AtlasState } from "@/shared/lib/url";
-import type { Dataset } from "@shared/types/data";
+import type { Dataset } from "@songci/shared/types/data";
 
 /** 数据未到时地图层的空输入 */
 const NO_VIEW: MapView = { stops: [], clusters: [], trajectory: [], stopCount: 0, workCount: 0 };

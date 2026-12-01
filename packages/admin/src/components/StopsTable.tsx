@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from "react";
-import type { Dataset, Stop } from "../../../shared/src/types/data";
+import type { Dataset, Stop } from "@songci/shared/types/data";
 import { cn } from "../lib/cn";
 import { yearRange } from "../lib/format";
 import { useLookups } from "../lib/lookups";

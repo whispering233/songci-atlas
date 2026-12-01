@@ -1,5 +1,5 @@
-import type { Stop, Work, WorkEvidence } from "../../../shared/src/types/data";
-import { workState, type WorkState } from "../../../shared/src/lib/work-state";
+import type { Stop, Work, WorkEvidence } from "@songci/shared/types/data";
+import { workState, type WorkState } from "@songci/shared/lib/work-state";
 import type { TextbasePiece } from "./api";
 
 /** 三态判定只有一份实现（`packages/shared/src/lib/work-state.ts`）；这里只做转发，供编辑台组件使用 */

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { workState } from "@shared/lib/work-state";
+import { workState } from "@songci/shared/lib/work-state";
 
 describe("workState（schema §5 作品三态）", () => {
   it("无 stop 即未系地，即使带 year（非法数据按未系地处理，不猜）", () => {

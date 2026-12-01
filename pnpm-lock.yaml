@@ -184,6 +184,9 @@ importers:
       '@hono/node-server':
         specifier: ^2.1.11
         version: 2.1.11(hono@4.13.23)
+      '@songci/shared':
+        specifier: workspace:*
+        version: link:../shared
       atomically:
         specifier: ^2.1.1
         version: 2.1.1
@@ -232,6 +235,9 @@ importers:
 
   packages/web:
     dependencies:
+      '@songci/shared':
+        specifier: workspace:*
+        version: link:../shared
       leaflet:
         specifier: ^1.9.4
         version: 1.9.4
