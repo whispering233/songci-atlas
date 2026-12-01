@@ -45,8 +45,9 @@
 .ticks {
   display: flex;
   justify-content: space-between;
-  font-size: 0.68rem;
-  color: var(--color-ink-faint);
+  font-size: var(--text-label);
+  /* ink-faint 只许用于线条与非文字元素（ui/DESIGN.md §1）；刻度是文字 */
+  color: var(--color-ink-soft);
   font-variant-numeric: tabular-nums;
 }
 

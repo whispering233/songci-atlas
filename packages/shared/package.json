@@ -4,6 +4,11 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./*": "./src/*.ts"
+    "./types/data": "./src/types/data.ts",
+    "./lib/era": "./src/lib/era.ts",
+    "./lib/provenance": "./src/lib/provenance.ts",
+    "./lib/textbase": "./src/lib/textbase.ts",
+    "./lib/validate": "./src/lib/validate.ts",
+    "./lib/work-state": "./src/lib/work-state.ts"
   }
 }

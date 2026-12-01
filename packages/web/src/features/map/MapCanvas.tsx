@@ -97,6 +97,7 @@ export default function MapCanvas({
     const water = token("--color-water");
     const ink = token("--color-ink");
     const land = token("--color-land");
+    const paper = token("--color-paper");
 
     // 地形两档：窄屏先用低级（21 KB），放大到 1:1 以上再换高级（20-map.md §3、§7）
     const TERRAIN_LO = `assets/${TERRAIN_FILE_LO}`;
@@ -147,8 +148,9 @@ export default function MapCanvas({
       if (ring) {
         const latlngs = toLatLngs(ring.flat());
         L.polygon(latlngs, { stroke: false, fillColor: land, fillOpacity: 0.14, interactive: false }).addTo(overlay);
-        // 双层描边（20-map.md §3.3）：外层浅而宽压住地形花纹，内层深而细定边界
-        L.polyline(latlngs, { color: "#ffffff", weight: 7, opacity: 0.5, interactive: false }).addTo(overlay);
+        // 双层描边（20-map.md §3.3）：外层浅而宽压住地形花纹，内层深而细定边界。
+        // 外层用纸色不用纯白：纸底之上不叠纯白（ui/DESIGN.md §1）
+        L.polyline(latlngs, { color: paper, weight: 7, opacity: 0.5, interactive: false }).addTo(overlay);
         L.polyline(latlngs, { color: ink, weight: 1.8, opacity: 0.9, interactive: false }).addTo(overlay);
       }
     })();
@@ -172,9 +174,13 @@ export default function MapCanvas({
     const map = mapRef.current;
     if (!map) return;
 
-    const host = hostRef.current;
-    const ink = host ? getComputedStyle(host).getPropertyValue("--color-ink").trim() : "#332";
-    const cinnabar = host ? getComputedStyle(host).getPropertyValue("--color-cinnabar").trim() : "#9d2b1f";
+    // 读 CSS 变量；读不到时回退到 tokens.css 的同值（改 token 要同步改这里）
+    const readToken = (name: string, fallback: string) => {
+      const host = hostRef.current;
+      return host ? getComputedStyle(host).getPropertyValue(name).trim() || fallback : fallback;
+    };
+    const ink = readToken("--color-ink", "#2a2622");
+    const cinnabar = readToken("--color-cinnabar", "#b2371f");
 
     const group = L.layerGroup().addTo(map);
 
@@ -232,5 +238,13 @@ export default function MapCanvas({
     };
   }, [clusters, trajectory, state, selectedStopId, selectedPlaceId]);
 
-  return <div ref={hostRef} className={styles.map} aria-label={authorName ? `${authorName}创作轨迹地图` : "宋代词人分布地图"} />;
+  // Leaflet 只给容器设 tabIndex=0，不设 role；没有 role 的 aria-label 会被 AT 忽略（20-map.md §8）
+  return (
+    <div
+      ref={hostRef}
+      className={styles.map}
+      role="region"
+      aria-label={authorName ? `${authorName}创作轨迹地图` : "宋代词人分布地图"}
+    />
+  );
 }

@@ -52,7 +52,7 @@
 | web 包内脚本目录与将来 `packages/tools` 的边界 | 等第二个包需要复用烘焙逻辑时再抽 |
 | 把 Actions 固定到 40 位 commit SHA | 现行工作流用可变 tag（如 `actions/checkout@v6`），有供应链风险；需逐个查到 SHA 后替换 |
 | 冒烟测试 | 目前只有单测与数据校验，缺浏览器端冒烟 |
-| 无障碍审查（剩余） | 圆点仍是 `circleMarker`（SVG `<path>`，不可聚焦、无无障碍名）。完整方案：`divIcon` 内真 `<button>` + `aria-label` + 地图外同序等价列表；前置是浏览器冒烟。容器 `role="region"` 与注记焦点框的做法见 [`20-map.md`](20-map.md) §8（由 T03 落地） |
+| 无障碍审查（剩余） | 圆点仍是 `circleMarker`，渲染为无名 SVG `<path>`（Leaflet 只给 marker icon 与容器设 `tabIndex`，path 拿不到）——键盘与读屏都无从得知“这是哪一站”。完整方案：`divIcon` 内真 `<button>` + `aria-label` + 地图外同序等价列表；前置是浏览器冒烟。容器 `role="region"` 与注记焦点框的做法见 [`20-map.md`](20-map.md) §8（由 T03 落地） |
 | 编辑台并发保护 | 整文件 PUT 基于内存快照，两个标签页各自保存会静默覆盖；需 `If-Match` / 内容哈希 → 409 |
 | 编辑台纯函数单测 | `packages/admin/src/lib/work.ts`（`nextWorkId` / `buildSource` / `applyState`）无 vitest 入口；补 admin 测试基建后覆盖三态往返、id 撞号、前缀归一 |
 | 校验 issue 定位到 id | `path` 是 `works[i].year`，不带 id；保存面板只展示前 3 条。跳转已做，补「索引 → id」映射与「查看全部」 |

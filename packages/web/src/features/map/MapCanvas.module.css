@@ -17,6 +17,13 @@
   height: 0;
 }
 
+/* Leaflet 默认给 marker 加 tabIndex=0（keyboard: true），而注记是 0×0 的 divIcon：
+   不给焦点框的话，键盘会停在一个看不见的元素上（20-map.md §8） */
+.labelAnchor:focus-visible .label {
+  outline: 2px solid var(--color-cinnabar);
+  outline-offset: 2px;
+}
+
 .label {
   position: absolute;
   top: 0;
